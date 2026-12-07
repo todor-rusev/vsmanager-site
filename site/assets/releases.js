@@ -63,6 +63,8 @@ export async function loadLatest(fetcher = fetch) {
     if (!response.ok) return { state: "unreachable", installers: [] };
     const release = await response.json();
     const installers = installersInRelease(release);
-    return { state: installers.length ? "ready" : "none", installers };
+    const versions = [...new Set(installers.map(asset => asset.version))];
+    const publishedAt = typeof release.published_at === "string" && Number.isFinite(Date.parse(release.published_at)) ? release.published_at : null;
+    return { state: installers.length ? "ready" : "none", installers, ...(versions.length === 1 ? { release: { version: versions[0], publishedAt } } : {}) };
   } catch { return { state: "unreachable", installers: [] }; }
 }
