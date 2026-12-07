@@ -1,4 +1,6 @@
 export const REPOSITORY = "todor-rusev/vsmanager";
+export const STORE_PRODUCT_ID = "9N4365X8K6VB";
+export const STORE_URL = `https://apps.microsoft.com/detail/${STORE_PRODUCT_ID}`;
 export const RELEASES = `https://github.com/${REPOSITORY}/releases`;
 export const LATEST_API = `https://api.github.com/repos/${REPOSITORY}/releases/latest`;
 export const SYSTEMS = Object.freeze({ windows: "Windows", mac: "macOS", linux: "Linux" });
@@ -28,6 +30,11 @@ export function classifyInstaller(asset) {
   return { id: asset.id, name: asset.name, version, system, architecture, extension, url: url.href,
     size: Number.isSafeInteger(asset.size) && asset.size > 0 ? asset.size : null,
     downloadCount: Number.isSafeInteger(asset.download_count) && asset.download_count >= 0 ? asset.download_count : null };
+}
+
+// Disclosures are tied to the verified installer, not guessed for future releases.
+export function isUnsignedWindowsInstaller(asset) {
+  return asset?.system === "windows" && asset.version === "1.0.6" && asset.architecture === "x64";
 }
 
 export function installersInRelease(release) {

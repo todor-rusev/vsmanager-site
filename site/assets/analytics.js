@@ -1,5 +1,5 @@
 export const PRODUCTION_HOSTS = Object.freeze(["vibestaffmanager.com", "www.vibestaffmanager.com"]);
-const buttonEvents = new Set(["download_section", "explore_workflow"]);
+const buttonEvents = new Set(["download_section", "explore_workflow", "windows_unsigned_notice_open"]);
 const osValues = new Set(["windows", "mac", "linux"]);
 const archValues = new Set(["x64", "arm64"]);
 
@@ -60,7 +60,7 @@ export function setupAnalytics(win, doc, config) {
   script.dataset.beforeSend = "vsmAnalyticsBeforeSend";
   doc.head.append(script);
   doc.addEventListener("click", event => {
-    const link = event.target.closest?.("a");
+    const link = event.target.closest?.("a,button[data-event]");
     if (!link) return;
     const detail = eventForLink(link.dataset);
     if (detail) win.umami?.track?.(detail.name, detail.properties);
