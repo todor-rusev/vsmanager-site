@@ -21,7 +21,6 @@
 <!-- native-site-arrival-head:end -->
   <script src="assets/config.js" defer></script>
   <script type="module" src="assets/site.js"></script>
-  <script type="module" src="assets/demo-player.js"></script>
 </head>
 <body>
   <!-- native-site-arrival:start -->
@@ -49,7 +48,7 @@
   <header class="bar site-header">
     <a class="brand" href="./" aria-label="Vibe Staff Manager home"><img src="assets/icon.png" alt="" width="34" height="34"><span class="brand-full">Vibe Staff Manager</span><span class="brand-compact">VS Manager</span></a>
     <nav aria-label="Main navigation">
-      <a class="hide-sm" href="#workspace">The workspace</a><a class="hide-sm" href="#demo">See the handoff</a><a class="hide-sm" href="#why">Why it works</a><a class="pill ink sm nav-download" href="#download" data-event="download_section">Get VS Manager <span aria-hidden="true">&#8599;</span></a>
+      <a class="hide-sm" href="#workspace">The workspace</a><a class="hide-sm" href="#demo">Inside the app</a><a class="hide-sm" href="#why">Why it works</a><a class="pill ink sm nav-download" href="#download" data-event="download_section">Get VS Manager <span aria-hidden="true">&#8599;</span></a>
     </nav>
   </header>
   <main id="main">
@@ -101,43 +100,44 @@
       <p class="label">01 / THE REAL WORKSPACE</p>
       <div class="real-words"><h2 id="workspace-title">Not just a chat.<br><em>A place for the work.</em></h2><p>Plans, tasks, notes, decisions and issues are part of the project. The staff in different rooms can work from the same records, while you follow ownership and progress.</p></div>
       <figure class="window">
-        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>VS Manager &middot; Example workspace</span></div>
-        <a class="window-shot live-demo-launch" href="demo/" data-event="explore_workflow" aria-label="Launch live demo: explore the Night Bloom example project"><img src="assets/night-bloom-demo.webp" alt="The actual VS Manager interface showing the Night Bloom task board" width="1440" height="950" loading="lazy"><span class="live-demo-veil"><span class="live-demo-cta"><span class="live-demo-kicker">Explore the real app</span><strong>Launch live demo <span aria-hidden="true">↗</span></strong><small>Night Bloom · read-only project</small></span></span></a>
+        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>VS Manager &middot; Night Bloom &middot; Studio</span></div>
+        <a class="window-shot live-demo-launch" href="demo/" data-event="explore_workflow" aria-label="Launch live demo: explore the Night Bloom example project"><img src="assets/night-bloom-demo.webp" alt="The actual VS Manager chat showing Silvi, Kevin and Bob collaborating in Night Bloom Studio, with an image and linked tasks" width="1440" height="910" loading="lazy"><span class="live-demo-veil"><span class="live-demo-cta"><span class="live-demo-kicker">Explore the real app</span><strong>Launch live demo <span aria-hidden="true">↗</span></strong><small>Night Bloom · read-only project</small></span></span></a>
         <span class="tape note note-one" aria-hidden="true">boards belong to the project</span>
         <span class="tape note note-two" aria-hidden="true">work you can follow</span>
         <figcaption>Explore Night Bloom, a real example project in the original VS Manager interface.</figcaption>
       </figure>
     </section>
 
-    <section class="demo-section" id="demo" aria-labelledby="demo-title">
-      <p class="label">02 / A TASK IN MOTION</p>
-      <div class="real-words"><h2 id="demo-title">Pass the work on.<br><em>Keep its history.</em></h2><p>In the Task Timeline, every room has its own lane. Here a planned task moves from Nova in Design to Kai in Engineering. These are actual VS Manager frames from a fictional project, captured during a real drag-and-drop.</p></div>
-      <div class="demo-player" data-demo-player>
-        <figure class="window demo-window">
-          <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Atelier &middot; Task Timeline</span><span class="demo-count">1 / 4</span></div>
-          <a class="window-shot demo-screen" data-demo-enlarge href="assets/demo/timeline-before.webp" target="_blank" rel="noopener" aria-label="Open the current application frame in full size"><img data-demo-image src="assets/demo/timeline-before.webp" width="1130" height="460" alt="Task Timeline: task 5 is planned in Nova's Design lane. Kai has his own work in Engineering." loading="lazy"></a>
-          <figcaption data-demo-caption aria-live="polite"><strong>1. Before the handoff.</strong> TASK-5 is first in Nova's queue, while Kai and Rio have their own current work.</figcaption>
+    <section class="feature-section" id="demo" aria-labelledby="demo-title">
+      <p class="label">02 / INSIDE THE APP</p>
+      <div class="real-words"><h2 id="demo-title">A closer look.<br><em>Real work, real tools.</em></h2><p>From the first conversation to the final review, see how the different parts of VS Manager fit together. Every view below is captured from the Night Bloom example project.</p></div>
+      <div class="feature-grid">
+        <figure class="feature-shot" data-tint="lavender">
+          <a class="feature-image" href="assets/features/boards.webp" target="_blank" rel="noopener" aria-label="View project boards screenshot in full size (opens in a new tab)"><img src="assets/features/boards.webp" width="1015" height="804" alt="VS Manager showing project boards in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
+          <figcaption><h3>Project boards</h3><p>Seven shared boards keep TODOs, tasks, notes, plans, decisions, issues and discussions in one place.</p></figcaption>
         </figure>
-        <div class="demo-controls" data-demo-controls hidden>
-          <button type="button" class="button primary demo-play" data-demo-play>Play demonstration</button>
-          <div class="demo-nav" aria-label="Demonstration steps">
-            <button type="button" class="demo-step" data-demo-step data-src="assets/demo/timeline-before.webp" data-alt="Task Timeline: task 5 is planned in Nova's Design lane. Kai has his own work in Engineering." data-title="1. Before the handoff." data-caption="TASK-5 is first in Nova's queue, while Kai and Rio have their own current work." aria-current="step">1 <span>Before</span></button>
-            <button type="button" class="demo-step" data-demo-step data-src="assets/demo/transfer-drag.webp" data-alt="The task is dragged from Nova to Kai's lane. The target lane and the moving task are highlighted." data-title="2. Drag it to Kai." data-caption="Lift the planned task into Engineering. The highlighted lane shows exactly where it will go.">2 <span>Drag</span></button>
-            <button type="button" class="demo-step" data-demo-step data-src="assets/demo/transfer-confirm.webp" data-alt="Real Plan in an agent's queue dialog with Kai selected and a reason input." data-title="3. Confirm the change." data-caption="VS Manager names the new Assignee and asks for the reason. The change is not made until you confirm.">3 <span>Confirm</span></button>
-            <button type="button" class="demo-step" data-demo-step data-src="assets/demo/timeline-after.webp" data-alt="Task 5 is now planned in Kai's Engineering lane; the earlier work is still visible." data-title="4. Work moves. History stays." data-caption="TASK-5 is now in Kai's queue. Earlier work, active tasks and the other room remain visible.">4 <span>After</span></button>
-          </div>
-          <button type="button" class="button outline demo-next" data-demo-next>Next frame &#8594;</button>
-        </div>
-        <noscript><p class="quiet">See all four captured frames: <a href="assets/demo/timeline-before.webp">Before</a> &middot; <a href="assets/demo/transfer-drag.webp">Drag</a> &middot; <a href="assets/demo/transfer-confirm.webp">Confirm</a> &middot; <a href="assets/demo/timeline-after.webp">After</a>.</p></noscript>
+        <figure class="feature-shot" data-tint="mint">
+          <a class="feature-image" href="assets/features/graph.webp" target="_blank" rel="noopener" aria-label="View connected records screenshot in full size (opens in a new tab)"><img src="assets/features/graph.webp" width="1518" height="828" alt="VS Manager showing connected records in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
+          <figcaption><h3>Connected records</h3><p>See the links between an issue, a decision and the work that follows.</p></figcaption>
+        </figure>
+        <figure class="feature-shot" data-tint="butter">
+          <a class="feature-image" href="assets/features/kanban.webp" target="_blank" rel="noopener" aria-label="View task board screenshot in full size (opens in a new tab)"><img src="assets/features/kanban.webp" width="1004" height="608" alt="VS Manager showing task board in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
+          <figcaption><h3>Task board</h3><p>Follow the work from the backlog to review and completion.</p></figcaption>
+        </figure>
+        <figure class="feature-shot" data-tint="sky">
+          <a class="feature-image" href="assets/features/timeline.webp" target="_blank" rel="noopener" aria-label="View task timeline screenshot in full size (opens in a new tab)"><img src="assets/features/timeline.webp" width="1519" height="796" alt="VS Manager showing task timeline in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
+          <figcaption><h3>Task timeline</h3><p>See ownership, queues and progress across rooms. Open a task directly from its history.</p></figcaption>
+        </figure>
+        <figure class="feature-shot" data-tint="peach">
+          <a class="feature-image" href="assets/features/staff.webp" target="_blank" rel="noopener" aria-label="View choose your staff screenshot in full size (opens in a new tab)"><img src="assets/features/staff.webp" width="1326" height="482" alt="VS Manager showing choose your staff in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
+          <figcaption><h3>Choose your staff</h3><p>Bring different coding agents into the same room, with their own roles and names.</p></figcaption>
+        </figure>
+        <figure class="feature-shot" data-tint="orchid">
+          <a class="feature-image" href="assets/features/files.webp" target="_blank" rel="noopener" aria-label="View work with real files screenshot in full size (opens in a new tab)"><img src="assets/features/files.webp" width="860" height="614" alt="VS Manager showing work with real files in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
+          <figcaption><h3>Work with real files</h3><p>Open Markdown, text and images right from the conversation, with the work still in context.</p></figcaption>
+        </figure>
       </div>
-      <div class="room-demo">
-        <header><div><p class="eyebrow">THE SAMPLE PROJECT</p><h3>Three rooms, one shared story.</h3></div><p>Atelier is an illustrative project with authored conversations and tasks. Explore each room to see how the work stays connected.</p></header>
-        <details><summary><span class="room-demo-mark" data-tint="lavender">A</span><span><b>Project overview</b><small>Design, Engineering and Quality</small></span></summary><a href="assets/demo/project.webp" target="_blank" rel="noopener"><img src="assets/demo/project.webp" width="1165" height="445" loading="lazy" alt="Actual VSM project overview with three rooms and sample conversations"></a></details>
-        <details><summary><span class="room-demo-mark" data-tint="lavender">D</span><span><b>Design</b><small>Nova &middot; design direction</small></span></summary><a href="assets/demo/room-design.webp" target="_blank" rel="noopener"><img src="assets/demo/room-design.webp" width="1175" height="542" loading="lazy" alt="Design room example: Alex approves a headline, and Nova hands the mobile navigation task to Kai"></a></details>
-        <details><summary><span class="room-demo-mark" data-tint="mint">E</span><span><b>Engineering</b><small>Kai &middot; implementation and tests</small></span></summary><a href="assets/demo/room-engineering.webp" target="_blank" rel="noopener"><img src="assets/demo/room-engineering.webp" width="1175" height="542" loading="lazy" alt="Engineering room example: Kai receives task 2, follows the design decision, and reports the navigation ready for review"></a></details>
-        <details><summary><span class="room-demo-mark" data-tint="butter">Q</span><span><b>Quality</b><small>Rio &middot; independent review</small></span></summary><a href="assets/demo/room-quality.webp" target="_blank" rel="noopener"><img src="assets/demo/room-quality.webp" width="1175" height="542" loading="lazy" alt="Quality room example: Rio verifies keyboard focus and the narrow-screen navigation"></a></details>
-        <p class="quiet">Captured from an isolated test profile. No real user conversations or live agent responses are shown.</p>
-      </div>
+      <div class="feature-foot"><p class="quiet">Actual application screenshots &middot; example project data. Select any image to view it in full size.</p><a class="pill ink sm" href="demo/" data-event="explore_workflow">Explore Night Bloom <span aria-hidden="true">&#8599;</span></a></div>
     </section>
 
     <section class="steps-section" id="workflow" aria-labelledby="workflow-title">

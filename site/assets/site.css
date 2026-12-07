@@ -140,39 +140,19 @@ main>section {max-width:var(--site-width);margin:0 auto;padding:54px 28px;scroll
 .window figcaption{padding:10px 16px;color:var(--muted);font-size:12px}
 .note{position:absolute;z-index:2;padding:7px 11px;font-size:13px;font-weight:900;background:#f8ecc4;color:#79570e;transform:rotate(-4deg)}
 .note-one{left:-12px;top:-14px}.note-two{right:-12px;bottom:-9px;transform:rotate(4deg);background:#dcefe3;color:#2f7a55}
-/* The recorded handoff: real frames, one consistent crop and a manual,
-   accessible player. Motion never starts on its own. */
-.demo-window{max-width:1064px}
-.demo-window .window-bar{position:relative}
-.demo-count{margin-left:auto;font-weight:900;color:var(--accent)}
-.demo-screen{display:block;cursor:zoom-in;background:var(--paper-2)}
-.demo-screen img{width:100%;aspect-ratio:1130/460;object-fit:contain}
-.demo-window figcaption{font-size:14px;min-height:61px;padding:14px 18px;color:var(--ink-2)}
-.demo-window figcaption strong{color:var(--ink);font-weight:900}
-.demo-controls{display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap;margin:18px auto 0;max-width:1064px}
-.demo-controls .button{padding:12px 18px;font-size:13px;cursor:pointer;font-family:inherit}
-.demo-controls .demo-play{border:1px solid transparent}
-.demo-controls .demo-next{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.demo-nav{display:flex;flex-wrap:wrap;gap:7px}
-.demo-step{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink-2);font-size:13px;font-weight:800;padding:9px 12px;display:inline-flex;align-items:center;gap:6px}
-.demo-step[aria-current='step']{background:var(--lavender);border-color:var(--lavender-ink);color:var(--lavender-ink)}
-.demo-step:hover{border-color:var(--accent)}
-.room-demo{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:39px}
-.room-demo header{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end;margin-bottom:18px}
-.room-demo header .eyebrow{margin:0 0 12px}
-.room-demo header h3{font-size:26px;font-weight:900;line-height:1.15}
-.room-demo header>p{margin:0;color:var(--ink-2);font-size:15px}
-.room-demo details{background:var(--card);border:1px solid var(--line);border-radius:13px;margin:8px 0;overflow:hidden}
-.room-demo summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 15px;list-style:none}
-.room-demo summary::-webkit-details-marker{display:none}
-.room-demo summary:after{content:'+';font-weight:900;color:var(--muted);margin-left:auto;font-size:21px}
-.room-demo details[open] summary:after{content:'−'}
-.room-demo-mark{display:grid;place-items:center;width:35px;height:35px;flex:none;background:var(--tint);color:var(--tint-ink);border-radius:10px;font-weight:900}
-.room-demo summary b,.room-demo summary small{display:block;line-height:1.3}
-.room-demo summary b{font-weight:900}.room-demo summary small{font-size:12px;color:var(--muted)}
-.room-demo details>a{display:block;border-top:1px solid var(--line);cursor:zoom-in}
-.room-demo details img{width:100%;height:auto}
-.room-demo>.quiet{margin:12px 0 0;font-size:13px}
+/* Real product views: paired, focused captures instead of the retired player. */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.feature-shot{margin:0;min-width:0;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.feature-image{display:grid;place-items:center;position:relative;aspect-ratio:16/10;padding:16px;overflow:hidden;background:var(--tint);border-bottom:1px solid var(--line)}
+.feature-image img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;min-height:0;min-width:0;border-radius:9px;box-shadow:0 8px 22px #20254426;transition:transform .2s ease}
+.feature-image:hover img,.feature-image:focus-visible img{transform:scale(1.025)}
+.feature-zoom{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:18px;font-weight:900;width:35px;height:35px;border-radius:50%;box-shadow:var(--shadow)}
+.feature-image:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.feature-shot figcaption{padding:20px 22px 24px;flex:1}
+.feature-shot h3{font-size:23px;font-weight:900;line-height:1.15;margin:0 0 8px}
+.feature-shot p{font-size:15px;line-height:1.55;margin:0;color:var(--ink-2)}
+.feature-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.feature-foot .quiet{margin:0;flex:1;min-width:200px}
 .steps-section h2,.why h2{margin-bottom:35px}
 .steps,.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .steps{list-style:none;margin:0 0 23px;padding:0}
@@ -277,8 +257,7 @@ footer nav a:hover{color:var(--ink)}
   .stage-room b,.stage-task b{font-size:12px}.stage-room small,.stage-task small{font-size:10px}
   .real-words{display:block;margin-bottom:24px}.real-words p{margin-top:15px}
   .window{border-radius:14px}.note{display:none}
-  .demo-controls{justify-content:flex-start}.demo-nav{order:3;width:100%}.demo-step{flex:1;justify-content:center;padding:9px 7px}
-  .room-demo{padding:16px;margin-top:24px}.room-demo header{display:block}.room-demo header>p{margin:12px 0 0}
+  .feature-grid{grid-template-columns:1fr;gap:16px}.feature-image{padding:12px}.feature-shot figcaption{padding:17px 18px 20px}.feature-shot h3{font-size:21px}
   .steps,.panels,.dl-grid,.doors{grid-template-columns:1fr;gap:12px}
   .steps-section h2,.why h2{margin-bottom:25px}
   .step,.panel{padding:22px;border-radius:20px}
@@ -306,7 +285,6 @@ footer nav a:hover{color:var(--ink)}
   .mate figcaption{font-size:10px}
   .you{position:relative;inset:auto;grid-column:1/-1;justify-self:end;transform:rotate(2deg)}
   .stage-note{position:static;grid-column:1/-1}
-  .demo-window figcaption{font-size:13px;min-height:82px}.demo-controls .button{padding:10px 13px;font-size:12px}.demo-step{font-size:12px}
   .get h2{gap:10px;font-size:44px}
   .dl.is-current::before{font-size:10px;top:12px;right:11px}
 }
