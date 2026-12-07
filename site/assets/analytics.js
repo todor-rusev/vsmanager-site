@@ -1,5 +1,5 @@
 export const PRODUCTION_HOSTS = Object.freeze(["vibestaffmanager.com", "www.vibestaffmanager.com"]);
-const buttonEvents = new Set(["download_section", "explore_workflow", "windows_unsigned_notice_open"]);
+const buttonEvents = new Set(["download_section", "explore_workflow", "demo_launch_click", "windows_unsigned_notice_open"]);
 const osValues = new Set(["windows", "mac", "linux"]);
 const archValues = new Set(["x64", "arm64"]);
 
