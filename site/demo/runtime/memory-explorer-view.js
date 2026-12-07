@@ -1,1 +1,0 @@
-(function(root){"use strict";function create(element,options={}){const view=root.VIBEROOM_MEMORY_EXPLORER_REACT_VIEW;if(!view||typeof view.create!=="function")throw new Error("The shared React memory explorer bundle is unavailable");return view.create(element,options)}root.VIBEROOM_MEMORY_EXPLORER_VIEW=Object.freeze({create})})(globalThis);

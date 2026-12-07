@@ -19,7 +19,12 @@
   // Enter the single native project once, rather than opening the generic
   // Welcome page. The click goes through VSM's own project navigation.
   const enter=()=>{const button=[...document.querySelectorAll('button,[role=button]')].find(b=>b.getAttribute('aria-label')==='Night Bloom, 4 viberooms');if(!button)return false;button.click();return true;};
-  let attempts=0;const initial=setInterval(()=>{if(enter()||++attempts===80)clearInterval(initial);},150);
+  // A cold internet connection may take longer than local preview. Wait for
+  // the actual project control (or a project already opened), not a short boot
+  // timer that could run out while the native client is downloading.
+  let entered=false;const attempt=()=>{if(entered)return;if(document.querySelector('.room-card[data-entry^="room:"]')||enter())entered=true;};
+  const initialObserver=new MutationObserver(()=>{attempt();if(entered)initialObserver.disconnect();});
+  initialObserver.observe(document.documentElement,{subtree:true,childList:true});setTimeout(attempt,0);
   // No external popup, install, filesystem launcher or live connection is
   // available in this browsing-only environment.
   window.open=()=>null;
