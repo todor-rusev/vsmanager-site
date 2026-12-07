@@ -1,0 +1,27 @@
+# Field review — second pass
+
+The pilot was tested in a **fictional lab scenario**, not at the actual garden.
+
+## Environment
+
+| Condition | Result |
+| --- | --- |
+| 320 / 390 / 430 px | Pass |
+| 200% text | Pass after fix |
+| Keyboard navigation | Pass |
+| Reduced motion | Pass |
+| Offline after first load | 6 / 6 stops |
+| Cold transfer budget | 286 KB / 400 KB |
+
+## Regression checks
+
+- [x] Map legend can collapse with large text.
+- [x] The Next stop action stays reachable.
+- [x] Focus returns to the Map button after closing its sheet.
+- [x] Plain-language directions are available without a map.
+- [ ] Real outdoor walk after dusk (TODO-1).
+- [ ] Physical signage names confirmed (TODO-2).
+
+## Conclusion
+
+Ready for project-lead review. Do not describe lab findings as real outdoor measurements.

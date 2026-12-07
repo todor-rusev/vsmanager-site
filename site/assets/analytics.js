@@ -13,6 +13,7 @@ export function trackingAllowed(hostname, nav, config) {
 // Only bounded, product-level events. No email, distinct ID, chat contents,
 // arbitrary URL parameters, credentials or full download URL in event data.
 export function eventForLink(data) {
+  if (data.storeProduct === "9N4365X8K6VB") return { name: "installer_download_click", properties: { os: "windows", channel: "microsoft_store" } };
   if (buttonEvents.has(data.event)) return { name: data.event, properties: {} };
   if (osValues.has(data.releaseFallback)) return { name: "release_listing_click", properties: { os: data.releaseFallback } };
   if (!osValues.has(data.downloadOs) || !archValues.has(data.downloadArch) || !/^\d+\.\d+\.\d+$/.test(data.downloadVersion)) return null;
@@ -38,6 +39,8 @@ export function sanitizeAnalytics(type, payload) {
   if (buttonEvents.has(result.name)) return result;
   const data = payload.data || {};
   if (result.name === "release_listing_click" && osValues.has(data.os)) return { ...result, data: { os: data.os } };
+  if (result.name === "installer_download_click" && data.channel === "microsoft_store" && data.os === "windows")
+    return { ...result, data: { os: "windows", channel: "microsoft_store" } };
   if (result.name === "installer_download_click" && osValues.has(data.os) && archValues.has(data.architecture) && /^\d+\.\d+\.\d+$/.test(data.version))
     return { ...result, data: { os: data.os, architecture: data.architecture, version: data.version, channel: "github" } };
   return false;

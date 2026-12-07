@@ -1,0 +1,523 @@
+/* motion.css — the glyphs' vocabulary (Todor, 2026-09-22: "оживяваме света навсякъде; ако има тематична
+   иконка — анимирай я"). Every glyph of the sprite (ui/icons.js, class .i-<name>) has a motion that is its
+   meaning: a gear turns, a bell swings, a bin shakes, an arrow steps where it points, a check pops. It plays
+   once when the interactive element around the glyph is hovered; a glyph without a word of its own lifts.
+   The surfaces that already answer in their own way (the rail, the toolbar, the column head, the roster,
+   Automations, the send button, the diagram's expand) are left out, so nothing moves twice. What a
+   container itself does on hover (a fold nods, a tab warms, a tile's face tilts) stays with the container:
+   a type's in components.css, the rest in theme.css / app.css. Written with :where(), so any rule elsewhere
+   wins on specificity. */
+
+/* the hosts: anything a hand can press or open (a search field too: a hand clicks into it) */
+:where(button, summary, a[href], [role="button"], label.check-row, [data-ui="search-field"], .choice, .action, .agent-tile,
+  .tn, .card.hover, .card.cta, .room-card, .skill-list li, .tl-row, .done-note, .search-row,
+  .look-card):not(:disabled, .quiet-glyphs, .quiet-glyphs *) .i {
+  transition: transform var(--t-base) var(--ease-pop);
+}
+:where(button, summary, a[href], [role="button"], label.check-row, [data-ui="search-field"], .choice, .action, .agent-tile,
+  .tn, .card.hover, .card.cta, .room-card, .skill-list li, .tl-row, .done-note, .search-row,
+  .look-card):not(:disabled, .quiet-glyphs, .quiet-glyphs *):hover .i {
+  transform: translateY(-1px) scale(1.12);
+}
+:where(button, summary, [role="button"], .action, .agent-tile, .tn):not(:disabled, .quiet-glyphs, .quiet-glyphs *):active .i {
+  transform: scale(0.88); animation: none; transition-duration: var(--t-fast);
+}
+
+/* each glyph's own word, said while the nearest thing a hand can press around it is under the pointer. The word is the
+   glyph's (--word, by its class), the moment is its host's. Nearest: a glyph in a button of a hovered row waits for its
+   own button; and a glyph in nothing a hand can press never moves: a picture or a quote in the composer's text, the
+   head of a quote card in a message (its Go to is the button, U172), a heading, a badge (Todor, 2026-09-23: "they are
+   not interactive"). Before, any hovered element one or two levels up
+   set the word off, whatever it was. */
+:where(.i-settings, .i-at, .i-more) { --word: g-turn 560ms var(--ease-pop); }
+:where(.i-refresh, .i-transfer, .i-sun) { --word: g-spin 640ms var(--ease-pop); }
+:where(.i-plus, .i-close) { --word: g-quarter 480ms var(--ease-pop); }
+:where(.i-trash, .i-alert, .i-failed, .i-hush, .i-mute, .i-unmute, .i-phone, .i-filter) { --word: g-shake 520ms var(--ease-out); }
+:where(.i-bell) { --word: g-swing 700ms var(--ease-out); }
+:where(.i-spark, .i-wand, .i-bolt) { --word: g-twinkle 700ms var(--ease-pop); }
+:where(.i-clock, .i-automation) { --word: g-tick 560ms var(--ease-pop); }
+:where(.i-check, .i-done, .i-save, .i-package, .i-database, .i-image, .i-rooms, .i-chat, .i-skills, .i-puzzle, .i-browser, .i-code, .i-terminal, .i-unplugged) { --word: g-pop 480ms var(--ease-pop); }
+:where(.i-forward, .i-play, .i-logout, .i-expand) { --word: g-step-right 520ms var(--ease-pop); }
+/* the paper plane leaves the way it points, up and to the right, and comes back from the other side (Todor, 08.11.2026) */
+:where(.i-send) { --word: g-fly-out 620ms var(--ease-pop); }
+:where(.i-back, .i-collapse) { --word: g-step-left 520ms var(--ease-pop); }
+:where(.i-down, .i-go-to-message, .i-inbox, .i-info, .i-question, .i-bot) { --word: g-bob 560ms var(--ease-pop); }
+:where(.i-pin, .i-quote, .i-pencil, .i-geek, .i-key, .i-lock, .i-folder, .i-files, .i-link, .i-copy) { --word: g-tilt 520ms var(--ease-pop); }
+:where(.i-search, .i-eye) { --word: g-lean 520ms var(--ease-pop); }
+:where(.i-hand, .i-smile, .i-user, .i-name) { --word: g-wave 640ms var(--ease-out); }
+:where(.i-maximize) { --word: g-grow 480ms var(--ease-pop); }
+:where(.i-minimize, .i-stop, .i-pause) { --word: g-shrink 480ms var(--ease-pop); }
+/* the wrench lies diagonally: an eighth of a turn brings it level, a quarter would leave it hanging (Todor, 2026-09-23) */
+:where(.i-tool) { --word: g-level 480ms var(--ease-pop) forwards; }
+/* a disclosure's chevron turns with its fold: a bob on top of that would be a second motion */
+:where(.chev) > .i { --word: none; }
+/* a sheet (theme.css, .i.sheet) plays its own strip of frames under the pointer: no word on top of it */
+:where(.i.sheet) { --word: none; }
+:where(:is(button, summary, a[href], [role="button"], label.check-row, [data-ui="search-field"], .choice, .action, .agent-tile,
+  .tn, .card.hover, .card.cta, .room-card, .skill-list li, .tl-row, .done-note, .search-row,
+  .look-card):not(:disabled, .quiet-glyphs, .quiet-glyphs *):hover)
+  .i:where(.i-settings, .i-at, .i-more, .i-refresh, .i-transfer, .i-sun, .i-plus, .i-close, .i-trash, .i-alert, .i-failed,
+  .i-hush, .i-mute, .i-unmute, .i-phone, .i-filter, .i-bell, .i-spark, .i-wand, .i-bolt, .i-clock,
+  .i-automation, .i-check, .i-done, .i-save, .i-package, .i-database, .i-image, .i-rooms, .i-chat, .i-skills,
+  .i-puzzle, .i-browser, .i-code, .i-terminal, .i-unplugged, .i-send, .i-forward, .i-play, .i-logout,
+  .i-expand, .i-back, .i-collapse, .i-down, .i-go-to-message, .i-inbox, .i-info, .i-question, .i-bot, .i-pin, .i-quote,
+  .i-pencil, .i-geek, .i-key, .i-lock, .i-folder, .i-files, .i-link, .i-copy, .i-search, .i-eye, .i-hand,
+  .i-smile, .i-user, .i-name, .i-maximize, .i-minimize, .i-stop, .i-pause, .i-tool):not(:where(:is(
+  button, summary, a[href], [role="button"], label.check-row, [data-ui="search-field"], .choice, .action, .agent-tile, .tn,
+  .card.hover, .card.cta, .room-card, .skill-list li, .tl-row, .done-note, .search-row, .look-card):is(:not(:hover), :disabled)) *) {
+  animation: var(--word);
+}
+
+/* the surfaces that already speak: the class .quiet-glyphs is theirs, and nothing above reaches inside. The rail and
+   the room's toolbar carry it in the markup: the rule below is only as specific as a class, so it lost to the words
+   written for a glyph one level down (a rail item's .ico > .i-plus), and four rail glyphs moved twice (Todor,
+   2026-09-23; experiments/237-hover-motion). The rest are named here until their markup carries the class. */
+:where(.side-head.room, #roster, .automations-dialog, .send-btn, .mm-expand, .msg-head [data-act="pin"], .tn-tw) .i { animation: none; }
+
+@keyframes g-turn { to { transform: rotate(60deg) scale(1.1); } }
+@keyframes g-spin { to { transform: rotate(360deg) scale(1.08); } }
+@keyframes g-quarter { 50% { transform: rotate(90deg) scale(1.15); } 100% { transform: rotate(90deg) scale(1.1); } }
+@keyframes g-level { 55% { transform: rotate(52deg) scale(1.14); } 100% { transform: rotate(45deg) scale(1.1); } }
+@keyframes g-shake { 20% { transform: rotate(-12deg) scale(1.08); } 45% { transform: rotate(10deg) scale(1.08); } 70% { transform: rotate(-5deg) scale(1.08); } 100% { transform: scale(1.08); } }
+@keyframes g-swing { 20% { transform: rotate(16deg) scale(1.1); } 45% { transform: rotate(-12deg) scale(1.1); } 70% { transform: rotate(6deg) scale(1.1); } 100% { transform: scale(1.1); } }
+@keyframes g-twinkle { 35% { transform: scale(1.3) rotate(22deg); opacity: 0.7; } 100% { transform: scale(1.1); opacity: 1; } }
+@keyframes g-tick { 30% { transform: rotate(-14deg) scale(1.1); } 65% { transform: rotate(16deg) scale(1.1); } 100% { transform: scale(1.1); } }
+@keyframes g-pop { 40% { transform: scale(1.35); } 100% { transform: translateY(-1px) scale(1.12); } }
+@keyframes g-step-right { 40% { transform: translateX(3px) scale(1.1); } 100% { transform: translateX(1px) scale(1.1); } }
+@keyframes g-fly-out { 40% { transform: translate(6px, -6px) scale(1.1); opacity: 0; } 41% { transform: translate(-5px, 5px) scale(1.1); opacity: 0; } 100% { transform: scale(1.1); opacity: 1; } }
+@keyframes g-step-left { 40% { transform: translateX(-3px) scale(1.1); } 100% { transform: translateX(-1px) scale(1.1); } }
+@keyframes g-bob { 35% { transform: translateY(3px) scale(1.1); } 70% { transform: translateY(-2px) scale(1.1); } 100% { transform: scale(1.1); } }
+@keyframes g-tilt { 45% { transform: rotate(-22deg) scale(1.12); } 100% { transform: rotate(-12deg) scale(1.1); } }
+@keyframes g-lean { 45% { transform: rotate(-16deg) scale(1.15); } 100% { transform: rotate(-8deg) scale(1.1); } }
+@keyframes g-wave { 20% { transform: rotate(14deg) scale(1.1); } 45% { transform: rotate(-10deg) scale(1.1); } 70% { transform: rotate(8deg) scale(1.1); } 100% { transform: scale(1.1); } }
+@keyframes g-grow { 50% { transform: scale(1.35); } 100% { transform: scale(1.15); } }
+@keyframes g-shrink { 50% { transform: scale(0.8); } 100% { transform: scale(0.92); } }
+
+/* ---------- a rig: a glyph in parts that plays one gesture (the rail, the room's toolbar) ----------
+   Todor (2026-09-23): "skeleton animations where it can be: a book that leafs through, a mechanism that does something
+   interesting". A rig is drawn by Icons.rig (ui/icons.js), one masked element per part; Icons.playOnHover gives it .play
+   when the pointer arrives at its control and takes it off when the gesture is over, so a gesture always plays whole.
+   Every gesture ends in the glyph's own pose (a tile in the slot of the next, a leaf on the other page, a copy where the
+   part it copies started), so taking .play off moves nothing. Only transform and opacity move, so the compositor draws
+   the frames; every duration is --t-gesture or a share of it. Percentages are of the glyph's box: 24 units of the
+   sprite's grid, so a unit is 4.1667%. */
+
+/* the plus turns a quarter, one bar after the other: the upright one leads, the level one follows and catches up (the
+   bars closing like scissors into one slanted line read as a stroke through it, experiments/241-hover-rigs) */
+.rig-plus.play > .p-v { animation: rig-quarter-lead var(--t-gesture) var(--ease-soft); }
+.rig-plus.play > .p-h { animation: rig-quarter-follow var(--t-gesture) var(--ease-soft); }
+/* "…": the three dots hop one after another, as a menu with more in it */
+.rig-more.play > .p-a { animation: rig-hop calc(var(--t-gesture) * 0.7) var(--ease-soft); }
+.rig-more.play > .p-b { animation: rig-hop calc(var(--t-gesture) * 0.7) var(--ease-soft) calc(var(--t-gesture) * 0.15); }
+.rig-more.play > .p-c { animation: rig-hop calc(var(--t-gesture) * 0.7) var(--ease-soft) calc(var(--t-gesture) * 0.3); }
+/* Projects: the two behind lift one after the other while the front one settles, as a stack leafed through */
+.rig-projects.play > .p-front { animation: rig-settle calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-projects.play > .p-mid { animation: rig-lift calc(var(--t-gesture) * 0.8) var(--ease-soft) calc(var(--t-gesture) * 0.1); }
+.rig-projects.play > .p-back { animation: rig-lift calc(var(--t-gesture) * 0.8) var(--ease-soft) calc(var(--t-gesture) * 0.2); }
+@keyframes rig-lift { 40% { transform: translateY(-12.5%); } 80%, to { transform: none; } }
+@keyframes rig-settle { 40% { transform: translateY(4.17%); } 80%, to { transform: none; } }
+@keyframes rig-hop { 35% { transform: translateY(-16.67%); } 70%, to { transform: none; } }
+@keyframes rig-quarter-lead { 70%, to { transform: rotate(90deg); } }
+@keyframes rig-quarter-follow { 30% { transform: rotate(0deg); } to { transform: rotate(90deg); } }
+
+/* Onboarding (Todor, 02.10; a fourth drawing 03.10): someone comes aboard, and that is where the gesture ends (Todor).
+   The person on the deck gives way to the same person on the quay (a crossfade where each stands, so nothing jumps),
+   who climbs the gangway in steps (2.4 units across, 2.9 up), takes the steps to the place on the deck and becomes the
+   person at rest again, with a hop; then the wind fills the sail and the pennant flies, the boat rocks once, the gull
+   flaps and comes round and the waves run a wave's length past. Two and a half gestures long, as a story is */
+.rig-ship > :is(.p-hull, .p-mast, .p-sail, .p-jib, .p-flag, .p-gangway) { transform-origin: 51.04% 70%; }
+.rig-ship > .p-sail { transform-origin: 57.08% 54.58%; }
+.rig-ship > .p-flag { transform-origin: 54.17% 13.75%; }
+.rig-ship > .p-gull { transform-origin: 18.33% 21.25%; }
+.rig-ship.play > :is(.p-hull, .p-mast, .p-jib, .p-gangway) { animation: rig-ship-rock calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+.rig-ship.play > .p-sail { animation: rig-ship-sail calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+.rig-ship.play > .p-flag { animation: rig-ship-flag calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+.rig-ship.play > .p-gull { animation: rig-ship-gull calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+.rig-ship.play > .p-waves { animation: rig-ship-waves calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+.rig-ship.play > .p-person { animation: rig-ship-aboard calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+.rig-ship.play > .p-climber { animation: rig-ship-climb calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+/* the boat rocks as one about its hull (the rotate property, so that the sail's fill and the person's hop keep their own
+   scale and translate); the sail, the pennant and the person turn about points of their own, so a small translate
+   brings each to where a turn about the hull would put it (Bob's review: at 128 px they stood upright, 4 px off) */
+@keyframes rig-ship-rock { 74% { rotate: 0deg; } 82% { rotate: -3deg; } 92% { rotate: 1.5deg; } }
+@keyframes rig-ship-sail {
+  66% { scale: 1 1; }
+  76% { scale: 1.16 1.03; }
+  88% { scale: 0.97 1; }
+  74% { rotate: 0deg; translate: 0 0; }
+  82% { rotate: -3deg; translate: -0.82% -0.3%; }
+  92% { rotate: 1.5deg; translate: 0.4% 0.16%; }
+}
+@keyframes rig-ship-flag {
+  66% { scale: 1 1; rotate: 0deg; translate: 0 0; }
+  72% { scale: 1.35 1; rotate: -8deg; }
+  74% { translate: 0 0; }
+  80% { scale: 0.75 1; rotate: 2.75deg; }
+  82% { rotate: 0.25deg; translate: -2.95% -0.09%; }
+  88% { scale: 1.12 1; rotate: -2.3deg; }
+  92% { rotate: 0.5deg; translate: 1.47% 0.1%; }
+  96% { scale: 1 1; rotate: 0.75deg; }
+}
+@keyframes rig-ship-gull {
+  10% { transform: translate(0, 0) scaleY(-0.6); }
+  20% { transform: translate(6%, -2%) scaleY(1); }
+  30% { transform: translate(12%, -4%) scaleY(-0.6); }
+  40% { transform: translate(18%, -3%) scaleY(1); }
+  55% { transform: translate(22%, -1%); opacity: 0; }
+  56% { transform: translate(-8%, 2%); opacity: 0; }
+  75% { transform: translate(-3%, 1%) scaleY(-0.6); opacity: 1; }
+  85% { transform: translate(0, 0) scaleY(1); }
+}
+@keyframes rig-ship-waves { to { transform: translateX(-25%); } }
+@keyframes rig-ship-aboard {
+  6%, 60% { opacity: 0; translate: 0 0; }
+  62% { opacity: 1; translate: 0 0; }
+  68% { translate: 0 -6.25%; }
+  74% { translate: 0 0; rotate: 0deg; }
+  82% { translate: -1.05% 0.08%; rotate: -3deg; }
+  92% { translate: 0.52% -0.02%; rotate: 1.5deg; }
+}
+@keyframes rig-ship-climb {
+  from { opacity: 0; transform: translate(0, 0); }
+  6% { opacity: 1; transform: translate(0, 0); }
+  14% { transform: translate(2.5%, -4.2%); }
+  22% { transform: translate(5%, -6.04%); }
+  30% { transform: translate(7.5%, -10.3%); }
+  38% { transform: translate(10%, -12.08%); }
+  48% { transform: translate(14%, -13.3%); }
+  60% { opacity: 1; transform: translate(18.33%, -12.08%); }
+  62%, to { opacity: 0; transform: translate(18.33%, -12.08%); }
+}
+
+
+
+/* Connections (Todor, 03.10: "the plug as it is, and a more interesting animation"; and twice "it does not get in"): the
+   plug looks about for a socket, tilting one way and the other as it steps back down (3.5 units, so that 1.5 units of
+   air stay between its prongs and the socket that has come), and the socket comes down from above, as wide as the plug,
+   to stand 3 units over the glyph; the plug rises all the way in (4.1 units), its prongs gone into the socket and its
+   body flush against it, so plug and socket are one (Bob's review: the socket now covers the prongs, which before stood
+   out over it); the socket lights with a pulse about its lower edge and a spark flies on either side of the join while
+   the cord swings; it stays in, then comes out and back, and the socket goes up. Two gestures long; it ends as it began */
+.rig-plug > :is(.p-prongs, .p-body) { transform-origin: 50% 37.5%; }
+.rig-plug > .p-cord { transform-origin: 50% 70.83%; }
+.rig-plug > .p-socket { transform-origin: 50% 26.67%; }
+.rig-plug > .p-spark { transform-origin: 50% 18.33%; }
+.rig-plug.play > :is(.p-prongs, .p-body) { animation: rig-plug calc(var(--t-gesture) * 2) var(--ease-soft); }
+.rig-plug.play > .p-cord { animation: rig-plug-cord calc(var(--t-gesture) * 2) var(--ease-soft); }
+.rig-plug.play > .p-socket { animation: rig-plug-socket calc(var(--t-gesture) * 2) var(--ease-soft); }
+.rig-plug.play > .p-spark { animation: rig-plug-spark calc(var(--t-gesture) * 2) var(--ease-soft); }
+@keyframes rig-plug {
+  8% { transform: translateY(8%) rotate(-9deg); }
+  18% { transform: translateY(14.58%) rotate(8deg); }
+  26% { transform: translateY(14.58%) rotate(0deg); }
+  42%, 70% { transform: translateY(-17.08%); }
+  84% { transform: translateY(0); }
+}
+@keyframes rig-plug-cord {
+  8% { transform: translateY(8%) rotate(6deg); }
+  18% { transform: translateY(14.58%) rotate(-6deg); }
+  26% { transform: translateY(14.58%) rotate(0deg); }
+  42% { transform: translateY(-17.08%) rotate(-10deg); }
+  54% { transform: translateY(-17.08%) rotate(8deg); }
+  64%, 70% { transform: translateY(-17.08%) rotate(0deg); }
+  84% { transform: translateY(0); }
+}
+@keyframes rig-plug-socket {
+  from { opacity: 0; transform: translateY(-25%); }
+  24% { opacity: 1; transform: translateY(-12.5%); }
+  42% { transform: translateY(-12.5%) scale(1); }
+  47% { transform: translateY(-12.5%) scale(1.12); }
+  54% { transform: translateY(-12.5%) scale(1); }
+  74% { opacity: 1; transform: translateY(-12.5%); }
+  /* it goes up whole until it has let go of the prongs, and fades only then: half seen, it would show them inside it */
+  88% { opacity: 1; transform: translateY(-20.83%); }
+  to { opacity: 0; transform: translateY(-25%); }
+}
+@keyframes rig-plug-spark {
+  42% { opacity: 0; transform: scale(0.5); }
+  47% { opacity: 1; transform: scale(1.1); }
+  60% { opacity: 1; transform: scale(1.3); }
+  68%, to { opacity: 0; transform: scale(1.5); }
+}
+
+
+
+
+/* the sun's rays turn an eighth, into the next ray's place, while its core draws a breath (Settings → System: Always
+   keep the computer awake) */
+.rig-sun.play > .p-rays { animation: rig-rays var(--t-gesture) var(--ease-soft); }
+.rig-sun.play > .p-core { animation: rig-breath var(--t-gesture) var(--ease-soft); }
+@keyframes rig-rays { to { transform: rotate(45deg); } }
+@keyframes rig-breath { 45% { transform: scale(0.8); } }
+
+/* the moon rocks once, as a cradle does, and the star in its hollow twinkles (Never: the computer sleeps as usual) */
+.rig-moon > .p-star { transform-origin: 72.5% 24.17%; }
+.rig-moon.play > .p-crescent { animation: rig-rock var(--t-gesture) var(--ease-soft); }
+.rig-moon.play > .p-star { animation: rig-twinkle var(--t-gesture) var(--ease-soft); }
+@keyframes rig-rock { 30% { transform: rotate(-16deg); } 65% { transform: rotate(7deg); } }
+@keyframes rig-twinkle { 25% { opacity: 0.35; transform: scale(0.45) rotate(-45deg); } 60% { opacity: 1; transform: scale(1.3) rotate(15deg); } }
+
+/* the rooms: every tile slides into the slot of the next, clockwise, a little smaller on the way (9 units apart) */
+.rig-rooms > .p-tl { transform-origin: 31.25% 31.25%; }
+.rig-rooms > .p-tr { transform-origin: 68.75% 31.25%; }
+.rig-rooms > .p-br { transform-origin: 68.75% 68.75%; }
+.rig-rooms > .p-bl { transform-origin: 31.25% 68.75%; }
+.rig-rooms.play > .p-tl { animation: rig-slot-right var(--t-gesture) var(--ease-soft); }
+.rig-rooms.play > .p-tr { animation: rig-slot-down var(--t-gesture) var(--ease-soft); }
+.rig-rooms.play > .p-br { animation: rig-slot-left var(--t-gesture) var(--ease-soft); }
+.rig-rooms.play > .p-bl { animation: rig-slot-up var(--t-gesture) var(--ease-soft); }
+@keyframes rig-slot-right { 50% { transform: translate(18.75%, 0) scale(0.72); } to { transform: translate(37.5%, 0); } }
+@keyframes rig-slot-down { 50% { transform: translate(0, 18.75%) scale(0.72); } to { transform: translate(0, 37.5%); } }
+@keyframes rig-slot-left { 50% { transform: translate(-18.75%, 0) scale(0.72); } to { transform: translate(-37.5%, 0); } }
+@keyframes rig-slot-up { 50% { transform: translate(0, -18.75%) scale(0.72); } to { transform: translate(0, -37.5%); } }
+
+/* the viberooms: two speak in turn. The front bubble leans in from its tail and three dots type in it, one after
+   another; the bubble behind answers with a nod from its own tail. The dots are travellers: away at rest, they come
+   and go within the gesture, so it ends in the glyph's own pose (Todor, 18.10: "a special animation for rooms") */
+.rig-viberooms > .p-front { transform-origin: 20.8% 85.4%; }
+.rig-viberooms > .p-back { transform-origin: 79.2% 65.8%; }
+.rig-viberooms > :is(.p-d1, .p-d2, .p-d3) { opacity: 0; }
+.rig-viberooms.play > .p-front { animation: rig-say var(--t-gesture) var(--ease-soft); }
+.rig-viberooms.play > .p-back { animation: rig-answer var(--t-gesture) var(--ease-soft); }
+.rig-viberooms.play > :is(.p-d1, .p-d2, .p-d3) { animation: rig-type var(--t-gesture) var(--ease-soft); }
+.rig-viberooms.play > .p-d2 { animation-delay: calc(var(--t-gesture) * 0.12); }
+.rig-viberooms.play > .p-d3 { animation-delay: calc(var(--t-gesture) * 0.24); }
+@keyframes rig-say { 30% { transform: rotate(-7deg) scale(1.06); } 62% { transform: rotate(2deg) scale(0.98); } }
+@keyframes rig-answer { 25% { transform: none; } 55% { transform: translate(2%, -4%) rotate(9deg); } 80% { transform: rotate(-3deg); } }
+@keyframes rig-type { 15% { opacity: 1; transform: translateY(-8%); } 35% { opacity: 1; transform: none; } 70% { opacity: 1; } to { opacity: 0; } }
+
+/* the book leafs through: two leaves turn over from the right page onto the left, the second a little after the first,
+   lifting towards you on the way; the spine is the middle of the box. A leaf fades in as it lifts and out as it lands:
+   lying on a page it would draw that page's edges twice, a little bolder */
+.rig-skills.play > :is(.p-leaf, .p-leaf-2) { animation: rig-leaf var(--t-gesture) var(--ease-soft); }
+.rig-skills.play > .p-leaf-2 { animation-delay: calc(var(--t-gesture) * 0.25); }
+@keyframes rig-leaf {
+  from { opacity: 0; transform: perspective(40px) rotateY(0deg); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { opacity: 0; transform: perspective(40px) rotateY(-180deg); }
+}
+
+/* the gears: the big one steps aside, a smaller one comes out at the corner, the two turn together once round, and it
+   goes back in. Once round, not a tooth: a gear's teeth are not drawn quite alike, so a tooth further on would be a
+   gear a few pixels different when the gesture lets go (experiments/241-hover-rigs). The small one turns faster, by
+   the ratio of their sizes (0.76 to 0.46), and the other way. */
+.rig-settings > .p-mate { transform-origin: 73.75% 73.75%; }
+.rig-settings-solid > .p-mate { transform-origin: 70% 70%; }
+.rig-settings.play > :is(.p-hub, .p-teeth), .rig-settings-solid.play > .p-gear { animation: rig-gear calc(var(--t-gesture) * 1.75) var(--ease-soft); }
+.rig-settings.play > .p-mate, .rig-settings-solid.play > .p-mate { animation: rig-mate calc(var(--t-gesture) * 1.75) var(--ease-soft); }
+@keyframes rig-gear {
+  18% { transform: translate(-10.4%, -10.4%) scale(0.76) rotate(0deg); }
+  82% { transform: translate(-10.4%, -10.4%) scale(0.76) rotate(360deg); }
+  to { transform: translate(0, 0) scale(1) rotate(360deg); }
+}
+@keyframes rig-mate {
+  from { opacity: 1; transform: scale(0) rotate(0deg); }
+  18% { opacity: 1; transform: scale(1) rotate(0deg); }
+  82% { opacity: 1; transform: scale(1) rotate(-595deg); }
+  to { opacity: 1; transform: scale(0) rotate(-595deg); }
+}
+
+/* the fold's chevrons run the way they point: each moves one place on (7 units), the lead fades out ahead and a new
+   one comes in behind */
+.rig-expand.play > .p-trail { animation: rig-run calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-expand.play > .p-lead { animation: rig-run-out calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-expand.play > .p-next { animation: rig-run-in calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-collapse.play > .p-trail { animation: rig-run-back calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-collapse.play > .p-lead { animation: rig-run-back-out calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-collapse.play > .p-next { animation: rig-run-back-in calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+@keyframes rig-run { to { transform: translateX(29.17%); } }
+@keyframes rig-run-out { to { opacity: 0; transform: translateX(29.17%); } }
+@keyframes rig-run-in { from { opacity: 0; transform: translateX(-29.17%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes rig-run-back { to { transform: translateX(-29.17%); } }
+@keyframes rig-run-back-out { to { opacity: 0; transform: translateX(-29.17%); } }
+@keyframes rig-run-back-in { from { opacity: 0; transform: translateX(29.17%); } to { opacity: 1; transform: translateX(0); } }
+
+/* the magnifier looks around the page: a loop up to the left, over and down, leaning into it */
+.rig-search-solid.play > .p { animation: rig-look var(--t-gesture) var(--ease-soft); }
+@keyframes rig-look { 25% { transform: translate(-10%, -8%) rotate(-10deg); } 55% { transform: translate(8%, -10%) rotate(6deg); } 80% { transform: translate(6%, 4%) rotate(2deg); } }
+
+/* the pin is pressed in: its head goes down 3 units and its needle into the board (its tip is 22 units down), then it
+   springs back a little past its place and settles */
+.rig-pin-solid > .p-needle { transform-origin: 50% 91.67%; }
+.rig-pin-solid.play > .p-head { animation: rig-press var(--t-gesture) var(--ease-soft); }
+.rig-pin-solid.play > .p-needle { animation: rig-press-needle var(--t-gesture) var(--ease-soft); }
+@keyframes rig-press { 30%, 45% { transform: translateY(12.5%); } 75% { transform: translateY(-4%); } }
+@keyframes rig-press-needle { 30%, 45% { transform: scaleY(0.571); } 75% { transform: scaleY(1.14); } }
+
+/* the clock: the minute hand goes once round; the hour hand keeps its hour */
+.rig-clock-solid.play > .p-minute { animation: rig-round calc(var(--t-gesture) * 1.25) var(--ease-soft); }
+@keyframes rig-round { to { transform: rotate(360deg); } }
+
+/* export / import: the arrow going down goes out at the bottom while its copy comes in at the top, the one going up the
+   other way round, a moment later; the glyph's box clips them. The outline pair in the menu of Settings says the same. */
+.rig-transfer-solid, .rig-transfer { overflow: clip; }
+.rig-transfer-solid.play > .p-down, .rig-transfer.play > .p-down { animation: rig-out-down var(--t-gesture) var(--ease-soft); }
+.rig-transfer-solid.play > .p-down-next, .rig-transfer.play > .p-down-next { animation: rig-in-down var(--t-gesture) var(--ease-soft); }
+.rig-transfer-solid.play > .p-up, .rig-transfer.play > .p-up { animation: rig-out-up var(--t-gesture) var(--ease-soft) calc(var(--t-gesture) * 0.15); }
+.rig-transfer-solid.play > .p-up-next, .rig-transfer.play > .p-up-next { animation: rig-in-up var(--t-gesture) var(--ease-soft) calc(var(--t-gesture) * 0.15); }
+@keyframes rig-out-down { to { transform: translateY(100%); } }
+@keyframes rig-in-down { from { opacity: 1; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rig-out-up { to { transform: translateY(-100%); } }
+@keyframes rig-in-up { from { opacity: 1; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+
+/* the folder opens: its front falls open towards you on its bottom edge (19 units down) and closes again */
+.rig-folder-solid > .p-front { transform-origin: 50% 79.17%; }
+.rig-folder-solid.play > .p-front { animation: rig-open var(--t-gesture) var(--ease-soft); }
+@keyframes rig-open { from, to { transform: perspective(30px) rotateX(0deg); } 40%, 55% { transform: perspective(30px) rotateX(-62deg); } }
+
+/* ---------- the categories of Settings (Todor, 2026-09-24: "a themed picture for every category, with an animation
+   like these", the rail's book and gears). The same contract as above: each plays when the pointer arrives at its
+   entry in the menu, and once when its page opens (the picture at the top of the page); each ends in its own pose. */
+
+/* the palette tilts in the hand while its three dabs of paint are touched, one after another */
+.rig-palette > .p-a { transform-origin: 31.67% 47.5%; }
+.rig-palette > .p-b { transform-origin: 42.5% 30.83%; }
+.rig-palette > .p-c { transform-origin: 62.5% 31.67%; }
+.rig-palette.play { animation: rig-tilt var(--t-gesture) var(--ease-soft); }
+.rig-palette.play > :is(.p-a, .p-b, .p-c) { animation: rig-dab calc(var(--t-gesture) * 0.5) var(--ease-soft); }
+.rig-palette.play > .p-b { animation-delay: calc(var(--t-gesture) * 0.17); }
+.rig-palette.play > .p-c { animation-delay: calc(var(--t-gesture) * 0.34); }
+@keyframes rig-tilt { 40% { transform: rotate(-12deg); } 75% { transform: rotate(4deg); } }
+@keyframes rig-dab { 45% { transform: scale(1.8); } }
+
+/* the vibemate looks up: its antenna wags on its base, its eyes blink twice */
+.rig-bot > .p-antenna { transform-origin: 50% 35.42%; }
+.rig-bot > .p-eyes { transform-origin: 50% 55.42%; }
+.rig-bot.play > .p-antenna { animation: rig-wag var(--t-gesture) var(--ease-soft); }
+.rig-bot.play > .p-eyes { animation: rig-blink var(--t-gesture) var(--ease-soft); }
+@keyframes rig-wag { 20% { transform: rotate(20deg); } 45% { transform: rotate(-15deg); } 70% { transform: rotate(7deg); } }
+@keyframes rig-blink { 15%, 35%, 55%, 75% { transform: scaleY(1); } 25%, 65% { transform: scaleY(0.1); } }
+
+/* the phone buzzes in the hand and sends: each wave fades towards it and comes out again, the far one a moment later */
+.rig-phone > .p-body { transform-origin: 35.42% 50%; }
+.rig-phone.play > .p-body { animation: rig-buzz var(--t-gesture) var(--ease-soft); }
+.rig-phone.play > :is(.p-near, .p-far) { animation: rig-send calc(var(--t-gesture) * 0.8) var(--ease-soft); }
+.rig-phone.play > .p-far { animation-delay: calc(var(--t-gesture) * 0.2); }
+@keyframes rig-buzz { 10% { transform: rotate(-9deg); } 20% { transform: rotate(8deg); } 30% { transform: rotate(-6deg); } 40% { transform: rotate(4deg); } 50% { transform: rotate(0deg); } }
+@keyframes rig-send { 30% { opacity: 0; transform: translateX(-10%); } 65% { opacity: 1; transform: translateX(5%); } }
+
+/* a thought goes round the facts: each one lights up in turn while the links between them dim */
+.rig-graph > .p-a { transform-origin: 25.83% 29.17%; }
+.rig-graph > .p-b { transform-origin: 74.17% 26.67%; }
+.rig-graph > .p-c { transform-origin: 50% 74.17%; }
+.rig-graph.play > :is(.p-a, .p-b, .p-c) { animation: rig-node calc(var(--t-gesture) * 0.5) var(--ease-soft); }
+.rig-graph.play > .p-b { animation-delay: calc(var(--t-gesture) * 0.25); }
+.rig-graph.play > .p-c { animation-delay: calc(var(--t-gesture) * 0.5); }
+.rig-graph.play > .p-links { animation: rig-dim var(--t-gesture) var(--ease-soft); }
+@keyframes rig-node { 50% { transform: scale(1.5); } }
+@keyframes rig-dim { 50% { opacity: 0.3; } }
+
+/* the brackets step apart and the slash turns over between them: half a turn is the same slash, so it lands as it was */
+.rig-code.play > .p-left { animation: rig-apart-left var(--t-gesture) var(--ease-soft); }
+.rig-code.play > .p-right { animation: rig-apart-right var(--t-gesture) var(--ease-soft); }
+.rig-code.play > .p-slash { animation: rig-flip var(--t-gesture) var(--ease-soft); }
+@keyframes rig-apart-left { 45% { transform: translateX(-10%); } 80% { transform: translateX(2%); } }
+@keyframes rig-apart-right { 45% { transform: translateX(10%); } 80% { transform: translateX(-2%); } }
+@keyframes rig-flip { 20% { transform: rotate(0deg); } 80%, to { transform: rotate(180deg); } }
+
+/* the power button is pressed: the bar sinks, the ring gives under it and springs back */
+.rig-power > .p-ring { transform-origin: 50% 52.13%; }
+.rig-power.play > .p-bar { animation: rig-press-bar var(--t-gesture) var(--ease-soft); }
+.rig-power.play > .p-ring { animation: rig-press-ring var(--t-gesture) var(--ease-soft); }
+@keyframes rig-press-bar { 25%, 40% { transform: translateY(8%); } 70% { transform: translateY(-3%); } }
+@keyframes rig-press-ring { 30%, 42% { transform: scale(0.86); } 72% { transform: scale(1.06); } }
+
+/* the monitor wakes: its screen lights up from the middle, stays lit a moment and goes dark again; the frame takes a
+   small breath as it comes on, the stand stays where it stands (the screen's middle is 10.25 of 24 down) */
+.rig-system > :is(.p-screen, .p-light) { transform-origin: 50% 42.71%; }
+.rig-system.play > .p-screen { animation: rig-wake-frame calc(var(--t-gesture) * 1.6) var(--ease-soft); }
+.rig-system.play > .p-light { animation: rig-wake-light calc(var(--t-gesture) * 1.6) var(--ease-soft); }
+@keyframes rig-wake-frame { 22% { transform: scale(1.05); } 40% { transform: scale(1); } }
+@keyframes rig-wake-light {
+  from { opacity: 0; transform: scale(0.2, 0.05); }
+  22% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1); }
+}
+
+/* the sliders are tried: each knob runs along its rail and comes back, one after the other (7, 6 and 5 units) */
+.rig-sliders.play > .p-a { animation: rig-slide-a var(--t-gesture) var(--ease-soft); }
+.rig-sliders.play > .p-b { animation: rig-slide-b var(--t-gesture) var(--ease-soft) calc(var(--t-gesture) * 0.12); }
+.rig-sliders.play > .p-c { animation: rig-slide-c var(--t-gesture) var(--ease-soft) calc(var(--t-gesture) * 0.24); }
+@keyframes rig-slide-a { 50% { transform: translateX(29.17%); } }
+@keyframes rig-slide-b { 50% { transform: translateX(-25%); } }
+@keyframes rig-slide-c { 50% { transform: translateX(20.83%); } }
+
+/* the journal: its ribbon is tugged from the top edge, and the note on the page is written again */
+.rig-journal > .p-ribbon { transform-origin: 50% 14.58%; }
+.rig-journal > .p-lines { transform-origin: 47.92% 50%; }
+.rig-journal.play > .p-ribbon { animation: rig-tug var(--t-gesture) var(--ease-soft); }
+.rig-journal.play > .p-lines { animation: rig-write var(--t-gesture) var(--ease-soft); }
+@keyframes rig-tug { 35% { transform: scaleY(1.45); } 65% { transform: scaleY(0.9); } }
+@keyframes rig-write { 30% { transform: scaleX(0.05); } }
+
+/* the dial is tuned: its pointer turns down to the left, over to the right, and back to where it was set */
+.rig-dial > .p-pointer { transform-origin: 50% 56.25%; }
+.rig-dial.play > .p-pointer { animation: rig-tune var(--t-gesture) var(--ease-soft); }
+@keyframes rig-tune { 30% { transform: rotate(-70deg); } 70% { transform: rotate(50deg); } }
+
+/* the heartbeat runs on, like a monitor's: the beat goes out at the left, the next comes in at the right; the box clips */
+.rig-pulse { overflow: clip; }
+.rig-pulse.play > .p-beat { animation: rig-beat-out calc(var(--t-gesture) * 1.25) var(--ease-soft); }
+.rig-pulse.play > .p-beat-next { animation: rig-beat-in calc(var(--t-gesture) * 1.25) var(--ease-soft); }
+@keyframes rig-beat-out { to { transform: translateX(-100%); } }
+@keyframes rig-beat-in { from { opacity: 1; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+/* the gauge: its needle sweeps down to the left, up past its place, and settles */
+.rig-gauge > .p-needle { transform-origin: 50% 60.42%; }
+.rig-gauge.play > .p-needle { animation: rig-sweep var(--t-gesture) var(--ease-soft); }
+@keyframes rig-sweep { 30% { transform: rotate(-100deg); } 70% { transform: rotate(25deg); } }
+
+/* ---------- the surfaces' motion (Todor, 2026-09-23: "delicate but alive, and we stay light") ----------
+   The same rules as the glyphs: transform and opacity only, CSS alone (no script loop, no frame callback), the
+   motion tokens for every duration and curve (ui/tokens.js: tEnter, tBreath, tShimmer, stagger, easeSpring,
+   easeSoft), no will-change. What arrives, arrives on the spring (a message, a dialog, a room card, a menu);
+   the loops are two and each has a natural cap: the breath is only on replies being written right now (one per
+   working vibemate), the shimmer only on skeletons, one band per skeleton, and a row off screen is skipped by
+   content-visibility, so its loop is never painted. */
+
+/* a list that arrives together: each child a --stagger behind the one before, the ninth and later with the eighth */
+:where(.stagger) > :nth-child(2) { --arrive: 1; }
+:where(.stagger) > :nth-child(3) { --arrive: 2; }
+:where(.stagger) > :nth-child(4) { --arrive: 3; }
+:where(.stagger) > :nth-child(5) { --arrive: 4; }
+:where(.stagger) > :nth-child(6) { --arrive: 5; }
+:where(.stagger) > :nth-child(7) { --arrive: 6; }
+:where(.stagger) > :nth-child(n + 8) { --arrive: 7; }
+
+/* a menu opens out of the line it belongs to: it rises a little and settles (every time it is shown, not per keystroke) */
+.emoji-menu:not([hidden]) { animation: menu-in var(--t-enter) var(--ease-spring); transform-origin: 24px 100%; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
+
+/* a page of Settings arrives when it is picked in the menu, not when it is drawn again after a save (app.js marks it for
+   the one arrival): its heading rises in, then its cards, each a --stagger behind the one before */
+[data-ui="settings-category"][data-arrive] > .head { animation: page-arrive var(--t-enter) var(--ease-spring); }
+[data-ui="settings-category"][data-arrive] > .body > * { animation: page-arrive var(--t-enter) var(--ease-spring) calc(var(--stagger) * (var(--arrive, 0) + 1)) backwards; }
+@keyframes page-arrive { from { opacity: 0; transform: translateY(10px); } }
+/* a setting answers what was done to it: its Saved mark pops in beside the name, and the explanation for geeks unfolds
+   from under the row (the glasses are pressed), rising a little as it comes */
+[data-ui="setting"] .name-line .fsaved { animation: setting-saved var(--t-slow) var(--ease-spring); }
+@keyframes setting-saved { from { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.08); } }
+[data-ui="setting"] > .geek-text:not([hidden]) { animation: setting-unfold var(--t-base) var(--ease-out); }
+@keyframes setting-unfold { from { opacity: 0; transform: translateY(-6px); } }
+
+/* a reply being written breathes: a ring and a soft glow in the accent fade in and out around its bubble */
+.msg[data-streaming="1"] .bubble::after { content: ""; position: absolute; inset: calc(-1 * var(--breath-outset)); border-radius: inherit; box-shadow: 0 0 0 1.5px var(--breath-ring), 0 10px 26px -12px var(--breath-glow); opacity: 0; pointer-events: none; animation: breathe var(--t-breath) var(--ease-soft) infinite; }
+@keyframes breathe { 50% { opacity: 1; } }
+
+/* a skeleton's band of light (the band itself is drawn in components.css) */
+[data-ui="skeleton"]:not([data-shape="bubble"])::after, [data-ui="skeleton"][data-shape="bubble"] .card::after { animation: shimmer var(--t-shimmer) var(--ease-soft) infinite; }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* the rows a consent unlocked come clear: the blur lifts at once and they fade up from how faded they were (consent-lock) */
+[data-ui="consent-lock"][data-opened] > .rows { animation: consent-open var(--t-slow) var(--ease-out) both; }
+@keyframes consent-open { from { opacity: var(--consent-gate-locked-opacity); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.i, .rig > .p) { animation: none !important; transition: none; transform: none; }
+  /* the loops stop outright: a duration squeezed to nothing (theme.css) would make an endless loop flicker */
+  .msg[data-streaming="1"] .bubble::after { animation: none !important; opacity: 0.6; }
+  [data-ui="skeleton"]::after, [data-ui="skeleton"] .card::after { animation: none !important; transform: translateX(-100%); }
+  .emoji-menu:not([hidden]), .msg.landing, .room-card, [data-ui="settings-category"][data-arrive] :is(.head, .body > *), [data-ui="setting"] :is(.fsaved, .geek-text), [data-ui="consent-lock"] > .rows { animation: none !important; }
+}

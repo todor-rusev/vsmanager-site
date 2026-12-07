@@ -1,0 +1,21 @@
+NIGHT BLOOM — LAB TRANSFER REPORT
+Monday, 8 June | synthetic project data
+
+BASELINE
+  Cold transfer (slow-network fixture): 3.8 MB
+  Main cause: oversized plant photographs
+  Under 400 KB budget: FAIL
+
+OPTIMIZED
+  Cold transfer: 286 KB
+  Artwork: sized WebP previews, lazy-loaded full views
+  Route data: one compact dataset
+  Offline retest: 6 / 6 stops available after first visit
+  Under 400 KB budget: PASS
+
+SCREEN CHECKS
+  320 px  pass   next action reachable
+  390 px  pass   no sideways scrolling
+  430 px  pass   stable primary action
+
+LAB ONLY. Outdoor reception and route signage are not yet verified.

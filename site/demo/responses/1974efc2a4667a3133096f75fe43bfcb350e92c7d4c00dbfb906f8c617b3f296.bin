@@ -1,0 +1,28 @@
+# Night Bloom — project brief
+
+**A twilight garden in your pocket.**
+
+Build a friendly mobile guide for a fictional botanical garden's 20-minute evening walk. It should feel like a quietly illustrated field notebook, not a busy map app.
+
+## What the first pilot needs
+
+- Six stops, each with a title, a tiny story and an explicit direction.
+- A prominent, stable Next stop action.
+- Readable text in a low-light palette; no meaning conveyed by color alone.
+- A useful experience after the first visit, even when the connection disappears.
+- An optional map for orientation, never the only way to navigate.
+
+## Success measures
+
+| Check | Target |
+| --- | --- |
+| Initial transfer | Under 400 KB |
+| Offline after first load | All 6 stops |
+| Mobile widths | 320, 390 and 430 px |
+| Large text | Next action remains reachable |
+
+## Out of scope
+
+Accounts, live GPS, autoplay audio, real-time trail safety and a general botanical encyclopedia.
+
+The route names and outdoor conditions still need confirmation by the garden team.

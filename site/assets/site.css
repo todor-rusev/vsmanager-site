@@ -308,3 +308,14 @@ footer nav a:hover{color:var(--ink)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .pill:hover,.button:hover,.mate:hover .face,.panel:hover .art,.panel:hover .panel-face{transform:none}
 }
+
+/* Night Bloom: the actual app screenshot is the launch surface. */
+.live-demo-launch{position:relative;display:block;isolation:isolate;overflow:hidden;color:#fff;text-decoration:none;cursor:pointer}
+.live-demo-launch>img{transition:filter .22s ease,transform .35s ease;width:100%}
+.live-demo-veil{position:absolute;inset:0;display:grid;place-items:center;background:rgba(23,24,47,.53);opacity:0;transition:opacity .22s ease}
+.live-demo-launch:hover .live-demo-veil,.live-demo-launch:focus-visible .live-demo-veil{opacity:1}.live-demo-launch:hover>img,.live-demo-launch:focus-visible>img{filter:blur(1.5px);transform:scale(1.012)}
+.live-demo-cta{display:flex;flex-direction:column;gap:5px;align-items:center;padding:19px 31px 20px;border-radius:18px;background:#fffaf4;color:#202544;box-shadow:0 14px 42px #14142660;text-align:center;border:1px solid #fff}
+.live-demo-kicker{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:#676781}.live-demo-cta strong{font-size:clamp(20px,3vw,30px);line-height:1.2;font-weight:900}.live-demo-cta strong span{color:#343eaa}.live-demo-cta small{font-size:12px;color:#68667c;font-weight:600}
+.live-demo-launch:focus-visible{outline:3px solid #8077ed;outline-offset:4px}
+@media(hover:none),(pointer:coarse){.live-demo-veil{opacity:1;background:linear-gradient(0deg,#202544b8 0,transparent 62%);place-items:end center;padding:12px}.live-demo-cta{gap:3px;padding:11px 19px}.live-demo-kicker,.live-demo-cta small{display:none}.live-demo-cta strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.live-demo-launch>img,.live-demo-veil{transition:none}}

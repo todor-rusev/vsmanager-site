@@ -7,14 +7,15 @@ const extensions = { windows: "exe", mac: "dmg", linux: "deb" };
 // Production Electron shell naming, also accepting GitHub's space-to-dash
 // asset normalization. Strict installer allowlist excludes QA, update YAML,
 // blockmaps, macOS updater ZIPs, source and npm archives.
-const installerName = /^vs[ -]?manager-(\d+\.\d+\.\d+)-(windows|mac|linux)-(x64|arm64)\.(exe|dmg|deb)$/i;
+const installerName = /^vs[ -]?manager-(\d+\.\d+\.\d+)-(windows|mac|linux)-(x64|arm64|amd64)\.(exe|dmg|deb)$/i;
 
 export function classifyInstaller(asset) {
   if (typeof asset?.name !== "string" || asset.state !== "uploaded") return null;
   const match = installerName.exec(asset.name);
   if (!match) return null;
-  const [, version, system, architecture, extension] = match.map(part => part.toLowerCase());
-  if (extensions[system] !== extension) return null;
+  const [, version, system, assetArch, extension] = match.map(part => part.toLowerCase());
+  if (extensions[system] !== extension || (assetArch === "amd64" && system !== "linux")) return null;
+  const architecture = assetArch === "amd64" ? "x64" : assetArch;
   let url;
   try { url = new URL(asset.browser_download_url); } catch { return null; }
   if (url.origin !== "https://github.com" || url.username || url.password || url.search || url.hash ||

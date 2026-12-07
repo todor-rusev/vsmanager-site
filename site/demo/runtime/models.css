@@ -1,0 +1,38 @@
+/* Model services (ui/model-services/): only the arrangement of shared controls. Every surface, colour and type size
+   comes from the catalogue's controls and the wizard's cards, so the page follows each look like the rest of Settings. */
+
+.model-services-page { display: grid; gap: 22px; min-inline-size: 0; }
+.model-services-intro { display: grid; gap: 14px; min-inline-size: 0; }
+/* the two ways to a model side by side, over the model cards; each in its own grid, as a settings section of cards lays them */
+.model-services-ways, .model-services-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; min-inline-size: 0; }
+
+.model-languages { display: grid; gap: 12px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.model-language-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; }
+.model-language-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.model-need-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin: 12px 0 0; }
+.model-need-facts > div { display: grid; gap: 3px; min-inline-size: 0; }
+.model-need-facts dt { color: var(--ink-2); font-size: var(--fs-xs); }
+.model-need-facts dd { margin: 0; color: var(--ink); font-weight: var(--w-strong); overflow-wrap: anywhere; }
+.model-need-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-block-start: 14px; }
+
+.model-return-bar .notice-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.model-return-bar .notice-body > p { margin: 0; }
+/* The strip's way back is its one action (ISSUE-VYSY-4): the back type, drawn as a button that is seen; filled once the
+   model it waited for is ready. */
+.model-return-bar [data-ui="button"].model-return-back { padding-inline: 14px; border: 1px solid var(--primary-light); background: var(--primary-softer); color: var(--primary-deep); font-weight: var(--w-strong); }
+.model-return-bar [data-ui="button"].model-return-back.is-ready { border-color: transparent; background-image: var(--bevel), var(--btn-primary-bg); color: var(--btn-on-primary); box-shadow: var(--shadow-primary); }
+
+.task-progress-meter { display: grid; gap: 4px; margin-block-start: 6px; }
+.task-progress-meter progress { inline-size: 100%; block-size: 6px; accent-color: var(--primary); }
+
+.model-change-card { display: grid; gap: 10px; }
+.model-impact-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+.model-impact-list > li { display: flex; align-items: start; gap: 12px; }
+.model-impact-list .hint { display: block; margin-block-start: 2px; }
+/* the model on this computer in the chat (PLAN-60 step 9): the setup's card stands under the plan card it agreed to */
+.messages .model-setup-host { margin: 6px 0; max-width: 900px; }
+.model-setup-card { display: grid; gap: 10px; min-inline-size: 0; }
+.model-setup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.model-plan-steps { padding-inline-start: 22px; list-style: decimal; }
+.model-plan-steps > li + li { margin-block-start: 6px; }

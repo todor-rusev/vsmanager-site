@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'self'"><meta name="robots" content="noindex"><link rel="stylesheet" href="./demo-guard.css"><script src="./snapshot.js"></script><script src="./replay.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VS Manager</title>
+  <link rel="icon" href="/favicon.ico?v=12" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="/icon-256.png?v=12" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="/icon-256.png?v=12">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6f6ed2">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/looks.css">
+  <link rel="stylesheet" href="/looks-custom.css" id="looks-custom">
+  <link rel="stylesheet" href="/components.css">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/wizard.css">
+  <link rel="stylesheet" href="/models.css">
+  <link rel="stylesheet" href="/memory-explorer.css">
+  <link rel="stylesheet" href="/automations.css">
+  <link rel="stylesheet" href="/carry.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/product.css">
+</head>
+<body><div id="demo-read-only-bar"><span>Night Bloom · interactive demo</span><span class="desktop-caption">Read only · no agents connected</span><a id="demo-back" href="../">Back to website ↗</a></div><div id="demo-read-only-note" hidden role="status">This is a read-only demo.</div>
+  <div id="viberoom-root" class="viberoom-root">
+  <!-- the window arriving, after the opening of our site: here before any script runs, in the look's inks (app.css), gone
+       once the window is drawn (app.js, splashReady) -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <svg class="splash-art" viewBox="0 0 220 220">
+      <!-- the waves that go out from the main robot's head, one after another (app.css) -->
+      <circle class="ring r1" cx="110" cy="97" r="70"/>
+      <circle class="ring r2" cx="110" cy="97" r="70"/>
+      <circle class="ring r3" cx="110" cy="97" r="70"/>
+      <g class="bot">
+        <path class="wireless" pathLength="1" d="M110 62V44"/><circle class="knob" cx="110" cy="40" r="6"/>
+        <rect class="head" pathLength="1" x="66" y="62" width="88" height="70" rx="26"/>
+        <g class="face"><g class="gaze"><g class="lids"><circle class="eye" cx="92" cy="97" r="8"/><circle class="eye" cx="128" cy="97" r="8"/></g></g></g>
+      </g>
+      <!-- the three small robots: Pip (curious), Doz (sleepy), Zip (happy), their eyes at rest (ui/arrival-scene.js) -->
+      <g class="mates">
+        <g><rect x="6" y="146" width="48" height="38" rx="13"/><g class="face"><g class="gaze"><g class="lids"><circle class="mate-eye" cx="21" cy="166" r="5.98"/><path class="mate-eye" d="M43.94 166L43.9 166.64L43.77 167.28L43.56 167.89L43.28 168.47L42.92 169.01L42.49 169.49L42.01 169.92L41.47 170.28L40.89 170.56L40.28 170.77L39.64 170.9L39 170.94L38.36 170.9L37.72 170.77L37.11 170.56L36.53 170.28L35.99 169.92L35.51 169.49L35.08 169.01L34.72 168.47L34.44 167.89L34.23 167.28L34.1 166.64L34.06 166L34.08 165.74L43.92 165.74Z"/></g></g></g></g>
+        <g><rect x="86" y="166" width="48" height="38" rx="13"/><g class="face"><g class="gaze"><g class="lids"><path class="mate-eye" d="M105.77 186.48L105.76 186.63L105.64 187.24L105.43 187.84L105.16 188.4L104.81 188.92L104.39 189.39L103.92 189.81L103.4 190.16L102.84 190.43L102.24 190.64L101.63 190.76L101 190.8L100.37 190.76L99.76 190.64L99.16 190.43L98.6 190.16L98.08 189.81L97.61 189.39L97.19 188.92L96.84 188.4L96.57 187.84L96.36 187.24L96.24 186.63L96.23 186.48Z"/><path class="mate-eye" d="M123.77 186.48L123.76 186.63L123.64 187.24L123.43 187.84L123.16 188.4L122.81 188.92L122.39 189.39L121.92 189.81L121.4 190.16L120.84 190.43L120.24 190.64L119.63 190.76L119 190.8L118.37 190.76L117.76 190.64L117.16 190.43L116.6 190.16L116.08 189.81L115.61 189.39L115.19 188.92L114.84 188.4L114.57 187.84L114.36 187.24L114.24 186.63L114.23 186.48Z"/></g></g></g></g>
+        <g><rect x="166" y="146" width="48" height="38" rx="13"/><g class="face"><g class="gaze"><g class="lids"><path class="mate-eye-line" stroke-width="4.08" d="M176.2 167.68Q181 160.48 185.8 167.68"/><path class="mate-eye-line" stroke-width="4.08" d="M194.2 167.68Q199 160.48 203.8 167.68"/></g></g></g></g>
+      </g>
+    </svg>
+  </div>
+  <div id="app" class="shell view-rooms">
+    <!-- main menu: vertical, collapsible -->
+    <!-- the main menu: drawn by app-rail.js from the items app.js gives it -->
+    <nav class="rail quiet-glyphs" id="rail" aria-label="Main menu"></nav>
+
+    <!-- side column: rooms list (rooms view) or participants (room view) -->
+    <aside class="side" id="side">
+      <div class="side-rooms" id="side-rooms">
+        <div class="side-head">
+          <h2 id="side-rooms-title">Viberooms</h2>
+        </div>
+        <div id="room-search-slot"></div>
+        <div class="side-room-actions" id="side-room-actions" hidden>
+          <button type="button" id="side-new-room" class="card cta hover side-room-action"><span class="plus" data-icon="plus"></span><span class="side-action-title">New viberoom</span><span class="hint">A space for your team</span></button>
+          <button type="button" id="side-room-template" class="card cta hover side-room-action"><span class="plus" data-icon="rooms"></span><span class="side-action-title">From template</span><span class="hint">A ready-made starting point</span></button>
+        </div>
+        <!-- the column's menu, a side-menu (components.js; driven by app-side-menu.js through app-rooms.js): its list holds the rows, the chosen row's ground is laid beside it -->
+        <div class="side-menu" id="side-menu">
+          <nav data-ui="side-menu" aria-labelledby="side-rooms-title">
+            <ul class="items" id="room-list"></ul>
+          </nav>
+        </div>
+        <div class="side-menu-foot" id="side-menu-foot" hidden></div>
+      </div>
+      <div class="side-room" id="side-room" hidden>
+        <div class="side-head room">
+          <span data-ui="back" data-back=""><button data-ui="button" data-kind="ghost" type="button" id="back-to-rooms" title="Back to all viberooms"><span data-icon="back"></span><span class="label">All viberooms</span></button></span>
+          <div class="side-room-title"><h2><span id="side-room-name">Viberoom</span> <span id="side-room-emoji"></span></h2></div>
+          <button data-ui="icon-button" data-kind="ghost" data-size="sm" id="side-toggle" title="Fold this column"><span data-icon="collapse"></span></button>
+        </div>
+        <div class="side-actions">
+          <button id="invite-btn" data-ui="button" data-kind="primary" data-size="cta" data-full><span class="cta-ico" data-icon="spark"></span><span class="label">Summon a Vibemate</span></button>
+        </div>
+        <!-- the roster, a side-menu (components.js; driven by app-side-menu.js, its rows by app-participants.js): the
+             human's own row, the headcount as the heading of the vibemates, then theirs; the vibemate whose panel is
+             open stands on the ground that runs into that panel -->
+        <div id="roster">
+          <nav data-ui="side-menu" aria-label="Who is in this viberoom">
+            <ul class="items" id="participants"></ul>
+          </nav>
+        </div>
+        <div class="side-foot">
+          <button id="reconnect-all-btn" data-ui="button" data-full class="wake" hidden title="Bring offline vibemates back"><span data-icon="refresh"></span><span class="label">Wake everyone up</span></button>
+          <button id="focus-btn" data-ui="button" data-full class="hush" title="Stop every running reply; vibemates stay quiet until you speak again"><span class="hush-face" aria-hidden="true"></span><span class="label">Hush the viberoom</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- main: rooms grid or the chat -->
+    <main class="main" id="main">
+      <nav id="context-back" aria-label="Return to the source" hidden></nav>
+      <section class="home" id="home-view" hidden></section>
+      <section class="rooms-view" id="rooms-view">
+        <header class="main-head">
+          <div><h1>Your viberooms</h1><div class="hint" id="rooms-sub">Pick a viberoom or open a new one.</div></div>
+        </header>
+        <div class="rooms-grid stagger" id="rooms-grid"></div>
+      </section>
+
+      <section class="chat" id="chat-view" aria-labelledby="side-room-name" hidden>
+        <!-- the room above the band you write in: its head, its banners and its talk; the narrow room is asked of it, and the
+             band stays outside so a letter typed there does not lay the talk out again (app.css, .chat-room; TASK-84) -->
+        <div class="chat-room">
+          <header class="main-head chat-head">
+            <!-- what the toolbar fits at its width is asked of this box (app.css, .chat-bar) -->
+            <div class="chat-bar">
+              <div class="chat-toolbar quiet-glyphs">
+                <span data-ui="back" data-back=""><button id="memory-explorer-return" data-ui="button" data-kind="ghost" type="button" title="Back to memory" hidden><span data-icon="back"></span><span class="label">Memory</span></button></span>
+                <div class="chat-room-name" id="chat-room-name"></div>
+                <div class="chat-sub" id="chat-room-sub"></div>
+                <div class="chat-actions">
+                  <!-- the room's search of its whole history: the search field's type draws it here (app.js, roomSearchProps) -->
+                  <span id="search-slot" hidden></span>
+                  <button id="room-usage-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" type="button" title="Agent statistics" aria-label="Agent statistics"><span data-icon="agent-chart"></span></button>
+                  <button id="pins-btn" data-ui="chip" data-button type="button" hidden title="Pinned messages"></button>
+                  <!-- the product's own buttons for this room (app.js renderProductActions): none in viberoom -->
+                  <span id="chat-product-actions" class="chat-product-actions" hidden></span>
+                  <button id="automations-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" title="Automations: scheduled tasks and reminders" aria-label="Automations: scheduled tasks and reminders"><span data-rig="clock-solid"></span></button>
+                  <!-- carrying a room between machines (U156): out as a file, or one brought in -->
+                  <button id="carry-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" title="Export / Import" aria-label="Export or import viberooms and conversations"><span class="pad" aria-hidden="true"></span><span data-rig="transfer-solid"></span></button>
+                  <button id="chat-info-btn" data-ui="icon-button" data-size="sm" title="Viberoom settings" aria-label="Viberoom settings"><span class="pad" aria-hidden="true"></span><span data-rig="settings-solid"></span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Writing vibemates sit outside the toolbar's scrolling area. -->
+            <div id="working-now" class="working-now" hidden></div>
+          </header>
+          <!-- vibemates from the template that still need a coding agent (U73): a card each, until all are summoned -->
+          <div id="cast-banner" class="cast-banner" hidden></div>
+          <!-- a vibemate whose turn has gone quiet (F29): the fact, what we can see of it, and the three repairs -->
+          <div id="wedge-banner" class="wedge-banner" hidden></div>
+          <div id="conversation-selection" class="conversation-selection" role="status" hidden>
+            <span>Whole saved conversation selected · copy as Markdown</span>
+            <button class="linklike" data-act="copy">Copy</button>
+            <button class="linklike" data-act="clear">Cancel</button>
+          </div>
+          <div class="chat-conversation">
+            <div id="messages" class="messages" tabindex="0"></div>
+            <!-- pinned messages as a list (U70): avatar, first line, time; click jumps, × unpins -->
+            <div id="pins-panel" class="pins-panel" hidden></div>
+            <!-- timeline of the vibemates' messages (U69): a tick per message in the vibemate's colour -->
+            <div id="timeline-left" class="timeline left" hidden>
+              <div class="tl-view"></div>
+              <div class="tl-ticks"></div>
+              <div class="tl-pop" hidden></div>
+            </div>
+            <button type="button" id="jump-latest" class="jump-latest" title="Back to the latest messages" hidden><span data-icon="chevrons-down"></span></button>
+            <!-- a vibemate finished a reply while its bubble was off screen (U77): a pale note, click to jump -->
+            <div id="done-notes" class="done-notes" hidden></div>
+            <!-- timeline of your own messages (U56): a tick per message, hover for context, click to jump -->
+            <div id="timeline" class="timeline" hidden>
+              <div class="tl-view"></div>
+              <div class="tl-ticks"></div>
+              <div class="tl-pop" hidden></div>
+            </div>
+          </div>
+        </div>
+        <!-- @ and / complete what is typed in the window's one list, raised beside the message box (ui/pick-list.js) -->
+        <div id="mention-menu" class="pick-host"></div>
+        <div id="emoji-menu" class="emoji-menu" hidden></div>
+        <form id="composer" class="composer">
+          <div class="composer-grip" id="composer-grip" title="Drag to make the box taller; double-click to reset"></div>
+          <button type="button" class="smile-btn" id="emoji-btn" title="Add an emoji"><span data-icon="smile"></span></button>
+          <!-- a picture or a file from the disk (U165): pictures join the tray, a file's path goes into the words -->
+          <button type="button" class="smile-btn attach-btn" id="attach-btn" title="Attach a picture or a file (or paste / drop one)"><span data-icon="plus"></span></button>
+          <input type="file" id="attach-input" multiple hidden>
+          <div class="composer-box">
+            <!-- fragments of earlier messages you are quoting (U97); each carries the message it came from -->
+            <div class="quotes-tray" id="quotes-tray" hidden></div>
+            <div class="shots-tray" id="shots-tray" hidden></div>
+            <!-- the field is rich (plans/rich-composer.md): ui/composer.js keeps its plain text and draws quotes and pictures as numbered tokens, a vibemate's @name in its colour -->
+            <div id="input" class="composer-input" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message" spellcheck="true" data-placeholder="Message the room… @Name or /skill" aria-placeholder="Message the room… @Name or /skill" title="Enter sends, Shift+Enter is a new line; paste or drop a picture or a file"></div>
+            <!-- the voice while it listens and while its words are made (Todor #7595): it takes the field's place; ui/voice.js draws it -->
+            <div class="voice-panel" id="voice-panel" role="status" aria-live="polite" hidden><span class="vp-dot" aria-hidden="true"></span><span class="vp-words"></span><span class="vp-wave" aria-hidden="true"></span><span class="vp-time">0:00</span><span class="vp-acts"></span></div>
+          </div>
+          <!-- clears the draft (text and pictures); shown only while there is something to clear, a ghost, away from Send -->
+          <button type="button" id="composer-clear" class="composer-clear" title="Clear the message" hidden>×</button>
+          <!-- the voice (plans/voice.md): press, speak, press again, and the words land where the caret is; with no provider set it leads to Settings → Voice -->
+          <button type="button" class="smile-btn mic-btn" id="mic-btn" data-state="idle" aria-pressed="false" aria-label="Say it" data-hint="Say it: press, speak, press again"><span data-icon="mic"></span><span class="mic-time" hidden></span></button>
+          <button type="submit" class="send-btn" title="Send"><span data-icon="send"></span></button>
+        </form>
+      </section>
+
+      <section class="page" id="page-view" hidden>
+        <div class="page-inner" id="page-inner"></div>
+      </section>
+    </main>
+
+    <!-- details panel: room / agent / your vibe -->
+    <aside class="details" id="details" hidden>
+      <div class="resizer" id="details-resizer" tabindex="0" aria-label="Panel width" title="Drag, or use the arrow keys, to resize; double-click to fit"></div>
+      <div class="details-inner" id="details-inner"></div>
+    </aside>
+  </div>
+
+  <!-- A tab with no key (plans/local-interface-key.md). The window's own files load for anyone on this machine —
+       they are the same bytes everywhere and carry nothing of yours — so a bookmark, or a tab the browser
+       restored after a restart, gets this screen instead of an empty room: what is running, what this tab
+       cannot do, and the one thing that opens it. Shown by app.js when the hub says the tab has no key. -->
+  <section class="no-key" id="no-key" hidden>
+    <div class="nk-card">
+      <img class="nk-mark" src="/icon-256.png?v=12" alt="">
+      <h1>Open viberoom from its icon</h1>
+      <p>viberoom is running on this computer — this page came from it. This tab has no key, so your viberooms stay closed to it. That is what keeps anyone else signed in to this computer out of your conversations.</p>
+      <p class="nk-quiet">A tab your browser restored after a restart lands here every time. Click the <b>viberoom</b> icon and use that window; in a terminal, <code>viberoom open</code> does the same.</p>
+    </div>
+  </section>
+
+  <div class="toasts" id="toasts"></div>
+
+  <!-- dialogs -->
+  <!-- the first thing a newcomer sees (Todor, 03.10): a welcome, vibemates that come up and wave, then the name -->
+  <dialog id="profile-dialog" data-ui="dialog" class="dialog welcome"></dialog>
+
+  <!-- the first run, second step (U126): a new vibe picks a look right after its profile; a click tries it on at once -->
+  <dialog id="look-dialog" data-ui="dialog" data-size="wide" class="dialog"></dialog>
+
+  <!-- the app's own confirm box: no native browser dialogs anywhere -->
+  <dialog id="login-dialog" data-ui="dialog" class="dialog"></dialog>
+
+  <!-- a secret asked for on a card (the bot key): the value goes to the hub, whoever asked learns only the outcome -->
+  <dialog id="secret-dialog" data-ui="dialog" class="dialog"></dialog>
+
+  <!-- the setup wizard: the phone paired step by step, always at hand from Settings → Channels -->
+  <dialog id="setup-dialog" data-ui="dialog" data-size="canvas" class="dialog"></dialog>
+
+  <dialog id="confirm-dialog" data-ui="dialog" data-size="narrow" class="dialog"></dialog>
+  <dialog id="folder-change-dialog" data-ui="dialog" class="dialog folder-change-dialog"></dialog>
+
+  <dialog id="room-dialog" data-ui="dialog" class="dialog"></dialog>
+
+  <dialog id="template-dialog" data-ui="dialog" data-size="wide" class="dialog"></dialog>
+
+  <dialog id="save-template-dialog" data-ui="dialog" data-size="wide" class="dialog"></dialog>
+
+  <dialog id="invite-dialog" data-ui="dialog" data-size="wide" class="dialog"></dialog>
+
+  <!-- an attached image, enlarged (U65): click anywhere or Escape to close -->
+  <div id="lightbox" class="lightbox" hidden></div>
+  <!-- a diagram, big (U100): the drawing from the message, with zoom and pan; Escape or the backdrop closes it -->
+  <div id="diagram-view" class="diagram-view" hidden></div>
+
+  <dialog id="edit-dialog" data-ui="dialog" class="dialog"></dialog>
+
+  <dialog id="reconnect-dialog" data-ui="dialog" data-size="wide" class="dialog"></dialog>
+
+  <dialog id="erase-dialog" data-ui="dialog" data-size="narrow" class="dialog"></dialog>
+
+  <!-- folder picker (U54): a tree of the machine's folders -->
+  <dialog id="folder-dialog" data-ui="dialog" data-size="wide" class="dialog folder-dialog"></dialog>
+
+  <dialog id="file-dialog" data-ui="dialog" data-size="wide" class="dialog file-dialog light-dismiss"></dialog>
+
+  </div>
+  <script src="/vendor/marked.umd.js"></script>
+  <script src="/tokens.js"></script>
+  <script src="/words.js"></script>
+  <script src="/icons.js"></script>
+  <script src="/ui.js"></script>
+  <script src="/app-local-escape.js"></script>
+  <script src="/components.js"></script>
+  <script src="/app-field-check.js"></script>
+  <script src="/hints.js"></script>
+  <script src="/popover.js"></script>
+  <script src="/selection-action.js"></script>
+  <script src="/text-projection.js"></script>
+  <script src="/balloon.js"></script>
+  <script src="/pick-list.js"></script>
+  <script src="/dropdown.js"></script>
+  <script src="/combobox.js"></script>
+  <script src="/search-field.js"></script>
+  <script src="/date-field.js"></script>
+  <script src="/tabs.js"></script>
+  <script src="/dialog.js"></script>
+  <script src="/context-menu.js"></script>
+  <script src="/desktop.js"></script>
+  <script src="/save-file.js"></script>
+  <script src="/avatars.js"></script>
+  <script src="/fold.js"></script>
+  <script src="/keyed-list.js"></script>
+  <script src="/list-index.js"></script>
+  <script src="/history-window.js"></script>
+  <script src="/window-bodies.js"></script>
+  <script src="/timeline-slots.js"></script>
+  <script src="/carry.js"></script>
+  <script src="/memory.js"></script>
+  <script src="/memory-display.js"></script>
+  <script src="/attention.js"></script>
+  <script src="/graphiti-recovery.js"></script>
+  <script src="/memory-recovery.js"></script>
+  <script src="/automations.js"></script>
+  <script src="/layout.js"></script>
+  <script src="/agent-updates.js"></script>
+  <script src="/agent-tools.js"></script>
+  <script src="/composer.js"></script>
+  <script src="/drafts.js"></script>
+  <script src="/voice.js"></script>
+  <script src="/reader.js"></script>
+  <script src="/passage.js"></script>
+  <script src="/arrival-scene.js"></script>
+  <script src="/app-lifetime.js"></script>
+  <script src="/app-setup-flow.js"></script>
+  <script src="/app-reading-owner.js"></script>
+  <script src="/app-navigation.js"></script>
+  <script src="/app-screen-lifetime.js"></script>
+  <script src="/app-dom-lifetime.js"></script>
+  <script src="/app-transport.js"></script>
+  <script src="/app-requests.js"></script>
+  <script src="/app-owned-json.js"></script>
+  <script src="/app-settings-model.js"></script>
+  <script src="/app-hub-status-model.js"></script>
+  <script src="/app-service-facts-model.js"></script>
+  <script src="/app-vendor-flow-model.js"></script>
+  <script src="/app-picture-status-model.js"></script>
+  <script src="/app-room-facts.js"></script>
+  <script src="/app-room-directory.js"></script>
+  <script src="/app-room-reader.js"></script>
+  <script src="/app-history-loading.js"></script>
+  <script src="/app-history-reconciliation.js"></script>
+  <script src="/app-conversation-state.js"></script>
+  <script src="/app-message-projections.js"></script>
+  <script src="/app-conversation-reader.js"></script>
+  <script src="/app-timeline-reader.js"></script>
+  <script src="/app-conversation-list-reader.js"></script>
+  <script src="/app-tool-details.js"></script>
+  <script src="/app-message-text-work.js"></script>
+  <script src="/app-settings-commands.js"></script>
+  <script src="/app-room-commands.js"></script>
+  <script src="/app-room-dialog.js"></script>
+  <script src="/app-room-mark.js"></script>
+  <script src="/app-flow.js"></script>
+  <script src="/app-rail.js"></script>
+  <script src="/app-room-panel.js"></script>
+  <script src="/app-closed-rooms.js"></script>
+  <script src="/app-confirm-dialog.js"></script>
+  <script src="/app-typing.js"></script>
+  <script src="/app-text-edit.js"></script>
+  <script src="/app-folder-picker.js"></script>
+  <script src="/app-folder-change.js"></script>
+  <script src="/app-file-viewer.js"></script>
+  <script src="/video-card.js"></script>
+  <script src="/app-message-parts.js"></script>
+  <script src="/app-message-tools.js"></script>
+  <script src="/app-message-text.js"></script>
+  <script src="/app-activity-attention.js"></script>
+  <script src="/dashed-outline.js"></script>
+  <script src="/vibemate-identity.js"></script>
+  <script src="/app-message-bubble.js"></script>
+  <script src="/app-message-actions.js"></script>
+  <script src="/app-message-devtools.js"></script>
+  <script src="/diagram-normalization.js"></script>
+  <script src="/app-message-renderer.js"></script>
+  <script src="/app-code-colours.js"></script>
+  <script src="/app-code-copy.js"></script>
+  <script src="/app-diagram-renderer.js"></script>
+  <script src="/app-rich-text-view.js"></script>
+  <script src="/app-message-previews.js"></script>
+  <script src="/app-message-copy.js"></script>
+  <script src="/app-lightbox.js"></script>
+  <script src="/app-diagram-view.js"></script>
+  <script src="/app-composer-menu.js"></script>
+  <script src="/app-rules-editor.js"></script>
+  <script src="/app-attachment-trays.js"></script>
+  <script src="/app-composer-sizing.js"></script>
+  <script src="/app-room-frame-preparation.js"></script>
+  <script src="/app-corner-notes.js"></script>
+  <script src="/app-wedge-card.js"></script>
+  <script src="/app-attention-view.js"></script>
+  <script src="/app-timeline-view.js"></script>
+  <script src="/app-conversation-list.js"></script>
+  <script src="/app-empty-conversation.js"></script>
+  <script src="/app-message-reference.js"></script>
+  <script src="/app-message-references.js"></script>
+  <script src="/app-message-waiting.js"></script>
+  <script src="/app-inline-editor.js"></script>
+  <script src="/app-conversation-search.js"></script>
+  <script src="/app-quote-selection.js"></script>
+  <script src="/app-conversation-selection.js"></script>
+
+  <script src="/app-working-now.js"></script>
+  <script src="/app-pins.js"></script>
+  <script src="/app-context-ring.js"></script>
+  <script src="/app-panel-width.js"></script>
+  <script src="/app-dialog-sizing.js"></script>
+  <script src="/app-panel-view.js"></script>
+  <script src="/app-panel-navigation.js"></script>
+  <script src="/app-setting-fold.js"></script>
+  <script src="/app-skill-checks.js"></script>
+  <script src="/app-guide-view.js"></script>
+  <script src="/app-controls.js"></script>
+  <script src="/app-composer-emoji.js"></script>
+  <script src="/app-toast-view.js"></script>
+  <script src="/app-runtime-notices.js"></script>
+  <script src="/app-participants.js"></script>
+  <script src="/app-agent-panel.js"></script>
+  <script src="/app-agent-config.js"></script>
+  <script src="/app-invite-dialog.js"></script>
+  <script src="/app-login-dialog.js"></script>
+  <script src="/app-edit-dialog.js"></script>
+  <script src="/app-secret-dialog.js"></script>
+  <script src="/app-home.js"></script>
+  <script src="/app-side-menu.js"></script>
+  <script src="/app-rooms.js"></script>
+  <script src="/app-skills-page.js"></script>
+  <script src="/app-connections-page.js"></script>
+  <script src="/app-onboarding-page.js"></script>
+  <script src="/app-template-form.js"></script>
+  <script src="/app-template-dialog.js"></script>
+  <script src="/app-template-picker.js"></script>
+  <script src="/app-reconnect.js"></script>
+  <script src="/app-profile-dialog.js"></script>
+  <script src="/app-look-dialog.js"></script>
+  <script src="/app-me-page.js"></script>
+  <script src="/app-erase-dialog.js"></script>
+  <script src="/app-settings-view.js"></script>
+  <script src="/app-feature-consent.js"></script>
+  <script src="/app-voice-settings.js"></script>
+  <script src="/app-memory-check.js"></script>
+  <script src="/app-wizard.js"></script>
+  <script src="/app-memory-check-view.js"></script>
+  <script src="/app-memory-services.js"></script>
+  <script src="/app-memory-setup-model.js"></script>
+  <script src="/app-memory-setup-session.js"></script>
+  <script src="/app-memory-setup-dialog.js"></script>
+  <script src="/app-memory-settings.js"></script>
+  <script src="/memory-settings-model.js"></script>
+  <script src="/vendor/memory-graph.js"></script>
+  <script src="/memory-explorer-model.js"></script>
+  <script src="/memory-explorer-view.js"></script>
+  <script src="/app-memory-explorer.js"></script>
+  <script src="/app-diagnostics-settings.js"></script>
+  <script src="/app-channels-settings.js"></script>
+  <script src="/app-vibelink-settings.js"></script>
+  <script src="/app-telegram-setup.js"></script>
+  <script src="/app-settings-screen.js"></script>
+  <script src="/app-settings-form.js"></script>
+  <script src="/product.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

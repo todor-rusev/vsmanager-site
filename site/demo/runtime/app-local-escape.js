@@ -1,0 +1,1 @@
+(function(root){"use strict";if(root.VIBEROOM_LOCAL_ESCAPE)return;const attribute="data-escape-local";const contains=target=>typeof target?.closest==="function"&&!!target.closest(`[${attribute}]`);root.VIBEROOM_LOCAL_ESCAPE=Object.freeze({attribute,contains})})(globalThis);
