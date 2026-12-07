@@ -1,3 +1,4 @@
+// Native demo revision: c4393e8a18d85b2e2a5141a9ae0035976ee5d15d2af40f44440638e8ae063d11
 /* Scope is only /demo/. Unknown requests and every mutation are refused.
  * No request is forwarded to a hub, an external host or the visitor's machine. */
 const root=new URL('./',self.location.href);
@@ -17,6 +18,9 @@ async function replay(event){const request=event.request,url=new URL(request.url
   if(url.pathname.startsWith(root.pathname)){
     if(request.method!=='GET')return denied();
     // Only the static files within this demo directory may be retrieved.
+    // The next document's scripts must use the current deployment index, not
+    // a previously open demo's in-memory index.
+    if(request.mode==='navigate'&&url.pathname.endsWith('/window.html'))indexPromise=undefined;
     return fetch(request);
   }
   const data=await index(),path=canonical(url),method=request.method;
