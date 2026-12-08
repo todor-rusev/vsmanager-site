@@ -92,39 +92,32 @@ main>section {max-width:var(--site-width);margin:0 auto;padding:54px 28px;scroll
 .vendors .tape:nth-child(2n){transform:rotate(1.3deg)}
 .vendors .tape:hover{transform:none}
 .vendors img{width:14px;height:14px;object-fit:contain}
-.stage{position:relative;aspect-ratio:600/560;width:100%;min-width:0}
+.stage{position:relative;aspect-ratio:600/640;width:100%;min-width:0}
 .beams{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);overflow:visible}
 .beam{fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 6;opacity:.28}
-.project-card{position:absolute;top:17%;left:17%;width:66%;z-index:2;border-radius:19px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lift)}
+.project-card{position:absolute;top:15%;left:16.5%;width:67%;z-index:2;margin:0;border-radius:19px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lift)}
+.hero-project-shot{width:100%;height:auto;background:#f8f8fa}
 .room-top{display:flex;align-items:center;justify-content:space-between;gap:7px;background:var(--paper-2);padding:12px 13px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 .room-top strong{font-size:15px;color:var(--ink);font-weight:900}
 .dots{display:inline-flex;align-items:center;gap:4px;flex:none}
 .dots i{width:7px;height:7px;border-radius:50%;background:#e69583}
 .dots i:nth-child(2){background:#d7bb66}.dots i:nth-child(3){background:#88bc99}
-.project-body{padding:14px}
-.stage-caption{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.1em;color:var(--muted);font-weight:900;margin:0 0 8px}
-.stage-caption span{text-transform:none;letter-spacing:0;color:var(--ink-2);font-size:9px}
-.stage-room{display:flex;align-items:center;gap:8px;padding:9px;background:var(--tint);border-radius:9px;margin:6px 0;color:var(--ink);min-width:0}
-.room-mark{display:block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--tint-ink);opacity:.9}
-.stage-room b,.stage-task b{display:block;font-size:12px;font-weight:900;line-height:1.2}
-.stage-room small,.stage-task small{display:block;color:var(--ink-2);font-size:10px;line-height:1.25}
-.stage-room .room-status{margin-left:auto;color:var(--tint-ink);font-weight:900;font-size:9px;white-space:nowrap}
-.board-caption{margin-top:17px}
-.stage-boards{display:flex;gap:5px}
-.stage-boards span{flex:1;background:var(--paper-2);border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;color:var(--ink-2);font-size:10px;font-weight:800}
-.stage-boards b{color:var(--accent)}
-.stage-task{margin-top:10px;display:flex;align-items:center;gap:7px;padding:9px 7px;border:1px solid var(--line);border-radius:9px}
-.stage-task>small{margin-left:auto;white-space:nowrap;color:var(--muted);font-weight:800;font-size:9px}
-.task-dot{width:8px;height:8px;background:var(--coral);border-radius:50%;flex:none}
 .mate{position:absolute;z-index:3;margin:0;text-align:center;width:19%}
 .mate .face{display:block;border-radius:29%;background:var(--tint);box-shadow:var(--shadow-lift);padding:4px;transform:rotate(var(--lean,0deg));transition:transform 200ms ease}
 .mate:hover .face{transform:rotate(0) translateY(-3px)}
 .mate img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:24%}
 .mate figcaption{margin-top:7px;padding:5px 8px;display:inline-flex;white-space:nowrap;color:var(--tint-ink);background:var(--tint);font-size:12px;transform:rotate(var(--lean,0deg))}
 .mate figcaption small{font-weight:600;font-size:10px}
-.mate-nova{top:0;left:0;--lean:-5deg}
-.mate-kai{top:25%;right:0;--lean:5deg}
-.mate-rio{bottom:16%;left:0;--lean:-4deg}
+.mate-kevin{top:0;left:0;--lean:-5deg}
+.mate-stuart{top:26%;right:0;--lean:5deg}
+.mate-dave{bottom:14%;left:0;--lean:-4deg}
+.board-float{position:absolute;z-index:3;width:18%;margin:0;text-align:center;background:var(--tint);color:var(--tint-ink);border:1px solid color-mix(in srgb,var(--tint-ink) 12%,transparent);border-radius:16px;box-shadow:var(--shadow);padding:4px 3px 7px;transform:rotate(var(--board-lean));transition:transform 200ms ease}
+.board-float:hover{transform:rotate(0) translateY(-2px)}
+.board-float img{width:100%;height:auto}
+.board-float figcaption{font-size:clamp(9px,1vw,12px);font-weight:900;line-height:1.1}
+.board-notes{right:3%;top:0;--board-lean:5deg}
+.board-tasks{right:0;bottom:18%;--board-lean:4deg}
+.board-discussions{left:0;top:32%;--board-lean:-6deg}
 .you{position:absolute;bottom:0;right:1%;background:var(--coral);color:var(--coral-ink);padding:10px 15px;z-index:3;font-size:18px;transform:rotate(4deg)}
 .you span{display:block;font-size:10px;font-weight:800}
 .stage-note{position:absolute;bottom:4px;left:4%;right:36%;font-size:11px;color:var(--muted);text-align:center;margin:0}
@@ -250,13 +243,18 @@ footer nav a:hover{color:var(--ink)}
   .hero{gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   h1{font-size:clamp(46px,6.2vw,66px)}
   .hero .lede{font-size:16px}
-  .stage-room b,.stage-task b{font-size:10px}.stage-room small,.stage-task small{font-size:9px}
-  .stage-room{padding:7px 6px;gap:6px}.project-body{padding:10px}
+  .room-top{font-size:10px;padding:9px 10px}.room-top strong{font-size:12px}
   .mate figcaption{font-size:10px;padding:4px 6px}.mate figcaption small{font-size:9px}
   .you{font-size:15px;padding:7px 10px}
   .panel{padding:22px}.panel h3{font-size:24px}.panel .art,.panel-face{width:48px;height:48px}
   .bar nav,.site-header nav{gap:14px}
   .dl{padding:18px}.dl.is-current::before{font-size:9px;padding:3px 6px}
+}
+/* Keep the real project screenshot large enough on tablets. */
+@media(max-width:900px) and (min-width:721px){
+  .hero{grid-template-columns:1fr;gap:26px}
+  .hero .wide-break{display:none}
+  .stage{max-width:540px;margin:0 auto}
 }
 @media(max-width:720px){
   main>section{padding:37px 20px;scroll-margin-top:64px}
@@ -269,8 +267,7 @@ footer nav a:hover{color:var(--ink)}
   .hero .lede{font-size:17px;margin:20px 0 23px}
   .eyebrow{margin-bottom:17px}
   .stage{max-width:540px;margin:0 auto}
-  .project-card{left:17%;width:66%;top:17%}.project-body{padding:13px}
-  .stage-room b,.stage-task b{font-size:12px}.stage-room small,.stage-task small{font-size:10px}
+  .project-card{left:16.5%;width:67%;top:15%}
   .real-words{display:block;margin-bottom:24px}.real-words p{margin-top:15px}
   .window{border-radius:14px}.note{display:none}
   .feature-grid{grid-template-columns:1fr;gap:16px}.feature-image{padding:12px}.feature-shot figcaption{padding:17px 18px 20px}.feature-shot h3{font-size:21px}
@@ -285,6 +282,21 @@ footer nav a:hover{color:var(--ink)}
   .faq-layout{display:block}.faq-layout h2{margin-bottom:12px}
   footer{padding:23px 20px;gap:14px 18px}footer nav{margin-left:0}
 }
+@media(max-width:500px){
+  .stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;aspect-ratio:auto;padding:0 5px}
+  .stage .beams{display:none}
+  .project-card{position:relative;inset:auto;width:100%;grid-column:1/-1}
+  .mate{position:relative;inset:auto;width:100%;max-width:100px;justify-self:center;grid-row:2}
+  .mate-kevin,.board-notes{grid-column:1}
+  .mate-stuart,.board-tasks{grid-column:2}
+  .mate-dave,.board-discussions{grid-column:3}
+  .mate figcaption{font-size:10px}
+  .board-float{position:relative;inset:auto;width:100%;max-width:100px;justify-self:center;grid-row:3}
+  .board-float figcaption{font-size:10px}
+  .board-float img{max-height:60px;object-fit:contain}
+  .you{position:relative;inset:auto;grid-column:1/-1;justify-self:end;transform:rotate(2deg)}
+  .stage-note{position:static;grid-column:1/-1}
+}
 @media(max-width:430px){
   .bar,.site-header{padding-inline:14px}
   .brand-full{display:none}.brand-compact{display:inline}
@@ -294,13 +306,6 @@ footer nav a:hover{color:var(--ink)}
   .hero h1{font-size:clamp(43px,11vw,53px)}
   .cta{gap:13px}.pill.coral{font-size:14px;padding:13px 17px}
   .vendors{gap:6px;margin-top:17px}
-  .stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;aspect-ratio:auto;padding:0 5px}
-  .stage .beams{display:none}
-  .project-card{position:relative;inset:auto;width:100%;grid-column:1/-1}
-  .mate{position:relative;inset:auto;width:100%;max-width:100px;justify-self:center}
-  .mate figcaption{font-size:10px}
-  .you{position:relative;inset:auto;grid-column:1/-1;justify-self:end;transform:rotate(2deg)}
-  .stage-note{position:static;grid-column:1/-1}
   .get h2{gap:10px;font-size:44px}
   .dl.is-current::before{font-size:10px;top:12px;right:11px}
 }
