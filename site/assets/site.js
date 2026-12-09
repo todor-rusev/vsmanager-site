@@ -95,17 +95,17 @@ export function renderDownloads(cards, result, availability=config) {
       output.textContent = pending.length ? (storeAvailable ? "Available on Microsoft Store. " : "")+pendingMessage() :
         storeAvailable ? "Available on Microsoft Store; check GitHub for direct downloads." :
         result.state === "unreachable" ? "Release feed could not be reached. Check the releases page." :
-        result.state === "preview" ? "Local preview ? public release availability is checked on the live site." :
+        result.state === "preview" ? "Local preview — public release availability is checked on the live site." :
         "No public installer for this platform is listed yet.";
       addListing();links.replaceChildren(fragment);continue;
     }
     if(storeAvailable){for(const asset of matching)fragment.append(directAlternative(asset,system,allMatching.length>1,signing(asset)));}
     else for(const [i,asset] of matching.entries()){
-      const arch=architectureLabel(system,asset.architecture),label=system==="mac"?(i===0?`Download ? ${arch}`:arch):allMatching.length>1?`Download ? ${arch}`:`Download for ${SYSTEMS[system]}`;
+      const arch=architectureLabel(system,asset.architecture),label=system==="mac"?(i===0?`Download · ${arch}`:arch):allMatching.length>1?`Download · ${arch}`:`Download for ${SYSTEMS[system]}`;
       fragment.append(installerControl(system,asset,label,i===0?"button primary":"button outline",false,signing(asset)));
     }
     const sharedVersion=matching.every(asset=>asset.version===matching[0].version);
-    const details=storeAvailable?"":matching.length===1?metadata(matching[0]):sharedVersion?[...matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${formatBytes(asset.size)}`.trim()),`v${matching[0].version}`].join(" ? "):matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${metadata(asset)}`).join(" ? ");
+    const details=storeAvailable?"":matching.length===1?metadata(matching[0]):sharedVersion?[...matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${formatBytes(asset.size)}`.trim()),`v${matching[0].version}`].join(" · "):matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${metadata(asset)}`).join(" · ");
     const messages=[details];
     const unsigned=matching.filter(asset=>signing(asset)==="unsigned");
     if(unsigned.length){
@@ -114,7 +114,7 @@ export function renderDownloads(cards, result, availability=config) {
       output.classList.add("unsigned-note");
     }
     if(pending.length){messages.push(pendingMessage());output.classList.add("is-pending");addListing();}
-    output.textContent=messages.filter(Boolean).join(" ? ");
+    output.textContent=messages.filter(Boolean).join(" · ");
     links.replaceChildren(fragment);
   }
 }
