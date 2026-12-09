@@ -1,4 +1,4 @@
-import { SYSTEMS, RELEASES, STORE_URL, STORE_PRODUCT_ID, isUnsignedWindowsInstaller, formatBytes, architectureLabel, visitorSystem, loadLatest } from "./releases.js";
+import { SYSTEMS, RELEASES, STORE_URL, STORE_PRODUCT_ID, windowsInstallerSigning, formatBytes, architectureLabel, visitorSystem, loadLatest } from "./releases.js";
 import { PRODUCTION_HOSTS, setupAnalytics } from "./analytics.js";
 
 const config = window.VSM_SITE_CONFIG || {};
@@ -53,8 +53,9 @@ function showUnsignedNotice(asset, trigger, storeAvailable) {
   // Prefer the recommended channel, or the non-downloading choice.
   (storeAvailable?actions.querySelector("[data-store-product]"):cancel).focus();
 }
-function installerControl(system,asset,caption,appearance,storeAvailable=false) {
-  if(!isUnsignedWindowsInstaller(asset))return installerLink(system,asset,caption,appearance);
+function installerControl(system,asset,caption,appearance,storeAvailable,signing) {
+  if(signing==="pending")throw Error("Unverified Windows installer cannot be linked");
+  if(signing!=="unsigned")return installerLink(system,asset,caption,appearance);
   const trigger=document.createElement("button");trigger.type="button";trigger.className=appearance;trigger.textContent=caption;
   trigger.setAttribute("aria-haspopup","dialog");
   trigger.dataset.event="windows_unsigned_notice_open";
@@ -62,9 +63,9 @@ function installerControl(system,asset,caption,appearance,storeAvailable=false) 
   trigger.addEventListener("click",()=>showUnsignedNotice(asset,trigger,storeAvailable));
   return trigger;
 }
-function directAlternative(asset,system,withArch=false) {
+function directAlternative(asset,system,withArch,signing) {
   const wrapper=document.createElement("p");wrapper.className="direct-channel";
-  const link=installerControl(system,asset,withArch?`or download ${architectureLabel(system,asset.architecture)} from GitHub`:"or download from GitHub","direct-download",true);
+  const link=installerControl(system,asset,withArch?`or download ${architectureLabel(system,asset.architecture)} from GitHub`:"or download from GitHub","direct-download",true,signing);
   const details=document.createElement("span");details.textContent=" · "+metadata(asset);wrapper.append(link,details);return wrapper;
 }
 export function renderDownloads(cards, result, availability=config) {
@@ -74,32 +75,46 @@ export function renderDownloads(cards, result, availability=config) {
     const system = card.dataset.os;
     const output = card.querySelector("[data-release-state]");
     const links = card.querySelector("[data-links]");
-    const matching = result.installers.filter(asset => asset.system === system).sort((a,b)=>system==="mac"?(a.architecture==="arm64"?-1:1)-(b.architecture==="arm64"?-1:1):(a.architecture==="x64"?-1:1)-(b.architecture==="x64"?-1:1));
+    const allMatching = result.installers.filter(asset => asset.system === system).sort((a,b)=>system==="mac"?(a.architecture==="arm64"?-1:1)-(b.architecture==="arm64"?-1:1):(a.architecture==="x64"?-1:1)-(b.architecture==="x64"?-1:1));
+    const signatures=availability.windowsInstallerSignatures ?? config.windowsInstallerSignatures ?? {};
+    const signing=asset=>windowsInstallerSigning(asset,signatures);
+    const pending=allMatching.filter(asset=>signing(asset)==="pending");
+    const matching=allMatching.filter(asset=>signing(asset)!=="pending");
     const storeAvailable = system === "windows" && availability.windowsStoreAvailable === true;
     const fragment=document.createDocumentFragment();output.classList.remove("unsigned-note","is-pending");
+    const addListing=()=>{
+      if(storeAvailable){const direct=document.createElement("p");direct.className="direct-channel";direct.append(fallbackLink(system,"direct-download"));fragment.append(direct);}
+      else fragment.append(fallbackLink(system));
+    };
+    const pendingMessage=()=>pending.length===allMatching.length
+      ? "Direct Windows downloads are awaiting signature verification."
+      : `Signature verification is pending for ${pending.map(a=>architectureLabel(system,a.architecture)).join(", ")}.`;
     if(storeAvailable)fragment.append(storeAction());
     if (!matching.length) {
       output.classList.add("is-pending");
-      output.textContent = result.state === "unreachable" ? "Release feed could not be reached. Check the releases page." :
-        result.state === "preview" ? "Local preview — public release availability is checked on the live site." :
+      output.textContent = pending.length ? (storeAvailable ? "Available on Microsoft Store. " : "")+pendingMessage() :
+        storeAvailable ? "Available on Microsoft Store; check GitHub for direct downloads." :
+        result.state === "unreachable" ? "Release feed could not be reached. Check the releases page." :
+        result.state === "preview" ? "Local preview ? public release availability is checked on the live site." :
         "No public installer for this platform is listed yet.";
-      if (storeAvailable) {
-        output.textContent = "Available on Microsoft Store; check GitHub for direct downloads.";
-        const direct=document.createElement("p");direct.className="direct-channel";direct.append(fallbackLink(system,"direct-download"));fragment.append(direct);
-      }else fragment.append(fallbackLink(system));
-      links.replaceChildren(fragment);continue;
+      addListing();links.replaceChildren(fragment);continue;
     }
-    if(storeAvailable){for(const asset of matching)fragment.append(directAlternative(asset,system,matching.length>1));}
+    if(storeAvailable){for(const asset of matching)fragment.append(directAlternative(asset,system,allMatching.length>1,signing(asset)));}
     else for(const [i,asset] of matching.entries()){
-      const arch=architectureLabel(system,asset.architecture),label=system==="mac"?(i===0?`Download · ${arch}`:arch):matching.length>1?`Download · ${arch}`:`Download for ${SYSTEMS[system]}`;
-      fragment.append(installerControl(system,asset,label,i===0?"button primary":"button outline"));
+      const arch=architectureLabel(system,asset.architecture),label=system==="mac"?(i===0?`Download ? ${arch}`:arch):allMatching.length>1?`Download ? ${arch}`:`Download for ${SYSTEMS[system]}`;
+      fragment.append(installerControl(system,asset,label,i===0?"button primary":"button outline",false,signing(asset)));
     }
     const sharedVersion=matching.every(asset=>asset.version===matching[0].version);
-    output.textContent=storeAvailable?"":matching.length===1?metadata(matching[0]):sharedVersion?[...matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${formatBytes(asset.size)}`.trim()),`v${matching[0].version}`].join(" · "):matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${metadata(asset)}`).join(" · ");
-    if (matching.some(isUnsignedWindowsInstaller)) {
-      const info=matching.find(isUnsignedWindowsInstaller);
-      output.textContent=(storeAvailable?"":metadata(info)+" · ")+"The direct Windows installer is unsigned. Windows may show an unknown publisher warning.";output.classList.add("unsigned-note");
+    const details=storeAvailable?"":matching.length===1?metadata(matching[0]):sharedVersion?[...matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${formatBytes(asset.size)}`.trim()),`v${matching[0].version}`].join(" ? "):matching.map(asset=>`${architectureLabel(system,asset.architecture)} ${metadata(asset)}`).join(" ? ");
+    const messages=[details];
+    const unsigned=matching.filter(asset=>signing(asset)==="unsigned");
+    if(unsigned.length){
+      const label=allMatching.length>1?unsigned.map(asset=>architectureLabel(system,asset.architecture)).join(", ")+" Windows installer":"direct Windows installer";
+      messages.push(`The ${label}${unsigned.length>1?"s are":" is"} unsigned. Windows may show an unknown publisher warning.`);
+      output.classList.add("unsigned-note");
     }
+    if(pending.length){messages.push(pendingMessage());output.classList.add("is-pending");addListing();}
+    output.textContent=messages.filter(Boolean).join(" ? ");
     links.replaceChildren(fragment);
   }
 }

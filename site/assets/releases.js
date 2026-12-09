@@ -32,9 +32,13 @@ export function classifyInstaller(asset) {
     downloadCount: Number.isSafeInteger(asset.download_count) && asset.download_count >= 0 ? asset.download_count : null };
 }
 
-// Disclosures are tied to the verified installer, not guessed for future releases.
-export function isUnsignedWindowsInstaller(asset) {
-  return asset?.system === "windows" && asset.version === "1.0.6" && asset.architecture === "x64";
+// The public release feed supplies metadata, not Authenticode verification.
+// A release-agent-confirmed version/architecture is needed for a direct EXE.
+export function windowsInstallerSigning(asset, verifications = {}) {
+  if (asset?.system !== "windows") return null;
+  const key = `${asset.version}/${asset.architecture}`;
+  const status = Object.hasOwn(verifications, key) ? verifications[key] : "pending";
+  return status === "signed" || status === "unsigned" ? status : "pending";
 }
 
 export function installersInRelease(release) {
