@@ -12,6 +12,10 @@ window.VSM_SITE_CONFIG = Object.freeze({
     // site owner, 2026-12-09); SHA-256
     // 17b6d07eee00d58000157bda7dc7024fb79a65f9478c187ef900c2d02bc17fdf.
     "1.0.8/x64": "unsigned",
+    // Public GitHub v1.0.9 x64 EXE, Authenticode NotSigned (release agent and
+    // site owner, 2026-12-10); SHA-256
+    // 3a979273f5e4f0b9c9f43ad14b409c2f5eebe46da5d8b53c2a252df72ba24517.
+    "1.0.9/x64": "unsigned",
   }),
   analytics: Object.freeze({ provider: "umami", websiteId: "581ea585-8f7b-4be7-993e-4561b8bcb263", scriptUrl: "https://cloud.umami.is/script.js" }),
 });
