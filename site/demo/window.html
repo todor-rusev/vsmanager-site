@@ -95,6 +95,8 @@
 
     <!-- main: rooms grid or the chat -->
     <main class="main" id="main">
+      <!-- what is new and needs you, over every view (ui/attention.js mountBanner) -->
+      <div id="attention-banner" class="attention-banner" hidden></div>
       <nav id="context-back" aria-label="Return to the source" hidden></nav>
       <section class="home" id="home-view" hidden></section>
       <section class="rooms-view" id="rooms-view">
@@ -118,7 +120,7 @@
                 <div class="chat-actions">
                   <!-- the room's search of its whole history: the search field's type draws it here (app.js, roomSearchProps) -->
                   <span id="search-slot" hidden></span>
-                  <button id="room-usage-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" type="button" title="Agent statistics" aria-label="Agent statistics"><span data-icon="agent-chart"></span></button>
+                  <button id="room-usage-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" type="button" title="Agent statistics" aria-label="Agent statistics"><span class="pad" aria-hidden="true"></span><span data-icon="agent-chart"></span></button>
                   <button id="pins-btn" data-ui="chip" data-button type="button" hidden title="Pinned messages"></button>
                   <!-- the product's own buttons for this room (app.js renderProductActions): none in viberoom -->
                   <span id="chat-product-actions" class="chat-product-actions" hidden></span>
@@ -232,6 +234,8 @@
   <dialog id="setup-dialog" data-ui="dialog" data-size="canvas" class="dialog"></dialog>
 
   <dialog id="confirm-dialog" data-ui="dialog" data-size="narrow" class="dialog"></dialog>
+  <!-- the chat's patterns as squares, opened from Settings → Appearance → Chat pattern: a press on one picks it -->
+  <dialog id="pattern-dialog" data-ui="dialog" class="dialog light-dismiss" aria-labelledby="pattern-dialog-title" aria-describedby="pattern-dialog-lead"></dialog>
   <dialog id="folder-change-dialog" data-ui="dialog" class="dialog folder-change-dialog"></dialog>
 
   <dialog id="room-dialog" data-ui="dialog" class="dialog"></dialog>
@@ -260,6 +264,7 @@
 
   </div>
   <script src="/demo-boot.js"></script>
+  
   
   
   

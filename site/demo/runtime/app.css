@@ -15,10 +15,16 @@
      too short to feel); --hover-delay-slow guards the big hover popups a passing pointer must not
      trip (the timeline card, the vibemate's bubble; 400 ms — Todor asked for a clearly resting
      pointer). Milliseconds; the script reads both through hoverDelayMs(), the reveal rule below
-     applies the default in CSS, a look can retune both. */
+     applies the default in CSS, a look can retune both. --hint-delay is the wait of a control's hint
+     (ui/hints.js), each one, the next along a row too (800 ms; Todor, 08.12.2026). */
   --hover-delay: 50ms;
   --hover-delay-slow: 400ms;
+  --hint-delay: 800ms;
 }
+/* A link the window draws wears the look's link ink, not the browser's blue and purple, which no dark paper reads
+   (Todor, 09.12.2026: the setup guides of Updates for your agents); a component that colours its links keeps its own
+   (:where adds no weight). */
+:where(a[href]) { color: var(--link-ink); text-decoration-color: var(--link-underline); text-underline-offset: 2px; }
 /* What a hover REVEALS waits the default; feedback that only recolors stays instant, and leaving is
    instant too (the base rules carry no delay). New hover-revealed controls belong on this list.
    The tool pills of a reply (tool-fold, the hub's action row) wait it too (Todor, 24.09): a pointer
@@ -148,14 +154,15 @@
 /* The chosen place's ground (Todor, 18.10): drawn by the rail's script under the chosen item, it opens like a funnel
    into the column beside the rail, in that column's own colour, so the item and its page read as one shape. Its
    corners, round and hollow, are the look's radius (square in Terminal); the script moves it, so it has no transition of its own. */
-.rail-pad { --ground-radius: var(--r-lg); position: absolute; z-index: 1; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.rail-pad { --ground-radius: var(--r-lg); display: var(--rail-pad-display); position: absolute; z-index: 1; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .rail-pad path { fill: var(--pad-color); }
+.rail-pad path.rail-pad-rim { fill: none; stroke: var(--rail-pad-rim); stroke-width: var(--rail-pad-rim-width); }
 .rail-pad[hidden] { display: none; }
 /* the ground lies over the rules and the tree's lines, which stay with the rail, and under every button and heading */
 .rail > .rail-head, .rail > .rail-items, .rail > .rail-foot { position: relative; }
 .rail :is(.rail-item, .rail-logo, .rail-toggle, .rail-scroll-controls) { position: relative; z-index: 2; }
 /* the chosen item stands on the ground and keeps no tile of its own; this outranks .rail-item.active further down */
-.rail .rail-item[data-padded], .rail .rail-item[data-padded]:hover { background: transparent; box-shadow: none; }
+.rail .rail-item[data-padded], .rail .rail-item[data-padded]:hover { background: var(--rail-padded-bg); box-shadow: var(--rail-padded-shadow); }
 .rail [data-padded]::after { opacity: 0 !important; }
 .rail-project-heading:not([data-stuck]), .rail-project-heading:has([data-padded]) { background: transparent; }
 .rail.pad-on-place .rail-item[data-nav].active { background: transparent; box-shadow: none; }
@@ -215,7 +222,7 @@
 /* the chosen project is told by the ground the rail lays under it, not by a tile of its own */
 .rail-project-heading .rail-product-item.active { background:transparent; box-shadow:none; color:var(--primary); }
 .rail-hidden-count { position:absolute; z-index:2; bottom:-3px; left:50%; transform:translateX(-50%); padding:0 4px; min-width:18px; border:var(--screen-px) solid var(--rail-rule); border-radius:var(--r-pill); background:var(--rail-cut); color:var(--rail-ink); font-size:calc(10px * var(--fs-scale)); font-weight:var(--w-bold); line-height:14px; text-align:center; }
-.rail-project-heading .rail-count { background:var(--unread-grad); min-width:18px; text-align:center; z-index:2; }
+.rail-project-heading .rail-count { background:var(--unread-grad); text-align:center; z-index:2; }
 /* the line runs from under the project to the last viberoom's middle; each viberoom hangs a dot on it */
 .rail-project-rooms { --tree-x:7px; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:4px 0 4px 14px; }
 /* the line is a border, as the ring around a project's mark is an outline: a box of the same width as its background was
@@ -262,12 +269,6 @@
   .rail-grouped .rail-items { gap: 4px; }
 }
 .rail-room { flex: none; }
-.closed-viberooms { flex:none; margin:12px 22px 22px; padding:16px 20px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--soft); color:var(--ink); }
-.closed-viberooms summary { cursor:pointer; font-weight:var(--w-bold); }
-.closed-viberooms summary .hint { margin-left:8px; }
-.closed-viberooms ul { list-style:none; padding:0; margin:12px 0 0; max-height:32vh; overflow-y:auto; }
-.closed-viberooms li { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--border); }
-.closed-viberooms .closed-room-name { flex:1; min-width:0; overflow-wrap:anywhere; }
 .rail-room [data-ui="room-mark"] { width: 40px; height: 40px; border-radius: var(--room-mark-radius-rail); font-size: 16px; opacity: 0.72; transition: opacity var(--t-base) var(--ease-out); }
 .rail-room [data-ui="room-mark"][data-kind="emoji"] { font-size: 21px; }
 /* on hover the square stays where it is and only its emoji or letter comes alive (Todor, 2026-09-23): the square
@@ -275,7 +276,7 @@
 .rail-room:hover [data-ui="room-mark"] { opacity: 1; }
 .rail-room.active, .rail-room.active:hover { background: transparent; box-shadow: none; }
 .rail .rail-room.active [data-ui="room-mark"] { opacity: 1; color: var(--ink); background: transparent; box-shadow: none; }
-.rail-room .rail-count { background: var(--unread-grad); min-width: 18px; text-align: center; z-index: 2; }
+.rail-room .rail-count { background: var(--unread-grad); text-align: center; z-index: 2; }
 .rail-room .rail-count.bump { animation: badge-pop 360ms var(--ease-pop); }
 @keyframes badge-pop { 0% { transform: scale(0.6); } 55% { transform: scale(1.3); } 100% { transform: scale(1); } }
 .rail[data-open] .rail-items { align-items: stretch; padding: 0 14px; }
@@ -298,7 +299,7 @@
 .update-pop .up-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .update-pop .up-text { line-height: 1.4; }
 .update-pop .up-text b { color: var(--ink); }
-.update-pop .up-go { align-self: flex-start; }
+.update-pop .up-go, .update-pop .an-go { align-self: flex-start; }
 /* the same pop, for a restart that was asked for and is waiting for the vibemates to finish (F17): two ways out, side by side */
 .update-pop .up-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .update-pop .up-side { flex: none; display: flex; flex-direction: column; gap: 2px; }
@@ -319,7 +320,7 @@
 .rail-item[data-attention="error"] .ico::after { background: var(--notice-danger-glyph); }
 .rail-item[data-attention="info"] .ico::after { background: var(--notice-info-glyph); opacity: .6; }
 .rail-item[data-attention] .ico[data-attention-count]::after { content: attr(data-attention-count); top: 4px; right: 4px; width: auto; min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box;
-  border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 14px; text-align: center; color: var(--snow); }
+  border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 14px; text-align: center; color: var(--settings-nav-dot-ink); }
 .rail-item:hover { color: var(--rail-hover-ink); }
 .rail-item.active { background: var(--rail-active-bg); color: var(--rail-active-ink); box-shadow: var(--rail-active-shadow); }
 .rail-item.me { background: var(--rail-active-bg); box-shadow: var(--shadow-tile); }
@@ -360,7 +361,8 @@
   .rail :is(.rail-item .ico .i, .rail-item .ico .avatar, .rail-logo .mark, .rail-toggle .i, .rm-glyph, .rm-pic), .chat-toolbar .i { transition: none; transform: none !important; }
   :is(.rail-item, .rail-toggle)::after { transform: none !important; }
 }
-.rail-count { position: absolute; top: -4px; right: -4px; background: var(--primary); color: var(--tile-count-ink); border-radius: var(--r-pill); font-size: calc(10px * var(--fs-scale)); padding: 0 6px; font-weight: var(--w-bold); line-height: calc(16px * var(--fs-scale)); box-shadow: 0 0 0 2px var(--bg); }
+/* a circle for one digit, as tall as it is wide; more digits stretch it into a pill */
+.rail-count { position: absolute; top: -4px; right: -4px; background: var(--primary); color: var(--tile-count-ink); border-radius: var(--r-pill); font-size: calc(10px * var(--fs-scale)); box-sizing: border-box; min-width: calc(18px * var(--fs-scale)); height: calc(18px * var(--fs-scale)); padding: 0 calc(5px * var(--fs-scale)); font-weight: var(--w-bold); line-height: calc(18px * var(--fs-scale)); box-shadow: 0 0 0 2px var(--rail-count-ring); }
 .rail[data-open] .rail-count { position: static; margin-left: auto; box-shadow: none; }
 .rail-live { position: absolute; top: 0; right: 0; }
 .rail[data-open] .rail-live { position: static; margin-left: auto; }
@@ -382,7 +384,7 @@
    chosen row's ground (the side menu's hill, components.css), which runs across that gap into the pane and tucks under its edge, so no seam is
    left between the two; the lists inside scroll on their own. The reach is a registered length (components.css):
    Chrome gives this margin 0 for a calc() in a plain token (probed, 2026-10-23) */
-.side { grid-area: side; background-color: var(--side-bg); background-image: var(--side-fade); border-radius: var(--panel-radius); box-shadow: var(--panel-edge); display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: clip; overflow-clip-margin: var(--ground-reach); }
+.side { grid-area: side; --flow-edge-paint: var(--side-bg); background-color: var(--side-bg); border-radius: var(--side-corners); box-shadow: var(--side-edge); display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: clip; overflow-clip-margin: var(--ground-reach); }
 .side-rooms, .side-room { display: flex; flex-direction: column; min-height: 0; flex: 1; animation: fade-in var(--t-base) var(--ease-out); }
 .side-rooms { position: relative; }
 .side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 20px 20px 8px; }
@@ -456,11 +458,17 @@
   @keyframes usage-rise { from { transform: scaleY(0); } }
   @keyframes usage-appear { from { opacity: 0; } }
 }
-/* A column whose chosen entry stands on a ground that rises out of its right edge (app-flow.js) keeps its scrollbar on
-   the left, clear of that ground (Todor, 22.10). A scrollbar stands where the box's lines end, so the box runs right to
-   left and gives what it holds back left to right; nothing in it aligns by that direction. */
-.settings-side { direction: rtl; }
-.settings-side > * { direction: ltr; }
+/* The Settings menu keeps its scrollbar on the right, under the chosen entry's ground that rises out of that edge
+   (app-flow.js; the ground's layer lies over the menu), and shows its thumb only while the pointer is over the menu
+   (Todor, 10.12.2026; it stood on the left, clear of the ground, from 22.10). The gutter stays, so nothing moves when
+   the thumb appears. */
+.settings-side::-webkit-scrollbar-thumb { background: transparent; }
+.settings-side:hover::-webkit-scrollbar-thumb { background: var(--sb-thumb); background-clip: padding-box; }
+.settings-side:hover::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); background-clip: padding-box; }
+@supports not selector(::-webkit-scrollbar) {
+  .settings-side { scrollbar-color: transparent transparent; }
+  .settings-side:hover { scrollbar-color: var(--sb-thumb) transparent; }
+}
 /* the roster: a side-menu (app-participants.js), the column's growing part (so the foot stays at the bottom); its list
    scrolls as every menu's does, so the chosen row's ground follows it and reaches out of the column into the panel
    beside; the faces 44 px wide, the notices under a row beginning where its words do */
@@ -614,6 +622,13 @@
 #roster .p-trouble { display: grid; gap: 3px; margin-top: 4px; padding: 6px 8px; border-radius: var(--r-sm); background: var(--warm); color: var(--warm-ink); font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-text); line-height: 1.4; white-space: normal; min-width: 0; overflow-wrap: anywhere; }
 #roster .p-trouble b { font-weight: var(--w-bold); }
 #roster .p-trouble .fix, .trouble .fix { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+/* A trouble box is as wide as its place, whatever it holds (Todor, 09.12: Deep's "Log in to Deep Agents Code" widened
+   its box past the card, and the words above it were laid out on that width and cut at the card's edge). Its one
+   column is its own width, not its widest piece; a way out never grows past it: its words end in an ellipsis and its
+   hint says them whole. */
+:is(#roster .p-trouble, .trouble) { grid-template-columns: minmax(0, 1fr); }
+:is(#roster .p-trouble, .trouble) .fix [data-ui="button"] { max-width: 100%; min-width: 0; }
+:is(#roster .p-trouble, .trouble) .fix [data-ui="button"] > .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #roster .p-fix { margin-top: 5px; display: flex; justify-content: flex-end; } /* the way in sits at the row's right edge (Todor) */
 /* the way in for an offline vibemate whose vendor is logged out (U147): the button centred, the sentence under it */
 .details-inner .pp-login { margin: 0 4px 12px; text-align: center; }
@@ -665,7 +680,13 @@
 .room-card h3 { font-size: calc(16px * var(--fs-scale)); overflow-wrap: anywhere; }
 .room-card .rc-topic { color: var(--muted); font-size: calc(12.5px * var(--fs-scale)); font-weight: var(--w-text); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .room-card .rc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-strong); color: var(--faint); }
-.room-card.current { box-shadow: 0 0 0 2px var(--primary); }
+/* whether a room is opened in the current hub session: an opened one says "Opened" beside its signals; an unopened or closed room
+   stands quieter (its mark and faces faded, its name in the quiet ink) until the pointer
+   comes to it */
+.room-card .rc-head .rc-state { display: flex; align-items: center; gap: 8px; flex: none; }
+.room-card[data-unloaded] h3 { color: var(--muted); }
+.room-card[data-unloaded] :is(.rc-title [data-ui="room-mark"], .avatar-stack) { filter: grayscale(0.7); opacity: 0.6; transition: filter var(--t-base), opacity var(--t-base); }
+.room-card[data-unloaded]:is(:hover, :focus-visible) :is(.rc-title [data-ui="room-mark"], .avatar-stack) { filter: none; opacity: 1; }
 .room-card .rc-dir { font-family: var(--mono); font-size: calc(10.5px * var(--fs-scale)); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- home: the welcome page behind the logo ---------- */
@@ -770,6 +791,17 @@
    laid the whole talk out again, its timelines' ticks and all (TASK-84: 110-170 ms a letter at a slow machine's pace,
    10 ms with the band outside). The chat stays the box the emoji menu stands in, as it was while it was the container. */
 .chat-room { container: room-chat / inline-size; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+/* A floating band (composer.float): the room runs on under the band by the band's height and the room above it, the band is
+   laid over it, and what stands at the talk's foot (its last message, the strips, the jump and the notes) keeps clear
+   above the band. Not floating, the overlap is nothing and the room ends where the band begins. */
+/* it runs to the band's foot, not the window's: below the band nothing of the talk shows again (Todor, 10.12) */
+.chat { --composer-overlap: calc(var(--composer-float) * (var(--composer-h, calc(var(--composer-min-h) + var(--composer-extra-h))) + var(--composer-gap))); }
+.chat > .chat-room { margin-bottom: calc(-1 * var(--composer-overlap)); }
+.chat > .composer { z-index: 6; }
+.chat .messages { padding-bottom: calc(12px + var(--composer-overlap)); }
+.chat .timeline { bottom: calc(14px + var(--composer-overlap)); }
+.chat .jump-latest { bottom: calc(4px + var(--composer-overlap)); }
+.chat .done-notes { bottom: calc(16px + var(--composer-overlap)); }
 /* While another view shows, the conversation keeps its layout (TASK-105, app.js setView): skipped, invisible, out of the
    flow at the size it has in it, so coming back needs no layout of the whole list. */
 .chat[data-parked] { content-visibility: hidden; opacity: 0; position: absolute; inset: 0; pointer-events: none; }
@@ -835,7 +867,7 @@
 }
 /* the room's words follow the human's size with no ceiling; the window's own words stop at UI_SCALE_CAP (app.js) */
 .messages, .composer { --fs-scale: var(--chat-fs, 1); }
-.messages { --message-gap: 14px; position: relative; flex: 1; overflow-y: auto; scrollbar-width: none; padding: 12px 22px; display: flex; flex-direction: column; gap: var(--message-gap); background: var(--canvas-pattern) content-box, var(--grad-canvas); background-size: var(--canvas-pattern-size), auto; }
+.messages { --message-gap: 14px; position: relative; flex: 1; overflow-y: auto; scrollbar-width: none; padding: 12px 22px; display: flex; flex-direction: column; gap: var(--message-gap); background: var(--canvas-pattern-layers), var(--grad-canvas); }
 /* the chat has no scrollbar of the browser's: the strips are its scrollbar (Todor #7957, #7969; createTimeline) */
 .messages::-webkit-scrollbar { display: none; }
 .messages .history-placeholder { box-sizing: border-box; display: flex; align-items: stretch; justify-content: center; flex-direction: column; gap: 8px; color: var(--muted); padding: 8px; }
@@ -906,6 +938,24 @@
 /* a pinned message wears nothing on the bubble (U154, Todor: the badge on the corner was too much);
    the pin in the head row marks it, the strips lead to it */
 .bubble { position: relative; }
+/* Plain Light leaves replies on the paper. A quiet rule marks their end before the activity below; pointing at the
+   reply swaps that rule for a frame. Plain has no bubble padding, so set the frame off its words like the reply ring. */
+:root[data-look="plain-light"] .msg.agent:not([data-streaming="1"]) > .bubble-col > .bubble.has-reply-words::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 6px;
+  background: linear-gradient(90deg, var(--lav-2) 75%, transparent);
+  pointer-events: none;
+  transition: opacity var(--t-fast) var(--ease-out);
+}
+:root[data-look="plain-light"] .msg.agent:is(:hover, :focus-within):not([data-streaming="1"]) > .bubble-col > .bubble.has-reply-words::after {
+  opacity: 0;
+}
+:root[data-look="plain-light"] .msg.agent:is(:hover, :focus-within):not([data-streaming="1"]) > .bubble-col > .bubble.has-reply-words {
+  outline: var(--screen-px) solid var(--lav-2);
+  outline-offset: var(--breath-outset);
+}
 .msg.mine .bubble-col > .msg-head { flex-direction: row-reverse; }
 /* a line of the hub sits under the faces, or, where the look sets its lines as the room's other asides, centred
    between two hairlines (hubRow.lineDir, lineAlign, lineGap, rule) */
@@ -977,7 +1027,7 @@
    as tall as the author's face (26px, app.js activityAuthor): 13px past the row's top padding. An open group's tray
    puts its head there, as tall, past the tray's padding. */
 /* Match the message-edge rule's specificity too: a source's first historical row keeps the same gap as its siblings. */
-.messages :is(.msg, .background-current-row).product-activity.activity-tree-row { --activity-tree-fold: 0px; --activity-tree-above: calc(var(--message-gap) + var(--activity-tree-fold) + var(--activity-stack-lift, 0px)); --activity-tree-head: calc(var(--activity-row-row-pad-y) + 13px); position: relative; padding-top: var(--activity-tree-above); margin-top: calc(-1 * var(--message-gap)); }
+.messages :is(.msg, .background-current-row).product-activity.activity-tree-row { --activity-tree-fold: 0px; --activity-tree-above: calc(var(--message-gap) + var(--activity-tree-fold)); padding-bottom: var(--activity-stack-lift, 0px); --activity-tree-head: calc(var(--activity-row-row-pad-y) + 13px); position: relative; padding-top: var(--activity-tree-above); margin-top: calc(-1 * var(--message-gap)); }
 .messages .product-activity.activity-tree-row.activity-tray-open { --activity-tree-head: calc(6px + 13px); }
 /* A tree keeps the ordinary row width until its right edge would cross the reply's right edge. */
 .activity-tree-row { --activity-tree-row-room: calc(min(var(--message-column-max), 100%) - var(--message-indent) - var(--activity-tree-offset)); }
@@ -985,11 +1035,11 @@
 .activity-tree-row [data-ui="activity-row"] > .row { grid-template-rows: minmax(26px, auto); }
 /* A folded group's strips stand above its card (components.css): the row keeps their room above the card, wherever it
    stands. The message is their stacking context, so they are drawn behind the card and never behind the room. */
-.product-activity[data-activity-stack] { isolation: isolate; --activity-stack-lift: calc(var(--activity-stack-depth) * 5px); }
+.product-activity[data-activity-stack] { isolation: isolate; --activity-stack-lift: calc(var(--activity-stack-depth) * var(--activity-row-stack-step)); }
 .product-activity[data-activity-stack="1"] { --activity-stack-depth: 1; }
 .product-activity[data-activity-stack="2"] { --activity-stack-depth: 2; }
 .product-activity[data-activity-stack="3"] { --activity-stack-depth: 3; }
-.product-activity[data-activity-stack]:not(.activity-tree-row) > [data-ui="activity-row"] { margin-top: var(--activity-stack-lift); }
+.product-activity[data-activity-stack]:not(.activity-tree-row) > [data-ui="activity-row"] { margin-bottom: var(--activity-stack-lift); }
 /* A branch that went to the bottom of its tree since it was last drawn glows once where it arrived, so the eye finds
    it; the glow moves nothing, and a person who asks for less motion is spared it too. */
 .activity-tree-arrived > :is([data-ui="activity-row"], [data-ui="activity-tray"]) { animation: activity-branch-arrived 1.4s var(--ease-out); }
@@ -1015,8 +1065,13 @@
 .vibemate-by { font-weight: var(--w-bold); color: var(--ink); }
 .vibemate-verb { color: var(--activity-row-muted-ink); }
 .vibemate-sep { color: var(--activity-row-muted-ink); }
-.vibemate-id { display: inline-flex; align-items: center; gap: 4px; font-weight: var(--w-bold); color: var(--ink); }
-.vibemate-id .vibemate-robot { flex: none; color: var(--activity-row-muted-ink); }
+/* a vibemate's chip (Todor 09.12, variant A): its own robot, larger and in its own hue, with its name on a soft pad of
+   that hue, so it reads as a helper of its own and not as a heading; the hue is mixed with the look's ink and paper */
+.vibemate-id { --mate-color: color-mix(in oklch, oklch(0.6 0.15 calc(var(--mate-hue, 200) * 1deg)) 80%, var(--ink));
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 4px; border-radius: 999px;
+  background: color-mix(in srgb, var(--mate-color) 16%, var(--panel)); border: 1px solid color-mix(in srgb, var(--mate-color) 30%, var(--panel));
+  font-weight: var(--w-bold); color: var(--ink); line-height: 1.3; }
+.vibemate-id .vibemate-robot { flex: none; color: var(--mate-color); }
 .vibemate-state { margin-left: auto; padding-left: 8px; color: var(--faint); font-size: calc(11px * var(--fs-scale)); white-space: nowrap; }
 .vibemate-card[data-tone="failed"] .vibemate-state { color: var(--tool-call-error-ink); }
 .vibemate-card[data-tone="attention"] .vibemate-state { color: var(--attention); }
@@ -1252,7 +1307,7 @@
 .search-row .search-meta { display: flex; gap: 7px; align-items: baseline; min-width: 0; color: var(--muted); font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-strong); }
 .search-row .search-room { color: var(--primary); }
 /* the writer: a vibemate's colour as much as the look keeps it for names, the rest the look's ink (as a message's name) */
-.search-row .search-who { --who: var(--ink-2); color: color-mix(in srgb, var(--who) var(--message-name-own), var(--message-name-ink)); }
+.search-row .search-who { --who: var(--ink-2); color: color-mix(in srgb, var(--who) var(--message-name-own), var(--message-name-ink)); color: oklch(from color-mix(in srgb, var(--who) var(--message-name-own), var(--message-name-ink)) max(l, var(--message-name-floor)) c h); }
 .search-row .search-seq { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 .search-row .search-by { padding: 0 6px; border-radius: var(--r-pill); background: var(--lav); color: var(--primary); font-size: calc(10px * var(--fs-scale)); }
 .search-row .search-snippet { font-weight: var(--w-soft); color: var(--ink-2); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1311,7 +1366,7 @@
 .xr-ref { all: unset; margin-left: auto; color: var(--faint); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; border-radius: 4px; }
 .xr-ref:hover, .xr-ref:focus-visible { color: var(--ink); }
 .xr-ref:focus-visible { outline: 2px solid var(--focus-ring, var(--xr)); outline-offset: 1px; }
-.msg.mine.aimed .bubble { box-shadow: inset 0 0 0 1px var(--bubble-border), 0 0 0 2px var(--timeline-flash), var(--bubble-mine-shadow); }
+.msg.mine.aimed .bubble { box-shadow: inset 0 0 0 1px var(--bubble-mine-rim), 0 0 0 2px var(--timeline-flash), var(--bubble-mine-shadow); }
 @keyframes tl-flash { 0% { box-shadow: 0 0 0 0 var(--timeline-flash); } 100% { box-shadow: 0 0 0 14px var(--timeline-flash-out); } }
 /* back to the latest messages after scrolling up */
 /* the sign alone (Todor), in the lane between the bubbles and the timeline strip, and its bottom
@@ -1357,12 +1412,17 @@
 /* Settings → Appearance (U125): the sample of the room first, the looks as a grid of cards, then what the
    human may fine-tune, by group (Paper, Bubbles, Ink, Marks, Shape), and the text; the rows are the
    adjust-row type, the sample is drawn from the types, so a look shows itself before it is saved */
-.look-preview { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; padding: 14px; background: var(--grad-canvas); border: 2px solid var(--lav-2); border-radius: var(--r-md); }
+.look-preview { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; padding: 14px; background: var(--canvas-pattern-layers), var(--grad-canvas); border: 2px solid var(--lav-2); border-radius: var(--r-md); }
 .look-preview .msg { animation: none; }
 .look-preview .sample-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .look-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .look-cards [data-ui="look-card"] { width: auto; }
 #look-dialog .look-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 6px 0 14px; }
+/* the chat's patterns as squares, plain paper first (Settings → Appearance → Chat pattern, Todor 09.12.2026) */
+/* five squares of 128 px to a row where the window has room for them, fewer where it has not (Todor #2649). The grid
+   asks for the width of five, which the dialog (as wide as its content) takes; a narrower window takes it back */
+#pattern-dialog[data-ui="dialog"] { --dialog-box: calc(var(--dialog-wide) + 60px); }
+#pattern-dialog .pattern-tiles { display: grid; grid-template-columns: repeat(auto-fill, 128px); width: 688px; max-width: 100%; justify-content: center; gap: 16px 12px; padding: 4px 0 10px; }
 .look-own { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 2px; }
 .look-own .own-only { display: inline-flex; gap: 6px; }
 .prop-window { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: calc(12px * var(--fs-scale)); font-weight: var(--w-text); }
@@ -1379,8 +1439,10 @@
 @container setting-card (max-width: 560px) { .preset-fields { grid-template-columns: minmax(0, 1fr); } }
 /* the bubble's colour under the look's bevel (an image); your own bubble is the mine image (always an image, a flat colour as a flat gradient) under the same bevel */
 .bubble { max-width: 100%; background-color: var(--bubble-bg); background-image: var(--bevel); border-radius: var(--bubble-corners); padding: var(--bubble-pad); min-width: 0; font-size: calc(var(--message-font-size) * var(--fs-scale)); font-weight: var(--w-text); line-height: 1.55; color: var(--bubble-ink); box-shadow: inset 0 0 0 1px var(--bubble-border), var(--bubble-shadow); }
-.msg.mine .bubble { background-color: transparent; background-image: var(--bevel), var(--bubble-mine-bg); color: var(--bubble-mine-ink); border-radius: var(--bubble-mine-corners); box-shadow: inset 0 0 0 1px var(--bubble-border), var(--bubble-mine-shadow); padding: var(--bubble-mine-pad); }
+.msg.mine .bubble { background-color: transparent; background-image: var(--bevel), var(--bubble-mine-bg); color: var(--bubble-mine-ink); border-radius: var(--bubble-mine-corners); box-shadow: inset 0 0 0 1px var(--bubble-mine-rim), var(--bubble-mine-shadow); padding: var(--bubble-mine-pad); }
 .msg.mine .bubble .text { color: var(--bubble-mine-ink); }
+/* The current body has not reached any present reader yet. The queued-message style below takes precedence. */
+.msg.mine.not-seen .bubble { background-image: var(--bevel), var(--bubble-mine-unseen-bg); }
 /* addressed to a vibemate that is mid-turn (U68): the hub holds it until that turn ends; the look draws it (the attention
    gradient unless it says otherwise) */
 .msg.mine.waiting .bubble { background: var(--bubble-mine-waiting-bg); box-shadow: var(--bubble-mine-waiting-shadow); }
@@ -1394,9 +1456,16 @@
 .msg.mine .mention { background: var(--bubble-mine-chip-bg); color: var(--bubble-mine-mention-ink) !important; padding: 1px 7px; border-radius: calc(6px * var(--r-scale)); font-weight: var(--w-bold); }
 .msg.mine .bubble code { background: var(--bubble-mine-code-bg); color: var(--bubble-mine-ink); }
 .msg.mine :is(.open-link, [data-ui="message-ref"], [data-ui="object-ref"]) { color: var(--bubble-mine-ink); text-decoration-color: var(--bubble-mine-link-underline); }
+/* the file under pictures or a film in your own message is on the balloon's colour, not the paper: its line about it, its
+   glyph and its commands take the balloon's inks (the paper's grey and the accent on its own tint did not read on it,
+   ISSUE-VYSY-21) */
+.msg.mine :is([data-ui="picture-card"], [data-ui="picture-mosaic"], [data-ui="video-card"]) .file .about { color: var(--bubble-mine-soft-ink); }
+.msg.mine :is([data-ui="picture-card"], [data-ui="picture-mosaic"], [data-ui="video-card"]) .file .glyph { background: var(--bubble-mine-chip-bg); color: var(--bubble-mine-ink); }
+.msg.mine :is([data-ui="picture-card"], [data-ui="picture-mosaic"], [data-ui="video-card"]) .file .acts :is([data-ui="button"][data-kind="ghost"], [data-ui="icon-button"]) { color: var(--bubble-mine-soft-ink); }
+.msg.mine :is([data-ui="picture-card"], [data-ui="picture-mosaic"], [data-ui="video-card"]) .file .acts :is([data-ui="button"][data-kind="ghost"], [data-ui="icon-button"]):hover:not(:disabled) { background: var(--bubble-mine-ghost-hover-bg); color: var(--bubble-mine-ink); }
 .msg-head { display: flex; gap: 8px; align-items: center; padding: 0 4px; }
 /* the vibemate's own colour (--who, on the name) as much as the look keeps it, the rest the look's ink for names */
-.msg-head .name { --who: var(--ink); font-weight: var(--w-bold); font-size: calc(14px * var(--fs-scale)); color: color-mix(in srgb, var(--who) var(--message-name-own), var(--message-name-ink)); }
+.msg-head .name { --who: var(--ink); font-weight: var(--w-bold); font-size: calc(14px * var(--fs-scale)); color: color-mix(in srgb, var(--who) var(--message-name-own), var(--message-name-ink)); color: oklch(from color-mix(in srgb, var(--who) var(--message-name-own), var(--message-name-ink)) max(l, var(--message-name-floor)) c h); }
 .msg-head .time { color: var(--faint); font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-text); cursor: default; white-space: nowrap; }
 /* the message's own head, not every head inside it: a file's card under the words has a head of its own, and in the
    human's message it lost its name and leaned right (probe 305) */
@@ -1492,7 +1561,11 @@
 .vibelink-settings .vl-countdown b { font-variant-numeric: tabular-nums; color: var(--ink); }
 .vibelink-settings .vl-confirmed { color: var(--mint-ink); font-weight: var(--w-bold); }
 .vibelink-settings .vl-feedback { margin: 12px 0 0; }
-.vibelink-settings .vl-section p.vl-problem { color: var(--st-error-ink); padding: 10px; border-radius: var(--r-md); background: var(--soft); }
+/* A step the person takes, not an alarm: the attention colours of a waiting state, never the error ones. */
+.vibelink-settings .vl-problem { display: grid; gap: 6px; margin-block: 4px 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--st-thinking); color: var(--ink); }
+.vibelink-settings .vl-problem-title { font-size: var(--fs-md); font-weight: var(--w-bold); }
+.vibelink-settings .vl-section .vl-problem p { margin: 0; color: var(--ink); }
+.vibelink-settings .vl-problem .ch-acts { margin-top: 6px; }
 .vibelink-settings .vl-connect-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .vibelink-settings .vl-connect-row p { flex: 1 1 180px; margin: 0; }
 .vibelink-settings .vl-peer-row { border: 1px solid var(--lav-2); border-radius: var(--r-md); padding: 12px; }
@@ -1565,6 +1638,7 @@
 @keyframes su-glow { 50% { opacity: 0.28; } }
 /* side by side while both fit, one under the other when they do not; the setup canvas keeps a minimum width and scales
    down instead of narrowing, so this follows the room the paths have, not a width threshold */
+.su-needs { margin: 0 0 6px; color: var(--ink-2); font-size: var(--fs-sm); } /* Telegram is needed where the bot is made (Todor, 08.12.2026) */
 .su-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(12px, 2.5cqi, 24px); margin: 6px 0 12px; }
 .su-path { min-inline-size: 0; border-radius: var(--r-md); background: var(--soft); padding: clamp(12px, 3cqi, 28px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.5cqi, 14px); text-align: center; font-size: var(--fs-md); }
 .su-path b { font-size: var(--fs-sm); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -1625,13 +1699,17 @@
 .ob-card[data-tone="peach"] { background: var(--peach); }
 .ob-card[data-tone="rose"] { background: var(--rose); }
 .ob-card[data-tone="warm"] { background: var(--warm); }
+.ob-card[data-blocked] { background: color-mix(in srgb, var(--panel) 88%, var(--muted)); }
+.ob-card[data-blocked]:hover { transform: none; box-shadow: none; }
+.ob-card[data-blocked] .ob-art { color: var(--muted); filter: saturate(.15); }
 .ob-art { display: grid; place-items: center; height: 104px; border-radius: calc(10px * var(--r-scale)); background: var(--login-dialog-scene-bg); color: var(--primary); }
 .ob-art svg { max-height: 96px; width: auto; }
 .ob-art .i { width: 48px; height: 48px; }
 .ob-card h3 { margin: 4px 0 0; font-size: calc(15px * var(--fs-scale)); font-weight: var(--w-bold); color: var(--ink); }
 .ob-card p { margin: 0; flex: 1; color: var(--ink-2); font-size: calc(13px * var(--fs-scale)); font-weight: var(--w-soft); line-height: 1.5; }
 /* the card's one action and, quieter beside it, "Show me"; a card that is done says so beside its title */
-.ob-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+/* the card's two buttons one under the other, the same width: where it is done, and the guide's way (Todor, 10.12.2026) */
+.ob-acts { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 .ob-card h3 [data-ui="badge"] { margin-left: 8px; vertical-align: 2px; }
 .hero-note { padding: 14px 16px; border-radius: calc(12px * var(--r-scale)); }
 .hero-note.is-what { background: var(--sky); }
@@ -1741,9 +1819,9 @@
 }
 /* everything under the Provider row waits for it: visible, unreachable */
 /* Keep the taller illustration inside the existing square beside a key field or on a key card. */
-.no-peek { display: inline-block; flex: none; width: 56px; }
+.no-peek { display: inline-block; flex: none; width: 84px; }
 .no-peek.is-card { width: 112px; }
-.no-peek svg.scene-photo { width: auto; max-width: 100%; height: 56px; margin-inline: auto; }
+.no-peek svg.scene-photo { width: auto; max-width: 100%; height: 84px; margin-inline: auto; }
 .no-peek.is-card svg.scene-photo { height: 112px; }
 .sd-blind { display: flex; align-items: center; gap: 16px; margin: 8px 0 4px; padding: 12px 14px; border-radius: calc(12px * var(--r-scale)); background: var(--login-dialog-scene-bg); }
 .sd-blind p { margin: 0; color: var(--ink-2); font-size: calc(13px * var(--fs-scale)); line-height: 1.5; }
@@ -1809,7 +1887,9 @@ table.csv tbody tr:nth-child(even) td { background: var(--table-stripe); }
 .bubble .pending i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes think { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
 /* a name written in a message: its vibemate's colour (--who, on the name) as much as the look keeps it (mention.own) */
-.mention { --who: var(--primary); font-weight: var(--w-bold); color: color-mix(in srgb, var(--who) var(--mention-own), var(--mention-ink)); background: var(--mention-bg); }
+/* a name in a message keeps the look's floor of lightness (mention.floor, message.nameFloor): its own colour can be as dark as
+   the paper (a black avatar's on a dark look). The first colour is for an engine without relative colours. */
+.mention { --who: var(--primary); font-weight: var(--w-bold); color: color-mix(in srgb, var(--who) var(--mention-own), var(--mention-ink)); color: oklch(from color-mix(in srgb, var(--who) var(--mention-own), var(--mention-ink)) max(l, var(--mention-floor)) c h); background: var(--mention-bg); }
 /* a name you can press shows so under the hand (Todor, 2026-09-22) */
 .mention { border-radius: 3px; transition: color var(--t-fast), box-shadow var(--t-fast); }
 .mention:hover { color: var(--primary); box-shadow: inset 0 -1.5px 0 currentColor; }
@@ -1972,18 +2052,18 @@ html[data-calm] .bubble .text.streamed { padding-bottom: 30px; }
 .hidden-body ul { margin: 2px 0 0; padding-left: 18px; }
 .side-foot [data-ui="button"].hush .hush-face { font-size: 22px; line-height: 1; }
 .meta .sep { color: var(--faint); margin: 0 4px; }
-.meta.seen { color: var(--primary); font-weight: var(--w-bold); }
+.meta.seen { color: var(--link-ink); font-weight: var(--w-bold); }
 .meta .ticks { letter-spacing: -0.15em; margin-right: 4px; }
 #roster [data-ui="side-menu-item"] > .body[data-mate="offline"] :is(.title, .note) { color: var(--muted); }
 /* the human's face wears a ring, so it stands apart from the vibemates */
 /* composer: one soft pill holding a smile, the field and the gradient send tile */
-.composer { position: relative; display: flex; gap: 10px; padding: 6px 8px 6px 18px; margin: var(--composer-gap) 16px; background: var(--composer-area-bg); background-attachment: fixed; border-radius: calc(20px * var(--r-scale)); align-items: center; min-height: var(--composer-min-h); transition: box-shadow var(--t-fast); }
+.composer { position: relative; display: flex; gap: 10px; padding: 6px 8px 6px 18px; margin: var(--composer-gap) 16px calc(var(--composer-gap) + var(--composer-lift)); background: var(--composer-area-bg); background-attachment: fixed; border-radius: var(--composer-area-radius); box-shadow: var(--composer-area-edge); align-items: center; min-height: calc(var(--composer-min-h) + var(--composer-extra-h)); transition: box-shadow var(--t-fast); }
 /* the top edge is a handle (U64): drag it up for a taller box; the bar shows on hover and while dragging */
 .composer-grip { position: absolute; left: 24px; right: 24px; top: -6px; height: 12px; cursor: ns-resize; z-index: 3; touch-action: none; }
 .composer-grip::after { content: ""; position: absolute; left: 50%; top: 4px; width: 44px; height: 4px; margin-left: -22px; border-radius: calc(2px * var(--r-scale)); background: var(--lav-2); opacity: 0; transition: opacity var(--t-fast), background var(--t-fast); }
 .composer-grip:hover::after, .composer.resizing .composer-grip::after { opacity: 1; background: var(--composer-focus-ring); }
 .composer.resizing { user-select: none; }
-.composer:focus-within { box-shadow: 0 0 0 2px var(--composer-focus-ring); }
+.composer:focus-within { box-shadow: var(--composer-focus-edge); }
 .composer .smile-btn { border: 0; background: transparent; color: var(--placeholder); padding: 0; display: grid; place-content: center; width: 28px; height: 28px; border-radius: calc(8px * var(--r-scale)); flex: none; }
 .composer .smile-btn .i { width: 20px; height: 20px; }
 .composer .smile-btn:hover { color: var(--primary); }
@@ -2028,6 +2108,9 @@ html[data-calm] .bubble .text.streamed { padding-bottom: 30px; }
 @keyframes vp-scan { 0%, 60%, 100% { opacity: 0.35; transform: scaleY(1); } 20% { opacity: 1; transform: scaleY(1.35); } }
 @media (prefers-reduced-motion: reduce) { .voice-panel :is(.vp-dot, .vp-wave i) { animation: none !important; transition: none; } .voice-panel[data-state="busy"] .vp-wave i { opacity: 0.7; } }
 .composer-box { flex: 1; min-width: 0; display: flex; align-items: center; box-shadow: var(--composer-shadow); background: var(--composer-bg); border-radius: var(--composer-radius); padding: 0 var(--composer-pad-x); }
+/* the line between the buttons before the field and the field (composer.toolsRule), in the gap that parts them */
+.composer > .composer-box { position: relative; }
+.composer > .composer-box::before { content: ""; position: absolute; left: -5px; top: 50%; width: 1px; height: 28px; margin-top: -14px; background: var(--composer-tools-rule); pointer-events: none; }
 
 /* images attached to a message (U59): the tray in the composer and the thumbnails in a bubble */
 .composer-box:has(.shots-tray:not([hidden])) { flex-direction: column; align-items: stretch; }
@@ -2442,7 +2525,11 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .page-inner:has(> .settings-page) { padding: 0; }
 .settings-page { position: relative; gap: var(--gap); }
 .settings-side, .settings-pages { background: var(--panel); border-radius: var(--panel-radius); box-shadow: var(--panel-edge); }
-.settings-side { display: flex; flex-direction: column; gap: 16px; padding: 18px 14px 22px 10px; scrollbar-gutter: stable; overflow-x: hidden; background-image: var(--side-fade); }
+.settings-side { --flow-edge-paint: var(--side-settings-bg); background-color: var(--side-settings-bg); display: flex; flex-direction: column; gap: 16px; padding: 18px 14px 22px 10px; scrollbar-gutter: stable; overflow-x: hidden; }
+/* A flowing selection enters the neighbouring surface by 2px (app-flow.js). Its sampled background colour must
+   actually paint that edge even when the surface has a fade over it (e.g. Clay's warm side paper). Keep the rest
+   of the look's gradient, but blend the painted edge into it instead of letting the gradient mask the join. */
+:is(.side, .settings-side) { background-image: linear-gradient(to right, var(--flow-edge-paint) 0 2px, transparent 12px), var(--side-fade); }
 .settings-page > .side-menu-ground { grid-column: 1 / 2; grid-row: 1 / 2; overflow: clip; overflow-clip-margin: var(--ground-reach); }
 /* a column that scrolls never squeezes what it holds: on a window too short for the menu, flex shrank the title (its
    min-height is 0, below) under its own words, and they lay over Appearance and Messages (BUG-180, Todor, 28.09;
@@ -2478,6 +2565,7 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .memory-settings-sections > [data-ui="settings-group"] > .group-body > .memory-settings-note { padding: 14px 18px 8px; }
 .memory-settings-choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 14px; min-inline-size: 0; }
 .memory-settings-connection-status { color: var(--setting-ink); }
+.memory-fix-spinner { vertical-align: -2px; margin-inline-end: 6px; }
 .memory-settings-service-choices { padding: 0 18px 18px; display: grid; gap: 16px; }
 .memory-settings-service-choices .memory-settings-actions > p { flex: 1 1 32ch; }
 .memory-settings-field-actions > [data-ui="text-field"] { flex: 1 1 20ch; min-inline-size: 0; }
@@ -2527,6 +2615,9 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .memory-setup-steps li { padding-block: 4px; color: var(--setting-hint-ink); }
 .memory-setup-steps li[aria-current="step"] { color: var(--setting-ink); font-weight: var(--w-strong); border-block-end: 2px solid var(--primary); }
 @media (max-width: 540px) { .memory-setup-page { padding: 16px; } }
+/* the voice's setup stands in the place of the voice page's cards while it is open (DISCUSSION-VYSY-4) */
+.voice-setup-page[hidden] { display: none; }
+[data-voice-setup-open] > :not(.voice-setup-page) { display: none; }
 .memory-setup-body { min-width: 0; overflow-wrap: anywhere; }
 .memory-setup-body > .mem-scene { width: min(240px, 50%); margin-inline: auto; }
 .memory-setup-body .actions, .memory-setup-choices { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -2881,6 +2972,16 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 #inv-agents .agent-tile { display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 6px;
   justify-items: center; padding: 10px 8px 8px; border: 1px solid var(--border); border-radius: var(--r-lg, var(--r-md)); background: var(--panel); cursor: default; }
 #inv-agents .agent-tile.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+/* A vibemate's Coding agent tiles (Todor #154): the vendor's name on up to two lines, broken between words, and under it
+   the way the tile starts it, CLI or Desktop. The tiles of a row share its rows (a subgrid), so their marks stand level, a
+   name stands just over its way and every way on one line; a one-line name leaves the space above it. A word longer
+   than the tile is cut with an ellipsis, and the tile's hint says the whole name. */
+#pp-recipe .agent-tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; justify-items: center; }
+#pp-recipe .agent-tile > [data-ui="logo-tile"] { margin-bottom: 4px; }
+#pp-recipe .at-words { display: contents; }
+#pp-recipe .at-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; align-self: end;
+  line-height: 1.25; white-space: normal; overflow-wrap: normal; text-wrap: balance; }
+#pp-recipe .at-way { font-size: calc(11px * var(--fs-scale)); line-height: 1.25; color: var(--muted); white-space: nowrap; }
 .agent-tile .at-pick { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 8px; justify-items: center; width: 100%;
   padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .agent-tile .at-pick:disabled { cursor: default; }
@@ -2916,11 +3017,18 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .agent-tile .at-radio:disabled .at-ring { border-style: dashed; border-color: var(--faint, var(--border)); }
 .agent-tile .at-radio[aria-checked="true"] .at-ring { background: var(--primary); box-shadow: inset 0 0 0 3px var(--panel); }
 .agent-tile .at-radio:not(:disabled):hover .at-ring, .agent-tile:not(.off) .at-row:not(.absent):hover .at-radio:not(:disabled) .at-ring { border-width: 2px; }
-/* what a way needs stands on one line beside it: its buttons side by side, and what the last update said as a mark */
+/* what a way needs stands on one line beside it: its buttons side by side, and what the last update said as a word (a
+   failure as a mark); the card's only tick is the selected way's */
 .agent-tile .at-row-act { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; text-align: end; }
+/* a soft button in a way's row (Install, Update, Update info) never takes the picked row's colours: in most looks they
+   are the soft button's own (--lav, then --lav-2 on a card under the pointer), and the button melted into its row
+   (Todor, 08.12). On the picked row it stands on the panel's ground, under the pointer too; in every row the pointer
+   rings it in the accent instead of tinting it. */
+.agent-tile .at-row-act { --btn-hover-shadow: inset 0 0 0 1px var(--primary); }
+.agent-tile .at-row.on .at-row-act { --btn-soft-bg: var(--panel); --btn-soft-hover-bg: var(--panel); }
 .agent-tile-update-mark { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%;
-  font-size: 10px; font-weight: var(--w-bold); line-height: 1; cursor: help; background: var(--mint-tint, var(--mint)); color: var(--mint-ink, var(--green)); }
-.agent-tile-update-mark.agent-update-error { background: var(--rose, var(--soft)); color: var(--danger); }
+  font-size: 10px; font-weight: var(--w-bold); line-height: 1; cursor: help; background: var(--rose, var(--soft)); color: var(--danger); }
+.agent-tile-update-word { font-size: calc(11px * var(--fs-scale)); color: var(--faint, var(--muted)); white-space: nowrap; cursor: help; }
 .agent-tile .at-note { font-size: calc(11px * var(--fs-scale)); color: var(--faint, var(--muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .agent-tile .at-note[data-state="checking"] { opacity: 0.75; }
 .agent-tile .at-in-use { display: inline-flex; align-items: center; gap: 4px; font-size: calc(12px * var(--fs-scale)); font-weight: var(--w-bold);
@@ -2928,7 +3036,7 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .agent-tile .at-in-use .i { width: 13px; height: 13px; }
 #inv-login { margin: 6px 0 10px; }
 /* Agent tools (Settings → Vibemates, DECISION-VYSY-3): every coding agent in one table, the installed first; a row says
-   the agent, its Desktop app and its CLI (a radio on each installed way, "in use" beside the one a summon starts), its
+   the agent, its Desktop app and its CLI (a radio on each installed way, "selected" beside the one a summon starts), its
    status for that way and what it needs. The commands to check and to update stand above it. */
 .agt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .agt-head .hint { margin: 0; }
@@ -2951,6 +3059,8 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .agent-tools .agt-way:has(input:disabled) { cursor: default; color: var(--muted); }
 .agent-tools .agt-in-use { padding: 1px 7px; border-radius: 999px; background: var(--lav); color: var(--primary-deep, var(--primary));
   font-size: calc(10.5px * var(--fs-scale)); font-weight: var(--w-bold); }
+/* the version found on this computer, quieter than the way's words */
+.agent-tools .agt-version { color: var(--muted); font-size: calc(11.5px * var(--fs-scale)); font-variant-numeric: tabular-nums; }
 .agent-tools .agt-status { min-width: 9.5em; }
 /* the place the person named for a way: its two small commands after the way's words */
 .agent-tools .agt-place { display: inline-flex; gap: 6px; margin-inline-start: 6px; vertical-align: middle; }
@@ -3146,7 +3256,7 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
    then stands still — the movement is in the number inside it, not in the box (Todor, 2026-09-18). The same card
    is drawn in the vibemate's panel on the right, where it only needs its own margins. */
 .wedge-banner { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 0; }
-.wedge { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-left: 3px solid var(--attention); border-radius: calc(12px * var(--r-scale)); background: var(--st-thinking); color: var(--st-thinking-ink); animation: fade-in var(--t-base) var(--ease-out); }
+.wedge { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: calc(12px * var(--r-scale)); background: var(--st-thinking); color: var(--st-thinking-ink); animation: fade-in var(--t-base) var(--ease-out); }
 .wedge .avatar { flex: none; }
 .wedge-body { flex: 1; min-width: 0; font-size: calc(13px * var(--fs-scale)); font-weight: var(--w-text); line-height: 1.45; }
 .wedge-body b { font-weight: var(--w-bold); }
@@ -3159,8 +3269,8 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 
 /* the notes stack (U79): newest at the bottom; "wrote below" is white, "finished" is mint (done); no dismiss button */
 .done-notes { flex-direction: column; }
-.done-note.new { background: var(--card); color: var(--ink-2); }
-.done-note.new:hover { background: var(--soft); }
+.done-note.new { background: var(--corner-note-bg); color: var(--corner-note-ink); box-shadow: var(--corner-note-shadow); }
+.done-note.new:hover { background: var(--corner-note-hover-bg); }
 
 /* "seen by" on a vibemate's reply (U80): after the stats, in the same purple as under your own */
 .meta .seen-by { color: var(--primary); font-weight: var(--w-bold); margin-left: 6px; }
@@ -3218,8 +3328,8 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .agent-update-error { color: var(--danger); overflow-wrap: anywhere; }
 .agent-update-activity { display: inline-flex; align-items: center; gap: 6px; }
 .agent-update-top strong + .agent-update-activity { margin-inline-start: 10px; font-size: var(--fs-xs); }
-.agent-update-spinner { display: inline-block; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .agent-update-spinner { animation: none; } }
+.activity-spinner { display: inline-block; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .activity-spinner { animation: none; } }
 .agent-update-footer > .agent-update-error { max-height: calc(20 * var(--layout-vh)); overflow: auto; }
 .agent-tile-update-status { font-size: calc(11px * var(--fs-scale)); text-align: center; overflow-wrap: anywhere; }
 .agent-grid-update-all { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: calc(12px * var(--fs-scale)); }
@@ -3243,6 +3353,7 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
    The arrows (app.js, drawEmptyGuide) are drawn arrows like the hero's, one loop on their way, made one after another
    in a round; their words rise in beside them. All of it fixed over the window and never in the way of a click. */
 .empty-room .sm-scene { width: 170px; margin: 0 auto 10px; }
+.empty-room .product-art { display: block; width: 75px; height: auto; margin: 0 auto 10px; }
 /* the hub's lines of a room nobody has spoken in yet (a restart, a vibemate who came and went), quietly over the picture */
 .empty-room .er-notes { display: grid; gap: 4px; margin: 0 auto 18px; max-width: 520px; color: var(--muted); font-size: calc(12px * var(--fs-scale)); font-weight: var(--w-text); }
 /* the empty seat in the scene's own ink, half seen: the paper's dots must not swallow it */
@@ -3364,7 +3475,7 @@ svg.scene-photo {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
   margin-bottom: 5px; padding: 6px 9px;
   border: 1px solid color-mix(in srgb, var(--review-fill) 75%, transparent);
-  border-inline-start: 4px solid var(--review-fill); border-radius: var(--r-sm);
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--review-fill) 25%, var(--activity-row-bg));
   color: var(--activity-row-title-ink);
 }
@@ -3401,6 +3512,11 @@ svg.scene-photo {
 /* What needs you (DECISION-VYSY-5; ui/attention.js): the cards at a page's top and the overview of Needs you */
 .attention-cards { display: grid; gap: var(--notice-gap); margin-bottom: var(--notice-gap); }
 .attention-cards[hidden] { display: none; }
+/* What is new (TASK-VYSY-114): one notice at the top of the window, over every view; the view below keeps the rest */
+.attention-banner { flex: none; padding: 12px 18px 0; }
+.attention-banner[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .attention-banner > [data-ui="notice"] { animation: attention-banner-in .22s ease-out; } }
+@keyframes attention-banner-in { from { opacity: 0; transform: translateY(-8px); } }
 .attention-overview { display: grid; gap: 16px; }
 .attention-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .attention-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--settings-group-bg); color: var(--settings-group-ink); }

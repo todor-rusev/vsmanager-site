@@ -36,3 +36,16 @@
 .model-setup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .model-plan-steps { padding-inline-start: 22px; list-style: decimal; }
 .model-plan-steps > li + li { margin-block-start: 6px; }
+
+/* a feature's need as one row of its Settings card (DECISION-VYSY-17): the model, its service and state on one line */
+.model-need-row .model-need-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.model-need-row .model-need-line > span { display: contents; }
+.model-need-row .model-need-name { color: var(--setting-ink, var(--ink)); font-weight: var(--w-strong); }
+/* wrappers whose children are setting rows keep no inset of their own: the rows carry it, as every other row does */
+[data-ui="settings-group"] > .group-body > :is(.model-needs-host, [data-ui="consent-lock"]) { margin: 0; }
+/* the consent given, under the need it belongs to: a quiet line on the rows' own inset, not a band of its own */
+:is(#sp-voice, #sp-voice-reading) .model-needs-host + [data-ui="consent-gate"][data-state="given"] { margin: 0; padding: 0 var(--setting-pad-x) 10px; background: transparent; border-radius: 0; }
+:is(#sp-voice, #sp-voice-reading) .model-needs-host + [data-ui="consent-gate"][data-state="given"] .mark { width: 22px; height: 22px; }
+:is(#sp-voice, #sp-voice-reading) .model-needs-host + [data-ui="consent-gate"][data-state="given"] .title { color: var(--setting-hint-ink); font-size: var(--fs-xs); font-weight: var(--w-text); }
+/* the reading service's voice: the list as wide as the other choices, its refresh a quiet icon beside it */
+.speaker-pick { display: inline-flex; align-items: center; gap: 6px; }

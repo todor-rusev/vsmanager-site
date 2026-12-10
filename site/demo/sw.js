@@ -1,4 +1,4 @@
-// Native demo revision: c4393e8a18d85b2e2a5141a9ae0035976ee5d15d2af40f44440638e8ae063d11
+// Native demo revision: cd9f5ba2c93264855a50720052e5a1c9968005c377ac728ba804811fe2126676
 /* Scope is only /demo/. Unknown requests and every mutation are refused.
  * No request is forwarded to a hub, an external host or the visitor's machine. */
 const root=new URL('./',self.location.href);
@@ -32,6 +32,8 @@ async function replay(event){const request=event.request,url=new URL(request.url
     // The original client sends local window/diagnostic bookkeeping. The
     // demo has no telemetry or persisted window state; drop it, noiselessly.
     if(method==='POST'&&['/api/window','/api/window/finding'].includes(url.pathname))return new Response(null,{status:204});
+    // Opening a room only marks it as looked at (the rail's open rooms); nothing changes, so it is not a refused edit.
+    if(method==='POST'&&/^\/api\/rooms\/[^/]+\/open$/.test(url.pathname))return new Response(null,{status:204});
     if(method!=='GET'){void showDenied(event.clientId);return denied();}
     const exact=data.api[path];if(exact)return reply(exact);
     if(url.pathname===data.referencesPath){const refs=[...new Set(url.searchParams.getAll('ref'))],records=refs.flatMap(ref=>data.references.records[ref]?[data.references.records[ref]]:[]);return json({generation:data.references.generation,records,boards:data.references.boards});}

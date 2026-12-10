@@ -74,6 +74,11 @@
 [data-ui="button"][data-kind="inverse"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: var(--btn-inverse-hover-bg); color: var(--btn-inverse-ink); }
 [data-ui="button"][data-kind="link"] { background-color: transparent; background-image: none; box-shadow: none; border: 0; text-transform: none; letter-spacing: 0; text-decoration: var(--btn-link-underline); color: var(--btn-link-ink); height: auto; padding: 2px 0; border-radius: 0; }
 [data-ui="button"][data-kind="link"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: transparent; background-image: none; box-shadow: none; color: var(--btn-link-ink); text-decoration: underline; transform: none; }
+/* hint: the guide's way in, in the green of the guide panels (their "Set it up together" heading, intro-panel): a mint pad
+   of its own with a light shadow of its green, the tone's green ink, small capitals (Todor, 10.12.2026: a green pad, not
+   only a green outline; then a light shadow) */
+[data-ui="button"][data-kind="hint"] { background-color: var(--mint-2); color: var(--notice-hint-glyph); box-shadow: 0 2px 6px -3px color-mix(in srgb, var(--notice-hint-glyph) 45%, transparent); font-size: var(--fs-xs); font-weight: var(--w-bold); letter-spacing: .09em; text-transform: uppercase; }
+[data-ui="button"][data-kind="hint"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: color-mix(in srgb, var(--mint-2) 82%, var(--notice-hint-glyph)); color: var(--notice-hint-glyph); }
 [data-ui="button"][data-kind="ok"] { background-color: var(--btn-ok-bg); color: var(--btn-ok-ink); border-radius: max(calc(10px * var(--r-scale)), var(--r-ctl-min)); box-shadow: var(--btn-ok-shadow); }
 [data-ui="button"][data-kind="ok"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: var(--btn-ok-hover-bg); color: var(--btn-ok-ink); transform: translateY(-1px); }
 [data-ui="button"][data-kind="paper"] { background-color: var(--btn-paper-bg); color: var(--btn-paper-ink); border-radius: max(calc(10px * var(--r-scale)), var(--r-ctl-min)); }
@@ -249,6 +254,13 @@
    first line runs under the corner only while the reader points at the block. The paper is the code's own token and the
    Copy is the dark button of a code card. */
 [data-ui="code-block"] { position: relative; }
+/* qr-link: the code on its own white (the SVG brings its white and black, so a scanner reads it on any look) */
+[data-ui="qr-link"] { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin: 8px 0; }
+[data-ui="qr-link"] > .qr { width: 168px; aspect-ratio: 1; flex: none; border-radius: max(calc(8px * var(--r-scale)), var(--r-ctl-min)); overflow: hidden; background: var(--code-bg); }
+[data-ui="qr-link"] > .qr svg { display: block; width: 100%; height: 100%; }
+[data-ui="qr-link"] > .side { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px; }
+[data-ui="qr-link"] > .side > .hint { margin: 0; }
+[data-ui="qr-link"] > .side > .open { align-self: flex-start; color: var(--link-ink); font-weight: var(--w-bold); text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: 2px; }
 [data-ui="code-block"] > .tools { position: absolute; top: 6px; right: 6px; display: flex; align-items: center; gap: 8px; padding-left: 8px; border-radius: max(calc(7px * var(--r-scale)), var(--r-ctl-min)); background: var(--code-bg); opacity: 0; transition: opacity var(--t-fast); }
 [data-ui="code-block"]:is(:hover, :focus-within, [data-state="hover"], [data-state="copied"]) > .tools { opacity: 1; }
 [data-ui="code-block"] > .tools .lang { color: var(--code-head-meta); font: var(--w-soft) calc(11px * var(--fs-scale)) / 1 var(--mono); user-select: none; }
@@ -286,7 +298,10 @@
    film's dark ground stops inside the stroke: under it, it drew the stroke dark. The tile is a tint, not a colour, so it
    shows on a white bubble and on one's own tinted one alike. */
 [data-ui="picture-card"] > .media { position: relative; display: block; border-radius: calc(14px * var(--r-scale)); overflow: hidden; border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: 0 12px 14px -14px color-mix(in srgb, var(--shadow-ink) 45%, transparent); }
-[data-ui="picture-card"] > .media img { display: block; max-width: 100%; max-height: 420px; cursor: zoom-in; background: var(--file-card-image-bg); }
+/* The card is as wide as its widest part: a tall, narrow picture is held to 420 px of height and the file under it sets
+   the width, so the framed box is wider than the picture. The picture stands in the box's middle, not at its left edge
+   (Todor #2632). */
+[data-ui="picture-card"] > .media img { display: block; margin-inline: auto; max-width: 100%; max-height: 420px; cursor: zoom-in; background: var(--file-card-image-bg); }
 [data-ui="picture-card"] .tag { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: var(--media-chip-bg); color: var(--media-chip-ink); font-size: var(--fs-xs); font-weight: var(--w-bold); pointer-events: none; }
 [data-ui="picture-card"] .tag .i { width: 13px; height: 13px; }
 [data-ui="picture-card"] .corner { position: absolute; top: 8px; right: 8px; display: inline-flex; gap: 6px; }
@@ -369,6 +384,28 @@
 [data-ui="tool-call"][data-status="completed"] > .body { border-color: var(--tool-call-ready-bg); }
 [data-ui="tool-call"][data-status="failed"] > .body { border-color: var(--tool-call-error-bg); }
 [data-ui="tool-call"][data-status="in_progress"] > .body { border-color: var(--tool-call-thinking-bg); }
+/* a body taller than its height fades out at the bottom while more is below it, and the fade goes once scrolled to the
+   end (ISSUE-42): its scroll drives the fade, so a body that does not scroll has none, nor does a browser without
+   scroll-driven animations. Three mask layers: the fade over the padding box, plus the border ring and the scrollbar
+   (the border box less the padding box), which stay whole. */
+@supports (animation-timeline: scroll()) {
+  [data-ui="tool-call"] > .body {
+    --tool-call-more-below: 1.75em;
+    mask-image: linear-gradient(180deg, #000 calc(100% - var(--tool-call-more-below)), transparent), linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-clip: padding-box, padding-box, border-box; mask-origin: padding-box, padding-box, border-box;
+    mask-composite: add, exclude, add; mask-repeat: no-repeat;
+    /* the fade pushed below the box: how the body shows while its scroll does not drive the fade */
+    mask-size: 100% calc(100% + var(--tool-call-more-below)), 100% 100%, 100% 100%;
+    animation: tool-call-more-below linear both; animation-timeline: scroll(self);
+  }
+  @keyframes tool-call-more-below {
+    0%, 92% { mask-size: 100% 100%, 100% 100%, 100% 100%; }
+    100% { mask-size: 100% calc(100% + var(--tool-call-more-below)), 100% 100%, 100% 100%; }
+  }
+  /* the fade is not motion: it stands still and follows only the person's own scroll, so it stays under reduced
+     motion, whose catch-all (theme.css) would otherwise give it no length and leave the body cut short as before */
+  @media (prefers-reduced-motion: reduce) { [data-ui="tool-call"] > .body { animation-duration: auto !important; } }
+}
 [data-ui="tool-call"]:is([data-variant="message-check"], [data-variant="history-search"])[data-status="completed"] > [data-ui="chip"] { background-color: var(--tool-call-check-bg); color: var(--tool-call-check-ink); }
 [data-ui="tool-call"]:is([data-variant="message-check"], [data-variant="history-search"])[data-status="completed"] > .body { border-color: var(--tool-call-check-bg); }
 [data-ui="tool-call"]:is([data-variant="message-check"], [data-variant="history-search"])[data-status="completed"] .sec b { color: var(--tool-call-check-ink); }
@@ -532,6 +569,8 @@
 [data-ui="login-dialog"] .stage { padding: 18px 24px; border-radius: calc(16px * var(--r-scale)); background-color: var(--login-dialog-scene-bg); }
 [data-ui="login-dialog"][data-state="running"] .stage .arrow { animation: login-scene-nudge 1.6s ease-in-out infinite; }
 [data-ui="login-dialog"] .words { margin: 0; font-size: calc(15px * var(--fs-scale)); font-weight: var(--w-strong); line-height: 1.45; text-align: center; }
+[data-ui="login-dialog"] .check-detail { padding: .75em 1em; border: 1px solid currentColor; border-radius: .5em; overflow-wrap: anywhere; }
+[data-ui="login-dialog"] .check-detail p { margin: .35em 0 0; }
 [data-ui="login-dialog"] .task { display: flex; flex-direction: column; gap: 10px; }
 [data-ui="login-dialog"] .step { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-weight: var(--w-strong); }
 [data-ui="login-dialog"] .step .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background-color: var(--login-dialog-step-bg); color: var(--login-dialog-step-ink); font-size: calc(12px * var(--fs-scale)); font-weight: var(--w-bold); }
@@ -616,6 +655,13 @@
 [data-ui="page-loading"] .page-loading-mark i:nth-child(2) { animation-delay: 150ms; }
 [data-ui="page-loading"] .page-loading-mark i:nth-child(3) { animation-delay: 300ms; }
 @keyframes page-loading-reveal { to { visibility: visible; } }
+[data-ui="awaiting"] { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); vertical-align: baseline; }
+[data-ui="awaiting"] .awaiting-mark { display: inline-flex; align-items: center; gap: 2px; }
+[data-ui="awaiting"] .awaiting-mark i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: awaiting-pulse 1.2s ease-in-out infinite; }
+[data-ui="awaiting"] .awaiting-mark i:nth-child(2) { animation-delay: 150ms; }
+[data-ui="awaiting"] .awaiting-mark i:nth-child(3) { animation-delay: 300ms; }
+@keyframes awaiting-pulse { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-ui="awaiting"] .awaiting-mark i { animation: none; opacity: .7; } }
 @keyframes page-loading-pulse { 0%, 80%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-5px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { [data-ui="page-loading"] .page-loading-mark i { animation: none !important; } }
 .page-inner:has([data-ui="page-loading"]), .rooms-view:has(> [data-ui="page-loading"]) { position: relative; }
@@ -772,6 +818,11 @@
 [data-ui="option-list"] > [role="option"][data-explain][data-active] .detail { display: block; }
 [data-ui="option-list"] > [role="option"] > .explain { display: flex; flex: none; width: var(--dropdown-glyph); color: var(--dropdown-glyph-ink); }
 [data-ui="option-list"] > [role="option"] > .explain .i { width: var(--dropdown-glyph); height: var(--dropdown-glyph); }
+/* an option with options of its own: the arrow says they open beside it; it stays tinted while they are open */
+[data-ui="option-list"] > [role="option"] > .more { display: flex; flex: none; width: var(--dropdown-glyph); color: var(--dropdown-glyph-ink); }
+[data-ui="option-list"] > [role="option"] > .more .i { width: var(--dropdown-glyph); height: var(--dropdown-glyph); }
+[data-ui="option-list"] > [role="option"][aria-expanded="true"] { background-color: var(--dropdown-option-hover-bg); }
+[data-ui="option-list"][data-side="right"]:popover-open, [data-ui="option-list"][data-side="left"]:popover-open { animation: none; }
 [data-ui="option-list"] > .empty { padding: var(--dropdown-option-pad); color: var(--muted); font-size: var(--fs-sm); }
 :is([data-ui="option-list"] > [role="option"], [data-ui="action-menu"] > [role="menuitem"]) > .count { flex: none; color: var(--muted); font-size: var(--fs-xs); font-weight: var(--w-strong); font-variant-numeric: tabular-nums; }
 [data-ui="option-list"] > [role="option"][aria-selected="true"] > .count { color: var(--dropdown-option-on-ink); }
@@ -783,8 +834,10 @@
 /* ---------- action-menu: what a button offers to do (ui/app-rail.js opens and places it) ----------
    The option-list's paper and rows; its items are buttons, so they lose a button's own frame. Its owner places it and
    shows it by `hidden`: it rises as a list does each time it is shown. The quiet heading names what the actions are for. */
-[data-ui="action-menu"] { box-sizing: border-box; padding: var(--dropdown-list-pad); border-radius: var(--dropdown-list-radius); background: var(--dropdown-list-bg); color: var(--dropdown-list-ink); box-shadow: var(--dropdown-list-shadow); max-height: var(--dropdown-list-max-h); overflow-y: auto; font-family: var(--font); font-size: var(--dropdown-fs); animation: dropdown-rise-below var(--t-fast) var(--ease-out); }
+[data-ui="action-menu"] { box-sizing: border-box; padding: var(--dropdown-list-pad); border: 0; border-radius: var(--dropdown-list-radius); background: var(--dropdown-list-bg); color: var(--dropdown-list-ink); box-shadow: var(--dropdown-list-shadow); max-height: var(--dropdown-list-max-h); overflow-y: auto; font-family: var(--font); font-size: var(--dropdown-fs); animation: dropdown-rise-below var(--t-fast) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) { [data-ui="action-menu"] { animation: none; } }
+/* raised beside what it acts on, at the pointer or beside the focused thing (ui/context-menu.js): placed by ui/popover.js */
+[data-ui="action-menu"][popover] { position: fixed; inset: auto; margin: 0; z-index: 2147483000; min-width: 200px; }
 [data-ui="action-menu"] > [role="menuitem"] { box-sizing: border-box; width: 100%; margin: 0; border: 0; background: none; font: inherit; line-height: 1.4; text-align: left; }
 /* the item with the focus is the pointed one: its owner marks it data-active, and the hover tint is its ring */
 [data-ui="action-menu"] > [role="menuitem"]:focus-visible { outline: none; }
@@ -976,7 +1029,7 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 @media (prefers-reduced-motion: reduce) { [data-ui="toast"], [data-ui="toast"].leaving { animation: none; } }
 
 /* ---------- search-field: a pill to search or filter with, the search glyph before the words typed ---------- */
-[data-ui="search-field"] { display: flex; align-items: center; gap: var(--search-field-gap); box-sizing: border-box; min-width: 0; height: var(--search-field-h); padding: 0 var(--search-field-pad); border: 0; border-radius: var(--r-pill); background-color: var(--search-field-bg); color: var(--ink); cursor: text; transition: background-color var(--t-fast), box-shadow var(--t-fast); }
+[data-ui="search-field"] { display: flex; align-items: center; gap: var(--search-field-gap); box-sizing: border-box; min-width: 0; height: var(--search-field-h); padding: 0 var(--search-field-pad); border: 0; border-radius: var(--r-pill); background-color: var(--search-field-bg); box-shadow: var(--search-field-edge); color: var(--ink); cursor: text; transition: background-color var(--t-fast), box-shadow var(--t-fast); }
 [data-ui="search-field"]:is(:hover, [data-state="hover"]) { background-color: var(--search-field-hover-bg); }
 [data-ui="search-field"]:is(:focus-within, [data-state="focus"]) { background-color: var(--search-field-hover-bg); box-shadow: 0 0 0 2px var(--search-field-ring); }
 [data-ui="search-field"]:is(:has(> input:disabled), [data-state="disabled"]) { opacity: var(--btn-disabled-opacity); cursor: default; }
@@ -1065,6 +1118,11 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
    menu's themed surface, never its optional side marker. */
 [data-ui="list-choice"][data-appearance="card"] { align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); background-color: var(--card); }
 [data-ui="list-choice"][data-appearance="card"] > .words { flex: 1; gap: 6px; }
+/* cards one under another never touch: each reads as a choice of its own (Todor, 08.12.2026) */
+[data-ui="list-choice"][data-appearance="card"] + [data-ui="list-choice"][data-appearance="card"] { margin-top: 8px; }
+/* what a card offers, as a picture on a tile before its words */
+[data-ui="list-choice"][data-appearance="card"] > .tile { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--r-md); background: color-mix(in srgb, var(--primary) 12%, var(--card)); color: var(--primary); }
+[data-ui="list-choice"][data-appearance="card"] > .tile .i { width: 22px; height: 22px; }
 [data-ui="list-choice"][data-appearance="card"] .heading { color: var(--ink-2); font-size: var(--fs-xs); font-weight: var(--w-strong); }
 [data-ui="list-choice"][data-appearance="card"] .label { font-weight: var(--w-text); line-height: 1.6; }
 [data-ui="list-choice"][data-appearance="card"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: var(--side-menu-hover-bg); box-shadow: var(--side-menu-hover-shadow); }
@@ -1138,6 +1196,12 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"] { appearance: none; -webkit-appearance: none; width: 30px; height: 30px; min-width: 0; padding: 0; border: 2px solid var(--adjust-row-swatch-border); border-radius: calc(9px * var(--r-scale)); background: none; box-shadow: var(--input-shadow); cursor: pointer; }
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"]::-webkit-color-swatch { border: 0; border-radius: calc(6px * var(--r-scale)); }
+/* a choice: a button with a cell of the chosen pattern on the look's paper and its name; a press opens the choices. The
+   cell is wide enough to show the pattern itself, several of its repeats, not one dot of it (Todor #2649) */
+[data-ui="adjust-row"][data-kind="choice"] .ctl > .pick { display: inline-flex; align-items: center; gap: 10px; width: 210px; min-width: 0; height: 52px; padding: 2px 10px 2px 2px; border: 0; border-radius: calc(9px * var(--r-scale)); background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: var(--w-strong); text-align: left; cursor: pointer; }
+[data-ui="adjust-row"][data-kind="choice"] .ctl > .pick:hover { background: var(--adjust-row-back-hover-bg); }
+[data-ui="adjust-row"][data-kind="choice"] .ctl > .pick .paper { flex: none; box-sizing: border-box; width: 96px; height: 48px; border: 2px solid var(--adjust-row-swatch-border); border-radius: calc(9px * var(--r-scale)); background: var(--canvas-pattern-layers), var(--grad-canvas); box-shadow: var(--input-shadow); }
+[data-ui="adjust-row"][data-kind="choice"] .ctl > .pick .words { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-ui="adjust-row"][data-kind="scale"] .ctl > input[type="range"] { width: 120px; height: auto; min-width: 0; padding: 0; border: 0; background: none; accent-color: var(--primary); cursor: pointer; }
 [data-ui="adjust-row"] .ctl .value { font-family: var(--mono); font-size: var(--fs-xs); font-weight: var(--w-strong); color: var(--adjust-row-value-ink); min-width: 58px; text-align: right; white-space: nowrap; padding: 0; background: none; overflow-wrap: normal; }
 [data-ui="adjust-row"] .ctl .back { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: calc(8px * var(--r-scale)); background: transparent; color: var(--adjust-row-back-ink); cursor: pointer; visibility: hidden; }
@@ -1145,6 +1209,24 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="adjust-row"] .ctl .back:hover { background: var(--adjust-row-back-hover-bg); color: var(--ink); }
 [data-ui="adjust-row"][data-state="changed"] .ctl .back { visibility: visible; }
 [data-ui="adjust-row"][data-state="changed"] .ctl .value { color: var(--adjust-row-changed-ink); }
+
+/* ---------- pattern-tile: one pattern the chat's paper may wear, a square of the look's paper, its name under it ----------
+   The square is 128 px, twice what it was, so the pattern reads as it will on the chat (Todor #2649). A press on the
+   square picks the pattern; the round swatch in its top corner sets the pattern colour, one for every pattern
+   (TASK-VYSY-121), and lies over the square, outside the button that picks. */
+[data-ui="pattern-tile"] { position: relative; display: inline-flex; width: 128px; }
+[data-ui="pattern-tile"] > .choose { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; width: 128px; margin: 0; padding: 0; border: 0; background: none; color: var(--pattern-tile-name-ink); font: inherit; font-size: var(--fs-xs); font-weight: var(--w-text); line-height: 1.25; text-align: center; cursor: pointer; }
+[data-ui="pattern-tile"] .paper { box-sizing: border-box; width: 128px; height: 128px; border: 1px solid var(--pattern-tile-edge); border-radius: var(--pattern-tile-radius); background: var(--canvas-pattern-layers), var(--grad-canvas); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+[data-ui="pattern-tile"]:hover .paper, [data-ui="pattern-tile"][data-state="hover"] .paper { border-color: var(--pattern-tile-hover-edge); }
+[data-ui="pattern-tile"][data-state="on"] .paper { border-color: var(--pattern-tile-on-ring); box-shadow: 0 0 0 2px var(--pattern-tile-on-ring); }
+[data-ui="pattern-tile"][data-state="on"] .name { color: var(--pattern-tile-on-name-ink); font-weight: var(--w-bold); }
+[data-ui="pattern-tile"] > .choose:focus-visible { outline: none; }
+[data-ui="pattern-tile"] > .choose:focus-visible .paper { outline: 2px solid var(--pattern-tile-on-ring); outline-offset: 3px; }
+[data-ui="pattern-tile"] > .ink { position: absolute; top: 8px; right: 8px; appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; min-width: 0; margin: 0; padding: 0; border: 2px solid var(--adjust-row-swatch-border); border-radius: 50%; background: none; box-shadow: var(--input-shadow); cursor: pointer; }
+[data-ui="pattern-tile"] > .ink::-webkit-color-swatch-wrapper { padding: 0; }
+[data-ui="pattern-tile"] > .ink::-webkit-color-swatch { border: 0; border-radius: 50%; }
+[data-ui="pattern-tile"] > .ink::-moz-color-swatch { border: 0; border-radius: 50%; }
+[data-ui="pattern-tile"] > .ink:focus-visible { outline: 2px solid var(--pattern-tile-on-ring); outline-offset: 2px; }
 
 
 /* ---------- look-card: a look, shown as a small picture of itself ---------- */
@@ -1369,15 +1451,29 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 /* ---------- side-menu, side-menu-item: a column of choices, one control for every such menu ----------
    (plans/side-menu.md; Todor, 24.10: "one and the same control for this kind of menu in both applications"). The menu
    is a nav holding its list, whose children are its items and nothing else (KeyedList, app-side-menu.js); the list
-   scrolls and keeps its scrollbar on the left, clear of the hill at its right edge (Todor, 22.10): a scrollbar stands
-   where the box's lines end, so the box runs right to left and gives what it holds back left to right. The rows are
+   scrolls with its scrollbar on the right, under the chosen row's hill, its thumb seen only while the pointer is over
+   the list, as in Settings (Todor, 10.12.2026, TASK-VYSY-128). The list is neither positioned nor a layer of its own,
+   so its bar is painted with the flow, under the hill's holder (z-index 1), while the rows (z-index 2) lie over the
+   hill. Measured in Edge: a list with a z-index paints its bar over the hill, a positioned one without a z-index hides
+   it altogether. The rows are
    bare on the menu's card; the pointed one lifts a little, a breath of the primary with a small shadow of the
    ground's shade, a step towards the chosen one (Todor, 24.10: tint-lift); the chosen one wears the pane's colour,
    carried over the card's edge and the gap into that pane by its ground. */
 [data-ui="side-menu"] { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
-[data-ui="side-menu"] > .items { position: relative; z-index: 2; list-style: none; margin: 0; padding: 4px 4px 6px; overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; direction: rtl; }
-[data-ui="side-menu"] > .items > * { direction: ltr; }
-[data-ui="side-menu"][data-layout="row"] > .items { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; overflow: visible; direction: ltr; padding: 2px 2px 8px; }
+[data-ui="side-menu"] > .items { list-style: none; margin: 0; padding: 4px 4px 6px; overflow-y: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+[data-ui="side-menu"] > .items > * { z-index: 2; }
+[data-ui="side-menu"] > .items::-webkit-scrollbar-thumb { background: transparent; }
+[data-ui="side-menu"] > .items:hover::-webkit-scrollbar-thumb { background: var(--sb-thumb); background-clip: padding-box; }
+/* Edge and Chrome draw the thumb's :hover look only when the list itself is painted again, and the pointer over a row
+   (a layer of its own) paints only that row: an invisible ground that changes with the pointer paints the list, bar
+   and all (measured on Windows 11, 10.12.2026) */
+[data-ui="side-menu"] > .items:hover { background-image: linear-gradient(transparent, transparent); }
+[data-ui="side-menu"] > .items:hover::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); background-clip: padding-box; }
+@supports not selector(::-webkit-scrollbar) {
+  [data-ui="side-menu"] > .items { scrollbar-color: transparent transparent; }
+  [data-ui="side-menu"] > .items:hover { scrollbar-color: var(--sb-thumb) transparent; }
+}
+[data-ui="side-menu"][data-layout="row"] > .items { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px; overflow: visible; padding: 2px 2px 8px; }
 /* a row's entrance, when the page gives it one (app.js arrival), never a row drawn again (BUG-127) */
 [data-ui="side-menu"] > .items > li.arrive { animation: slide-in-left var(--t-base) var(--ease-out); }
 /* The corner of a chosen thing's hill (app-flow.js), set on what draws it (the rail's ground in app.css, a side menu's
@@ -1437,9 +1533,12 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
    the rest after them (Todor, 24.10: "a dividing line before Explore; let it be as for geeks"); words only, never a choice */
 [data-ui="side-menu-item"][data-kind="section"] { cursor: default; margin-top: 8px; padding: 4px 8px 2px; gap: 8px; border-radius: 0; color: var(--side-menu-section-ink); font-size: var(--fs-xs); font-weight: var(--w-bold); white-space: nowrap; }
 [data-ui="side-menu-item"][data-kind="section"] > svg { width: 16px; height: 16px; flex: none; }
-[data-ui="side-menu-item"][data-kind="section"]::before, [data-ui="side-menu-item"][data-kind="section"]::after { content: ""; height: 2px; border-radius: var(--r-pill); background-color: var(--side-menu-section-rule); }
-[data-ui="side-menu-item"][data-kind="section"]::before { flex: 0 0 10px; }
-[data-ui="side-menu-item"][data-kind="section"]::after { flex: 1; }
+/* A section's line is drawn as the rail's rules are (.rail-hr, app.css): one pixel of the screen at any scale, as a border,
+   which the browser lays on whole pixels, fading out at its far ends. Two CSS pixels at the window's scale fell between the
+   screen's pixels and smeared into a thick, blurred band (Todor, 10.12.2026: "много пътна и некрасива"). */
+[data-ui="side-menu-item"][data-kind="section"]::before, [data-ui="side-menu-item"][data-kind="section"]::after { content: ""; height: 0; border-top: var(--screen-px) solid; }
+[data-ui="side-menu-item"][data-kind="section"]::before { flex: 0 0 10px; border-image: linear-gradient(90deg, transparent, var(--side-menu-section-rule)) 1; }
+[data-ui="side-menu-item"][data-kind="section"]::after { flex: 1; border-image: linear-gradient(90deg, var(--side-menu-section-rule) 75%, transparent) 1; }
 [data-ui="side-menu-item"][data-kind="section"]:first-child { margin-top: 0; }
 /* an empty menu's words */
 [data-ui="side-menu-item"][data-kind="hint"] { cursor: default; padding: 8px 10px; color: var(--muted); font-size: calc(12px * var(--fs-scale)); }
@@ -1465,7 +1564,7 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="side-menu"][data-layout="row"] [data-ui="side-menu-item"] .tail:has(> .attention) { display: inline-flex; align-items: center; margin-left: 6px; }
 [data-ui="side-menu"][data-layout="row"] [data-ui="side-menu-item"] .tail > :not(.attention) { display: none; }
 [data-ui="side-menu"][data-layout="row"] [data-ui="side-menu-item"][data-kind="section"] { margin: 0; padding: 0 2px; gap: 4px; }
-[data-ui="side-menu"][data-layout="row"] [data-ui="side-menu-item"][data-kind="section"]::before { flex: none; width: 2px; height: 22px; }
+[data-ui="side-menu"][data-layout="row"] [data-ui="side-menu-item"][data-kind="section"]::before { flex: none; width: 0; height: 22px; border-top: 0; border-left: var(--screen-px) solid; border-image: linear-gradient(transparent, var(--side-menu-section-rule) 25%, var(--side-menu-section-rule) 75%, transparent) 1; }
 [data-ui="side-menu"][data-layout="row"] [data-ui="side-menu-item"][data-kind="section"]::after { display: none; }
 [data-ui="side-menu"][data-fit] [data-ui="side-menu-item"][data-kind="row"]:not([data-state="on"]) > .body { padding: 4px; }
 [data-ui="side-menu"][data-fit] [data-ui="side-menu-item"][data-kind="row"]:not([data-state="on"]) .words { display: none; }
@@ -1644,7 +1743,7 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 
 /* A product event (DECISION-47): a row on its own paper that opens into the same row grown down, on the same paper. Its
    objects stand on it as paper, the face's badge wears the tone, and the row's words wrap only once it is open. */
-[data-ui="activity-row"] { display: block; width: min(100%, 760px); max-width: 100%; box-sizing: border-box; border: 1px solid transparent; border-radius: var(--activity-row-radius); background: var(--activity-row-bg); box-shadow: var(--activity-row-shadow); color: var(--activity-row-ink); font: inherit; font-size: calc(var(--fs-sm) * var(--aside-scale)); line-height: 1.45; text-align: left; transition: background var(--t-fast), border-color var(--t-fast); }
+[data-ui="activity-row"] { display: block; width: min(100%, 760px); max-width: 100%; box-sizing: border-box; border: 1px solid transparent; border-radius: var(--activity-row-radius); background: var(--activity-row-bg); box-shadow: var(--activity-row-paper); color: var(--activity-row-ink); font: inherit; font-size: calc(var(--fs-sm) * var(--aside-scale)); line-height: 1.45; text-align: left; transition: background var(--t-fast), border-color var(--t-fast); }
 [data-ui="activity-row"]:not([data-open], [data-still]):is(:hover, [data-state="hover"]) { background: var(--activity-row-hover-bg); border-color: var(--activity-row-edge); }
 [data-ui="activity-row"][data-open] { border-color: var(--activity-row-edge); }
 [data-ui="activity-row"] > .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--activity-row-gap); padding: var(--activity-row-row-padding); cursor: pointer; }
@@ -1750,19 +1849,39 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="activity-row"] .field .to { font-weight: var(--w-strong); }
 [data-ui="activity-row"] > .failed { padding: 0 var(--activity-row-row-pad-x) var(--activity-row-row-pad-y); }
 :is([data-ui="activity-row"], [data-ui="activity-tray"]) :is(.range, .failed) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: calc(var(--fs-xs) * var(--aside-scale)); color: var(--activity-row-muted-ink); }
-/* A folded group is a stack (Todor, 22.11): the strips of up to three earlier changes stand out above its newest, each
-   a step narrower and further up, so the depth reads at a glance and the count says the rest. The strips are the card's
-   own children behind it (z-index -1 in the message's stacking context), so they move and fold with it; each is only
-   as tall as the step it shows and the corner it tucks under the one in front. The card wears its edge, so its top
-   stays a line against the first strip. */
-[data-ui="activity-row"] { --activity-stack-step: 5px; --activity-stack-inset: 5px; }
-[data-ui="activity-row"]:has(> .stack) { --activity-stack-edge: color-mix(in srgb, var(--activity-row-ink) 22%, var(--activity-row-bg)); border-color: var(--activity-stack-edge); }
-[data-ui="activity-row"] > .stack > i { --depth: 1; position: absolute; z-index: -1; box-sizing: border-box;
-  top: calc(-1 * var(--depth) * var(--activity-stack-step) - 1px); left: calc(var(--depth) * var(--activity-stack-inset)); right: calc(var(--depth) * var(--activity-stack-inset));
-  height: calc(var(--activity-stack-step) + var(--activity-row-radius) + 1px); border: 1px solid var(--activity-stack-edge); border-bottom: 0;
-  border-radius: var(--activity-row-radius) var(--activity-row-radius) 0 0; background: color-mix(in srgb, var(--activity-row-ink) 6%, var(--activity-row-bg)); }
-[data-ui="activity-row"] > .stack > i[data-depth="2"] { --depth: 2; background: color-mix(in srgb, var(--activity-row-ink) 10%, var(--activity-row-bg)); }
-[data-ui="activity-row"] > .stack > i[data-depth="3"] { --depth: 3; background: color-mix(in srgb, var(--activity-row-ink) 14%, var(--activity-row-bg)); }
+/* A closed change row as Todor's prototypes "22b" and "22c" draw it (09.12): 46px tall, 12px corners, one line and no
+   lift, 14px words; the writer's tile 30px, the action's tile 22px, the verb a 22px pill, the record's key a 28px chip,
+   the title in 600, the time in 600 and a 32px toggle. Colours stay the look's own. */
+[data-ui="activity-row"] { --activity-row-radius: 12px; font-size: calc(14px * var(--aside-scale)); }
+[data-ui="activity-row"] > .row { min-height: 44px; box-sizing: border-box; padding: 0 6px 0 8px; gap: 8px; }
+[data-ui="activity-row"] > .row .who > :first-child { width: 30px; height: 30px; border-radius: 8px; font-size: 16px; }
+[data-ui="activity-row"] > .row .line { gap: 8px; }
+[data-ui="activity-row"] > .row .author { font-weight: 800; margin: 0 2px; }
+[data-ui="activity-row"] > .row .action-mark { width: 22px; height: 22px; border-radius: 7px; }
+[data-ui="activity-row"] > .row .verb { min-height: 22px; padding: 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+[data-ui="activity-row"] > .row .line > .count { font-size: 13px; font-weight: 600; }
+[data-ui="activity-row"] > .row .object { min-height: 28px; gap: 6px; padding: 0 8px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+[data-ui="activity-row"] > .row .line .heading { font-weight: 600; }
+[data-ui="activity-row"] > .row :is(.total, time) { font-size: 14px; font-weight: 600; margin-left: 4px; }
+[data-ui="activity-row"] > .row :is(.toggle, .toggle-room) { width: 32px; height: 32px; border-radius: 8px; }
+[data-ui="activity-row"] > .row .toggle .i { width: 16px; height: 16px; }
+/* A folded group is a stack (Todor, 22.11; under it since 09.12): the strips of up to three earlier changes show
+   below its newest, each a step further down and a shade darker, as wide as it, so the depth reads at a glance and the count says the rest.
+   The strips are the card's own children behind it, so they move and fold with it. */
+/* A change wears the lift of a vibestaff's bubble in this look (Todor 09.12) and one line of its own. A folded
+   group's earlier changes are copies of the card behind it (Todor's prototype "22b", 09.12): each 4px lower, as wide
+   and as tall, edged with the same line, and filled a step darker than the card, so the one at the back is the darkest:
+   toward that line in a light look, toward black in a dark one (prototype "22c"), which sets the fills itself. Four at most, the card included. */
+[data-ui="activity-row"] { --activity-stack-step: var(--activity-row-stack-step); --activity-stack-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge)); position: relative; border-color: var(--activity-stack-line); }
+[data-ui="activity-row"] > .stack > i { --depth: 1; position: absolute; z-index: -1; box-sizing: border-box; inset: -1px; pointer-events: none;
+  transform: translateY(calc(var(--depth) * var(--activity-stack-step))); border: 1px solid var(--activity-stack-line); border-radius: var(--activity-row-radius);
+  background: var(--activity-stack-fill-1, color-mix(in srgb, var(--activity-stack-line) 30%, var(--activity-row-bg))); }
+[data-ui="activity-row"] > .stack > i[data-depth="2"] { --depth: 2; z-index: -2; background: var(--activity-stack-fill-2, color-mix(in srgb, var(--activity-stack-line) 58%, var(--activity-row-bg))); }
+[data-ui="activity-row"] > .stack > i[data-depth="3"] { --depth: 3; z-index: -3; background: var(--activity-stack-fill-3, color-mix(in srgb, var(--activity-stack-line) 86%, var(--activity-row-bg))); }
+/* Only the backmost casts the lift (Todor, 10.12): the deepest strip, drawn first; the card itself only when it stands
+   alone. Lifted too, the card and every strip laid their shadows over the strips below. */
+[data-ui="activity-row"]:has(> .stack > i) { box-shadow: none; }
+[data-ui="activity-row"] > .stack > i:first-child { box-shadow: var(--activity-row-paper); }
 /* An open group is a tray (Todor's choice A, 22.11): one surface a step darker than the room holds every change as its
    own row, oldest first, the newest last and edged as it stood on top of the stack. Its head names the object and
    folds the group back; its first line is as tall as a row's, so a tree's arm meets it where it meets a row. */
@@ -1778,14 +1897,14 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="activity-tray"] > .head > .fold .i { width: 12px; height: 12px; transform: rotate(180deg); }
 [data-ui="activity-tray"] > .cards { display: grid; gap: 4px; }
 [data-ui="activity-tray"] > .cards > [data-ui="activity-row"] { width: 100%; }
-[data-ui="activity-tray"] > .cards > [data-newest] { border-color: color-mix(in srgb, var(--activity-row-ink) 22%, var(--activity-row-bg)); box-shadow: var(--activity-row-shadow); }
+[data-ui="activity-tray"] > .cards > [data-newest] { }
 [data-ui="activity-tray"] > :is(.range, .pages, .failed) { margin: 0 4px 4px; }
 [data-ui="activity-tray"] > .cards + :is(.pages, .failed) { margin: 4px 4px 0; }
 [data-ui="activity-tray"] > .pages { display: flex; }
 [data-ui="activity-row"] .body > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 [data-ui="activity-row"] .from { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; font-size: calc(var(--fs-xs) * var(--aside-scale)); color: var(--activity-row-muted-ink); }
 [data-ui="activity-row"] { container: activity-paper / inline-size; }
-[data-ui="activity-row"][data-variant="background"] { --activity-row-bg: var(--activity-row-background-bg); --activity-row-hover-bg: var(--activity-row-background-hover-bg); --activity-row-shadow: var(--activity-row-background-shadow); }
+[data-ui="activity-row"][data-variant="background"] { --activity-row-bg: var(--activity-row-background-bg); --activity-row-hover-bg: var(--activity-row-background-hover-bg); --activity-row-paper: var(--activity-row-background-shadow); }
 [data-ui="activity-row"][data-process] > .row { grid-template-columns: auto minmax(0, 1fr) auto auto auto auto; }
 [data-ui="activity-row"][data-process] > .row > :is(.toggle, .toggle-room) { grid-column: 6; }
 [data-ui="activity-row"][data-process] > .row > time { grid-column: 5; }
