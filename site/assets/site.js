@@ -1,8 +1,16 @@
 import { SYSTEMS, RELEASES, STORE_URL, STORE_PRODUCT_ID, windowsInstallerSigning, formatBytes, architectureLabel, visitorSystem, loadLatest } from "./releases.js";
 import { PRODUCTION_HOSTS, setupAnalytics } from "./analytics.js";
+import { setupCommunity } from "./community.js";
+import { setupWriting } from "./community-write.js";
 
 const config = window.VSM_SITE_CONFIG || {};
 setupAnalytics(window, document, config.analytics);
+{
+  // Reading first, then the account bar and the reply buttons under the items.
+  const live = PRODUCTION_HOSTS.includes(location.hostname);
+  const reload = () => setupCommunity(document, config.communityApi, live);
+  reload().then(() => setupWriting(document, config.communityApi && new URL(config.communityApi).origin, live, { system: visitorSystem(navigator), reload }));
+}
 
 const cards = [...document.querySelectorAll("[data-os]")];
 const current = visitorSystem(navigator);
