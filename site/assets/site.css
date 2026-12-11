@@ -496,3 +496,12 @@ footer nav a:hover{color:var(--ink)}
 .feature-list a{font-weight:700}
 .feature-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
 .feature-chips li{padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:.86rem}
+/* Wide screens: the feature menu sits left of the page's text column, and the
+   chosen feature fills that column, centred like every other section. */
+@media (min-width:1380px){
+  .features-layout{display:block;position:relative}
+  .features-menu{position:absolute;top:0;bottom:0;right:100%;width:220px;margin-right:44px}
+  .features-menu nav{position:sticky;top:96px}
+}
+.features-stage .feature-story-art{padding:18px}
+.features-stage .feature-story-art img{max-height:340px;width:auto;margin:0 auto}
