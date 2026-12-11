@@ -19,7 +19,7 @@ async function checkNativeDemo() {
   assert.equal(snapshot.rooms.length,4);assert.ok(snapshot.rooms.every(room=>room.readOnly===true));
   assert.deepEqual(snapshot.secrets,[]);assert.deepEqual(snapshot.connections,[]);assert.deepEqual(snapshot.logins,[]);assert.deepEqual(snapshot.settings.agentLocations,{});
   assert.equal(snapshot.settings.humanName,"Silvi");
-  const expected=new Set(["index.html","launch.js","sw.js","replay.js","demo-guard.css","snapshot.js","replay-index.json","window.html","public-demo-proof.json"]);
+  const expected=new Set(["index.html","launch.js","route.js","sw.js","replay.js","demo-guard.css","snapshot.js","replay-index.json","window.html","public-demo-proof.json"]);
   const forbidden=/E:[\\/]+notebook|C:[\\/]+Users[\\/]+todor|E%3a(?:%5c|%2f)+notebook|C%3a(?:%5c|%2f)+Users(?:%5c|%2f)+todor|TodorPredator|\.vsmanager[\\/]|BEGIN (?:RSA |EC )?PRIVATE KEY/i;
   const scan=(name,text)=>{assert.ok(!forbidden.test(text),`Native demo private workstation data: ${name}`);assert.ok(!/# sourceMappingURL=|\/\*# sourceMappingURL=/i.test(text),`Native demo source map reference: ${name}`);};
   const accept=async(item,area)=>{assert.ok(item&&typeof item.file==="string"&&item.file.startsWith(area+"/"),"Native demo response/asset namespace");assert.match(item.file,/^[a-zA-Z0-9_.\/-]+$/);assert.ok(!item.file.split("/").includes("..")&&!/\.(?:map|sqlite|key|pem|env)$/i.test(item.file),"Native demo file boundary");expected.add(item.file);const bytes=await readFile(join(demoRoot,item.file));if(item.mime?.includes("json")||item.mime?.startsWith("text/")||/\.(js|css|svg|json)$/.test(item.file))scan(item.file,bytes.toString("utf8"));};
@@ -33,7 +33,7 @@ async function checkNativeDemo() {
   assert.ok(index.assets["/product.js"]&&index.assets["/app.js"]);
   const page=await read("window.html");assert.ok(page.includes("connect-src 'self'")&&page.includes("./snapshot.js")&&page.includes("./replay.js")&&page.includes("Read only · no agents connected"));
   for(const [,href] of page.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="(\/[^"?#]+)(?:[?#][^"]*)?"[^>]*>/g))assert.ok(index.assets[href],"Native demo shell dependency not exported: "+href);
-  for(const name of ["index.html","launch.js","sw.js","replay.js","demo-guard.css","snapshot.js","replay-index.json","window.html","public-demo-proof.json"])scan(name,await read(name));
+  for(const name of ["index.html","launch.js","route.js","sw.js","replay.js","demo-guard.css","snapshot.js","replay-index.json","window.html","public-demo-proof.json"])scan(name,await read(name));
   const found=demoFiles.map(file=>relative(demoRoot,file).replaceAll('\\','/')).sort();assert.deepEqual(found,[...expected].sort(),"Only indexed native demo artifacts may publish (no profile, raw capture, server or source tree)");
   const proof=JSON.parse(await read("public-demo-proof.json"));assert.ok(proof.compiledClient===true&&proof.rawCapture===false&&proof.sourceMaps===false&&proof.serverCode===false);
   console.log(`Checked ${found.length} indexed, read-only native demo files.`);

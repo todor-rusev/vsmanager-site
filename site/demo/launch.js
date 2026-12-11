@@ -11,6 +11,6 @@
       const ready=()=>{if(!navigator.serviceWorker.controller||registration.installing||registration.waiting)return;clearTimeout(timeout);navigator.serviceWorker.removeEventListener('controllerchange',ready);resolve();};
       navigator.serviceWorker.addEventListener('controllerchange',ready);ready();
     });
-    location.replace('./window.html');
+    location.replace('./window.html'+location.hash);
   }catch(error){message.textContent=error.message||'The demo could not be opened.';}
 })();
