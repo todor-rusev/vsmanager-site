@@ -57,5 +57,5 @@ for (const path of files.filter(file => /\.(html|css|js|xml|txt)$/.test(file))) 
     links++;
   }
 }
-for (const required of ["index.html", "privacy/index.html", "community/index.html", "CNAME", "robots.txt", "sitemap.xml", "assets/boards-example.webp", "assets/boards-example-dark.webp", "assets/fonts/OFL.txt"]) await stat(join(root, required));
+for (const required of ["index.html", "privacy/index.html", "community/index.html", "features/index.html", "CNAME", "robots.txt", "sitemap.xml", "assets/boards-example.webp", "assets/boards-example-dark.webp", "assets/fonts/OFL.txt"]) await stat(join(root, required));
 console.log(`Checked ${files.length} files and ${links} local links; site-only artifact present.`);
