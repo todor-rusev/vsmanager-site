@@ -80,7 +80,9 @@ export function renderCommunity(section, data, now = Date.now()) {
     const list = doc.createElement("ul");
     list.id = `community-list-${tab.key}`; list.className = "community-list"; list.setAttribute("role", "tabpanel");
     list.setAttribute("aria-labelledby", button.id);
-    const entries = data[tab.key].map(entry => item(doc, entry, tab.key, now)).filter(Boolean).slice(0, SHOWN);
+    // The Community page lists everything the Worker returns; the home page a few.
+    const shown = section.hasAttribute("data-community-full") ? Infinity : SHOWN;
+    const entries = data[tab.key].map(entry => item(doc, entry, tab.key, now)).filter(Boolean).slice(0, shown);
     if (entries.length) list.append(...entries);
     else { const empty = doc.createElement("li"); empty.className = "community-empty"; empty.textContent = tab.empty; list.append(empty); }
     panels.push(list);

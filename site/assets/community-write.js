@@ -42,7 +42,33 @@ export async function sendPost(api, path, body, fetcher = fetch) {
   } catch { return { error: "unavailable", message: "Our service could not be reached. Please try again, or post directly on GitHub." }; }
 }
 
-function el(doc, tag, props = {}, ...children) {
+/** Adds or removes the visitor's vote; the answer is {upvotes, voted} or {error, message}. */
+export async function sendVote(api, subjectId, on, discussionId, fetcher = fetch) {
+  try {
+    const response = await fetcher(new URL("/upvote", api).href, {
+      method: "POST", credentials: "include",
+      headers: { "Content-Type": "application/json", "X-VSM-Request": "1" },
+      body: JSON.stringify({ subjectId, on, discussionId }), signal: AbortSignal.timeout(20000),
+    });
+    const answer = await response.json().catch(() => null);
+    if (response.ok && Number.isSafeInteger(answer?.upvotes)) return { upvotes: answer.upvotes, voted: answer.voted === true };
+    return { error: answer?.error || "unavailable", message: typeof answer?.message === "string" ? answer.message : "The vote could not be sent. Please try again." };
+  } catch { return { error: "unavailable", message: "Our service could not be reached. Please try again." }; }
+}
+
+/** The ids, among these, that the signed-in visitor has voted for. */
+export async function loadVotes(api, ids, fetcher = fetch) {
+  if (!ids.length) return new Set();
+  try {
+    const url = new URL("/votes", api);
+    for (const id of ids) url.searchParams.append("id", id);
+    const response = await fetcher(url.href, { credentials: "include", signal: AbortSignal.timeout(8000) });
+    const body = response.ok ? await response.json() : null;
+    return new Set(Array.isArray(body?.voted) ? body.voted.filter(id => typeof id === "string") : []);
+  } catch { return new Set(); }
+}
+
+export function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
   for (const [name, value] of Object.entries(props)) {
     if (name === "text") node.textContent = value;
@@ -154,7 +180,7 @@ export function openForm(doc, api, account, kind, context = {}, fetcher = fetch,
 }
 
 /** The account bar and the reply buttons; refreshed after sign-in changes. */
-export async function setupWriting(doc, api, live, { fetcher = fetch, location = doc.defaultView?.location, history = doc.defaultView?.history, system = null, reload = () => {} } = {}) {
+export async function setupWriting(doc, api, live, { fetcher = fetch, location = doc.defaultView?.location, history = doc.defaultView?.history, system = null, reload = () => {}, open = null } = {}) {
   const section = doc.querySelector("[data-community]");
   const bar = section?.querySelector("[data-community-account]");
   if (!bar || !live || !api) return;
@@ -187,8 +213,9 @@ export async function setupWriting(doc, api, live, { fetcher = fetch, location =
     });
     bar.replaceChildren(who, problem, topic, out);
     for (const item of section.querySelectorAll("[data-discussion-id]")) {
-      const answer = el(doc, "button", { type: "button", className: "community-reply", text: "Reply" });
-      answer.addEventListener("click", () => openForm(doc, api, account, "reply", { discussionId: item.getAttribute("data-discussion-id"), title: item.getAttribute("data-discussion-title") }, fetcher, after));
+      const answer = el(doc, "button", { type: "button", className: "community-reply", text: "Read and reply" });
+      // The discussion opens on the site with its replies and the reply box.
+      answer.addEventListener("click", () => open ? open(item.getAttribute("data-discussion-id"), item.querySelector("a")?.href) : openForm(doc, api, account, "reply", { discussionId: item.getAttribute("data-discussion-id"), title: item.getAttribute("data-discussion-title") }, fetcher, after));
       item.append(answer);
     }
   }

@@ -1,15 +1,33 @@
 import { SYSTEMS, RELEASES, STORE_URL, STORE_PRODUCT_ID, windowsInstallerSigning, formatBytes, architectureLabel, visitorSystem, loadLatest } from "./releases.js";
 import { PRODUCTION_HOSTS, setupAnalytics } from "./analytics.js";
 import { setupCommunity } from "./community.js";
-import { setupWriting } from "./community-write.js";
+import { setupWriting, loadAccount, signInUrl } from "./community-write.js";
+import { openDiscussion, discussionFromHash } from "./community-discussion.js";
 
 const config = window.VSM_SITE_CONFIG || {};
 setupAnalytics(window, document, config.analytics);
 {
   // Reading first, then the account bar and the reply buttons under the items.
   const live = PRODUCTION_HOSTS.includes(location.hostname);
+  const api = config.communityApi && new URL(config.communityApi).origin;
   const reload = () => setupCommunity(document, config.communityApi, live);
-  reload().then(() => setupWriting(document, config.communityApi && new URL(config.communityApi).origin, live, { system: visitorSystem(navigator), reload }));
+  // A discussion opens on the site; GitHub stays one click away inside it.
+  const open = async (id, fallbackUrl = null) => {
+    const account = await loadAccount(api);
+    return openDiscussion(document, api, id, { account, fallbackUrl, signInHref: account?.signedOut ? signInUrl(api, location) : null });
+  };
+  if (live && api) {
+    document.querySelector("[data-community]")?.addEventListener("click", event => {
+      const title = event.target.closest?.("[data-discussion-id] a.community-title");
+      if (!title || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      open(title.closest("[data-discussion-id]").getAttribute("data-discussion-id"), title.href);
+    });
+    const shown = () => { const id = discussionFromHash(location.hash); if (id && !document.querySelector(".thread-dialog")) open(id); };
+    window.addEventListener("popstate", () => { if (!discussionFromHash(location.hash)) document.querySelector(".thread-dialog")?.close(); else shown(); });
+    shown();
+  }
+  reload().then(() => setupWriting(document, api, live, { system: visitorSystem(navigator), reload, open }));
 }
 
 const cards = [...document.querySelectorAll("[data-os]")];
