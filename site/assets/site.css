@@ -223,21 +223,11 @@ button.button.primary[data-unsigned-download-prompt]{border:1px solid transparen
 .door small{font-size:12px;display:block;max-width:23em}
 .door-art{position:absolute;right:12px;bottom:7px;color:#ffffff3f;font-size:125px;transform:rotate(-30deg);pointer-events:none}
 .community{padding-top:20px}
-.community-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
 .community-words p{color:var(--ink-2);font-size:16px;max-width:28em}
 .community-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.community-board{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
-.community-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.community-tabs button{font:inherit;font-size:13px;font-weight:900;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
-.community-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:transparent}
 .community-tabs button:focus-visible,.community-list a:focus-visible,.community-all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .community-list{list-style:none;margin:0;padding:0}
-.community-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:3px;padding:11px 0;border-bottom:1px solid var(--line)}
 .community-list li:last-child{border-bottom:0}
-.community-list li>*{grid-column:1;justify-self:start}
-.community-list li>.vote-button,.community-list li>.community-votes{grid-column:2;grid-row:1/span 3;align-self:center;margin-left:0}
-.community-votes{color:var(--muted);font-size:13px;font-weight:900}
-.community-title{font-weight:900;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
 .community-title:hover{color:var(--accent)}
 .community-meta,.community-empty,.community-status{color:var(--muted);font-size:13px}
 .community-status:empty{display:none}
@@ -246,7 +236,9 @@ button.button.primary[data-unsigned-download-prompt]{border:1px solid transparen
 .community-who{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:14px;margin-right:auto}
 .community-who img{border-radius:50%}
 .community-signout,.community-reply{font:inherit;font-size:13px;font-weight:800;background:none;border:0;padding:4px 2px;color:var(--accent);cursor:pointer;text-decoration:underline}
-.community-reply{align-self:flex-start}
+.community-reply{align-self:flex-start;padding:4px 0;text-decoration:none}
+.community-reply:hover{text-decoration:underline}
+.community-actions[hidden]{display:none}
 .community-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:0;border-radius:var(--radius);padding:26px 26px 22px;background:var(--card);color:var(--ink);box-shadow:var(--shadow-lift)}
 .community-dialog::backdrop{background:#20254477}
 .community-dialog h2{font-size:26px;margin:0 0 14px}
@@ -395,8 +387,43 @@ footer nav a:hover{color:var(--ink)}
 .thread-more{display:inline-block;margin-top:6px}
 .thread-answer-box{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .thread-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
-.vote-button{font:inherit;font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;margin-left:auto}
-.vote-button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--paper)}
 .vote-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vote-button:disabled{opacity:.6;cursor:progress}
 .community-page{padding:40px 0 60px}.community-page h1{font-size:clamp(36px,6vw,60px);line-height:1;margin:0 0 14px}
+
+/* Community: one column, the list under the heading (Todor, 2026-12-11). */
+.community-layout{display:block}
+.community-words{max-width:40em;margin-bottom:36px}
+.community-board{max-width:860px}
+.community-tabs{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin:0 0 4px}
+.community-tabs button{font:inherit;font-size:15px;font-weight:900;padding:12px 0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);cursor:pointer;transition:color 160ms,border-color 160ms}
+.community-tabs button:hover{color:var(--ink)}
+.community-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.community-list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;row-gap:4px;padding:18px 12px;border-bottom:1px solid var(--line);transition:background 160ms}
+.community-list li:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.community-list li>*{grid-column:2;justify-self:start}
+.community-list li>.vote-button,.community-list li>.community-votes{grid-column:1;grid-row:1/span 3;align-self:start}
+.community-list li.community-empty{display:block;padding:28px 12px}
+.community-title{font-weight:900;font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.community-votes{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:52px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:14px;font-weight:900}
+
+/* The vote: a small tile, arrow over count; a lift when a vote lands. */
+.vote-button{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:52px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font:inherit;font-size:14px;font-weight:900;line-height:1;cursor:pointer;transition:border-color 160ms,background 160ms,color 160ms,transform 160ms}
+.vote-button:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);transform:translateY(-1px)}
+.vote-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vote-button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--card));border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.vote-button:disabled{cursor:progress}
+.vote-arrow{width:8px;height:8px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;border-radius:2px 0 0 0;transform:translateY(2px) rotate(45deg);transition:transform 200ms}
+.vote-button:hover .vote-arrow{transform:translateY(0) rotate(45deg)}
+.thread-byline .vote-button{margin-left:auto;flex-direction:row;gap:8px;min-height:0;padding:7px 12px;border-radius:999px}
+.thread-byline .vote-arrow{transform:translateY(2px) rotate(45deg)}
+.vote-bump{animation:vote-bump 440ms cubic-bezier(.3,1.6,.5,1)}
+.vote-bump .vote-arrow{animation:vote-arrow 440ms ease-out}
+.vote-bump .vote-count{animation:vote-count 340ms ease-out}
+.vote-bump::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--accent);pointer-events:none;animation:vote-ring 440ms ease-out forwards}
+.vote-drop{animation:vote-drop 260ms ease-out}
+@keyframes vote-bump{0%{transform:scale(1)}35%{transform:scale(1.14)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes vote-arrow{0%{transform:translateY(2px) rotate(45deg)}40%{transform:translateY(-5px) rotate(45deg)}100%{transform:translateY(2px) rotate(45deg)}}
+@keyframes vote-count{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes vote-ring{from{opacity:.65;transform:scale(1)}to{opacity:0;transform:scale(1.4)}}
+@keyframes vote-drop{0%{transform:scale(1)}50%{transform:scale(.92)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.vote-button,.vote-arrow,.community-list li{transition:none}.vote-bump,.vote-drop,.vote-bump .vote-arrow,.vote-bump .vote-count,.vote-bump::after{animation:none}}

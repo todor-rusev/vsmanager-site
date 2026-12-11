@@ -70,10 +70,11 @@ export async function loadVotes(api, ids, fetcher = fetch) {
 
 /** The ▲ button: votes as the signed-in visitor, or leads to sign-in. */
 export function voteButton(doc, { subjectId, discussionId, count, voted, api, account, signInHref, fetcher = fetch }) {
-  const button = el(doc, "button", { type: "button", className: "vote-button" });
+  const number = el(doc, "span", { className: "vote-count" });
+  const button = el(doc, "button", { type: "button", className: "vote-button" }, el(doc, "span", { className: "vote-arrow", "aria-hidden": "true" }), number);
   let current = { upvotes: count || 0, voted: voted === true };
   const paint = () => {
-    button.textContent = `▲ ${current.upvotes}`;
+    number.textContent = String(current.upvotes);
     button.setAttribute("aria-pressed", String(current.voted));
     button.setAttribute("aria-label", current.voted ? `Remove your vote (${current.upvotes} votes)` : `Vote for this (${current.upvotes} votes)`);
   };
@@ -91,6 +92,10 @@ export function voteButton(doc, { subjectId, discussionId, count, voted, api, ac
     button.disabled = false;
     if (result.error) { button.title = result.message; return; }
     current = result; button.title = ""; paint();
+    // A short lift after each change; the stylesheet drops it for reduced motion.
+    button.classList.remove("vote-bump", "vote-drop"); void button.offsetWidth; button.classList.add(current.voted ? "vote-bump" : "vote-drop");
+    const settle = event => { if (event.target !== button) return; button.classList.remove("vote-bump", "vote-drop"); button.removeEventListener("animationend", settle); };
+    button.addEventListener("animationend", settle);
   });
   return button;
 }
@@ -221,6 +226,9 @@ export async function setupWriting(doc, api, live, { fetcher = fetch, location =
     bar.hidden = false;
     for (const old of section.querySelectorAll(".community-reply")) old.remove();
     listVotes(account);
+    // Signed in, the bar's own buttons post here; the GitHub links above step aside.
+    const githubLinks = section.querySelector(".community-actions");
+    if (githubLinks) githubLinks.hidden = !account.signedOut;
     if (account.signedOut) {
       bar.replaceChildren(el(doc, "a", { className: "pill ink sm", href: signInUrl(api, location), text: "Sign in with GitHub to post here" }),
         el(doc, "small", { text: "Or use the links below to post directly on GitHub." }));
