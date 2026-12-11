@@ -2,6 +2,13 @@
 // so each feature card on the website lands on the view it shows. The window has
 // no routes of its own: this presses the same visible controls a visitor would.
 (()=>{
+  try{
+    const back=document.getElementById('demo-back');
+    const from=JSON.parse(sessionStorage.getItem('vsm-demo-return')||'null');
+    if(back&&from&&typeof from.url==='string'&&new URL(from.url).origin===location.origin){
+      back.href=from.url;
+    }
+  }catch{}
   const routes={
     rooms:[{selector:'.room-card[data-entry="room:field-test"]'}],
     staff:[{selector:'.room-card[data-entry="room:studio"]'}],
@@ -9,6 +16,15 @@
     graph:[{rail:'Boards'},{label:'Boards Graph'}],
     kanban:[{rail:'Boards'},{label:'Tasks'},{label:'Kanban'}],
     timeline:[{rail:'Boards'},{label:'Task Timeline'}],
+    agents:[{rail:'Settings'},{label:'Vibestaff'}],
+    memory:[{rail:'Settings'},{label:'Long-term memory'}],
+    voice:[{rail:'Settings'},{label:'Voice'}],
+    skills:[{rail:'Skills'}],
+    connections:[{rail:'Connections'}],
+    stats:[{selector:'.room-card[data-entry="room:field-test"]'},{label:'Agent statistics'}],
+    vibelink:[{rail:'Settings'},{label:'Vibelink'}],
+    messenger:[{rail:'Settings'},{label:'Channels'}],
+    settings:[{rail:'Settings'},{label:'Appearance'}],
   };
   const steps=routes[location.hash.slice(1)];
   if(!steps)return;

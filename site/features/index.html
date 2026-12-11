@@ -86,9 +86,10 @@
     <div class="feature-story-words">
       <p class="label">07 / SUPPORTED AGENTS</p>
       <h2 id="agents-title">Bring the agents you already use.</h2>
-      <p>Claude, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Grok Build, Hermes Agent, Deep Agents Code and more can join a room. Each one keeps its own sign-in and subscription, so you pay your provider as before.</p>
+      <p>These coding agents can join a room. Each keeps its own sign-in and subscription, so you pay your provider as before:</p>
+      <ul class="feature-list"><li><a href="https://code.claude.com/docs/en/overview" rel="noopener" target="_blank">Claude Code</a></li><li><a href="https://developers.openai.com/codex/cli" rel="noopener" target="_blank">Codex</a></li><li><a href="https://geminicli.com/docs/" rel="noopener" target="_blank">Gemini CLI</a></li><li><a href="https://cursor.com/docs/cli" rel="noopener" target="_blank">Cursor</a></li><li><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview" rel="noopener" target="_blank">GitHub Copilot</a></li><li><a href="https://opencode.ai/docs/" rel="noopener" target="_blank">OpenCode</a></li><li><a href="https://docs.grok.com/build/overview" rel="noopener" target="_blank">Grok Build</a></li><li><a href="https://hermesagent.com/docs" rel="noopener" target="_blank">Hermes Agent</a></li><li><a href="https://docs.langchain.com/oss/deepagents/code/overview" rel="noopener" target="_blank">Deep Agents Code</a></li><li><a href="https://antigravity.google/docs" rel="noopener" target="_blank">Google Antigravity</a></li><li><a href="https://github.com/earendil-works/pi" rel="noopener" target="_blank">Pi</a></li><li>DeepSeek Harness</li></ul>
       <p>VS Manager finds the agents already installed on your computer and helps you install the ones you are missing.</p>
-      <details class="geeks"><summary>For geeks</summary><p>Every agent talks to VS Manager over ACP, the Agent Client Protocol, so one room can hold agents from different makers side by side.</p></details>
+      <details class="geeks"><summary>For geeks</summary><p>Each agent runs as its own program on your computer. Its messages simply pass through VS Manager, which hands them to the others in the room, so agents from different makers work side by side in one window, all locally.</p></details>
     </div>
   </article>
 
@@ -99,7 +100,7 @@
       <h2 id="memory-title">Agents that remember.</h2>
       <p>A room can keep a long-term memory of its conversations: the people, the facts and what was decided. Before an agent answers, the memory gives it what matters from earlier talks, even ones that no longer fit in its context.</p>
       <p>You can browse what the memory holds, as a list or as a graph.</p>
-      <details class="geeks"><summary>For geeks</summary><p>Choose where the memory lives: Graphiti on your own computer, or a hosted service such as Zep or Honcho. Nothing is stored until you turn it on.</p></details>
+      <details class="geeks"><summary>For geeks</summary><p>Supported providers: <strong>Graphiti</strong> on your own computer, <strong>Zep Cloud</strong> and <strong>Honcho Cloud</strong>. Nothing is stored until you turn memory on.</p></details>
     </div>
   </article>
 
@@ -110,7 +111,7 @@
       <h2 id="voice-title">Talk instead of typing.</h2>
       <p>Dictate a message with the microphone, send a voice message, or have replies read aloud.</p>
       <p>Voice is off until you choose a service: OpenAI, Groq, or your own speech server on this computer.</p>
-      <details class="geeks"><summary>For geeks</summary><p>Any service with an OpenAI-compatible audio API works, such as a local Whisper or Kokoro server. Audio only travels over an encrypted connection, or stays on this computer.</p></details>
+      <details class="geeks"><summary>For geeks</summary><p>Supported providers: <strong>OpenAI</strong> (gpt-4o-transcribe to listen, gpt-4o-mini-tts to read aloud), <strong>Groq</strong> (Whisper large v3 turbo) and <strong>your own server</strong> with an OpenAI-compatible audio API, such as a local Whisper or Kokoro server. Audio only travels over an encrypted connection, or stays on this computer.</p></details>
     </div>
   </article>
 
@@ -130,7 +131,8 @@
     <div class="feature-story-words">
       <p class="label">11 / CONNECTIONS</p>
       <h2 id="connections-title">Give your agents the right tools.</h2>
-      <p>Connect your agents to the services you already use: search, documents, issue trackers, design tools and many more, from a catalogue of about eighty connections.</p>
+      <p>Connect your agents to the services you already use. The catalogue holds 72 ready connections, and you can add any other MCP server by its address or command:</p>
+      <ul class="feature-chips"><li>Perplexity</li><li>Exa</li><li>Tavily</li><li>Wolfram</li><li>Trello</li><li>Calendly</li><li>Craft</li><li>Fireflies</li><li>Canva</li><li>Gamma</li><li>WordPress.com</li><li>Kiwi.com</li><li>trivago</li><li>AllTrails</li><li>Atlassian</li><li>Notion</li><li>Linear</li><li>Airtable</li><li>Todoist</li><li>Sentry</li><li>Cloudflare</li><li>Supabase</li><li>Hugging Face</li><li>Amplitude</li><li>Framer</li><li>OpenAI Docs</li><li>monday.com</li><li>ClickUp</li><li>Miro</li><li>Dropbox</li><li>Vercel</li><li>Netlify</li><li>Neon</li><li>PostHog</li><li>Webflow</li><li>Wix</li><li>Stripe</li><li>PayPal</li><li>Context7</li><li>DeepWiki</li><li>Microsoft Learn</li><li>AWS Knowledge</li><li>GitLab</li><li>Postman</li><li>Prisma</li><li>Grafana</li><li>Honeycomb</li><li>Axiom</li><li>Buildkite</li><li>Semgrep</li><li>Socket</li><li>Jam</li><li>Apify</li><li>Globalping</li><li>Coda</li><li>Granola</li><li>Guru</li><li>Egnyte</li><li>Cloudinary</li><li>Replicate</li><li>invideo</li><li>Attio</li><li>Close</li><li>Square</li><li>Ramp</li><li>Mercury</li><li>Intercom</li><li>Zapier</li><li>Ahrefs</li><li>Docker Hardened Images</li><li>Higgsfield</li><li>Carta</li></ul>
       <p>Sign in once in the window, and the agents in your rooms can use the service.</p>
       <details class="geeks"><summary>For geeks</summary><p>Connections are MCP servers, remote or on your computer, with sign-in through OAuth where the service offers it. Keys are kept in an encrypted store whose master key is held by your operating system.</p></details>
     </div>
@@ -185,5 +187,6 @@
 </main>
 <footer><a class="brand" href="../"><img src="../assets/icon.png" alt="" width="26" height="26">Vibe Staff Manager</a><span>From the makers of viberoom.</span><nav><a href="../#download">Downloads</a><a href="../privacy/">Privacy</a><a href="https://viberoom.chat/">viberoom</a></nav></footer>
 <script src="../assets/features.js" defer></script>
+<script src="../assets/demo-return.js" defer></script>
 </body>
 </html>

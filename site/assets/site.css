@@ -492,3 +492,7 @@ footer nav a:hover{color:var(--ink)}
 .features-stage .feature-story-icon span{font-size:3.2rem}
 .features-stage{scroll-margin-top:96px}
 @media (max-width:760px){.features-layout{padding-inline:18px}}
+.feature-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 18px;margin:0 0 18px;padding-left:1.1em}
+.feature-list a{font-weight:700}
+.feature-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.feature-chips li{padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:.86rem}
