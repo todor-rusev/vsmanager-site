@@ -19,7 +19,7 @@
     agents:[{rail:'Settings'},{label:'Vibestaff'}],
     memory:[{rail:'Settings'},{label:'Long-term memory'}],
     voice:[{rail:'Settings'},{label:'Voice'}],
-    skills:[{rail:'Skills'}],
+    skills:[{rail:'Skills'},{label:'Built-in'}],
     connections:[{rail:'Connections'}],
     stats:[{selector:'.room-card[data-entry="room:field-test"]'},{label:'Agent statistics'}],
     vibelink:[{rail:'Settings'},{label:'Vibelink'}],
@@ -33,7 +33,7 @@
     if(step.selector){const node=document.querySelector(step.selector);return node&&visible(node)?node:null;}
     const controls=[...document.querySelectorAll('button,[role=button],a')].filter(visible);
     if(step.rail)return controls.find(n=>n.classList.contains('rail-item')&&n.innerText.trim()===step.rail)||null;
-    return controls.find(n=>{const label=n.getAttribute('aria-label')||n.title||n.innerText.trim();return label===step.label||label.startsWith(step.label+',');})||null;
+    return controls.find(n=>{const label=n.getAttribute('aria-label')||n.title||n.innerText.trim();return label===step.label||label.startsWith(step.label+',')||label.split(String.fromCharCode(10))[0]===step.label;})||null;
   };
   const wait=(step,deadline)=>new Promise(resolve=>{
     const tick=()=>{const node=find(step);if(node||Date.now()>deadline)return resolve(node);setTimeout(tick,100);};

@@ -1,9 +1,9 @@
 {
   "project": "Night Bloom",
   "records": 23,
-  "apiResponses": 310,
-  "assets": 76,
-  "bootScriptsCombined": 182,
+  "apiResponses": 329,
+  "assets": 188,
+  "bootScriptsCombined": 184,
   "compiledClient": true,
   "rawCapture": false,
   "sourceMaps": false,

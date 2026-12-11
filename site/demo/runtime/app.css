@@ -142,7 +142,9 @@
    "<product> is starting" with its dots, then what the start waits for, or why it failed and Try again. */
 .splash.starting { gap: 6px; padding: 0 24px 6vh; font-family: var(--font); color: var(--text); text-align: center; }
 .splash.starting .splash-art { margin-bottom: 18px; }
-.splash-caption { margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--w-strong); }
+/* The words are set in Inter at a semibold weight, whatever the look (Todor, 10.12.2026: the look's rounded display
+   face in its heavy weight read as a cartoon on the first start); Inter comes with theme.css like every look's face. */
+.splash-caption { margin: 0; font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: var(--fs-xl); font-weight: 600; }
 .splash-dots i { font-style: normal; }
 .splash-detail { min-height: 1.5em; max-width: 56ch; margin: 0; color: var(--muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .splash-retry { margin-top: 10px; padding: 8px 18px; border: 0; border-radius: var(--r-pill); background: var(--primary); color: var(--bg); font: inherit; font-weight: var(--w-strong); cursor: pointer; }
@@ -174,10 +176,11 @@
 .rail-head { display: flex; align-items: center; margin-bottom: 14px; padding: 0 calc((var(--rail-w) - 44px) / 2); }
 .rail[data-open] .rail-head { padding-inline: 14px; }
 .rail-logo { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; margin: 0; color: var(--ink); font-weight: var(--w-bold); font-size: calc(18px * var(--fs-scale)); white-space: nowrap; border-radius: calc(14px * var(--r-scale)); }
-/* the logo is a picture with corners of its own: its shadow takes the tile's corner, 25 % of the side in
-   assets/icon-master.png (experiments/306), in every look. A look's corner scale reshaped the picture instead: Plush
-   cut it to a circle, and Terminal's square shadow stood behind its round corners (Todor #7510) */
-.rail-logo .mark { width: 44px; height: 44px; border-radius: 25%; flex: none; display: block; box-shadow: var(--rail-logo-shadow); }
+/* the mark inside the window is the icon's shape, flat, in the look's colour (TASK-VYSY-140, Todor 11.12: the colour
+   icon looked like a button). Its frame takes the window's corners: square at Corners 0, a third of the side at 1,
+   a circle from 1.5 (Settings → Appearance → Corners), so the frame and the window are always of one hand. */
+.rail-logo .mark { box-sizing: border-box; width: 44px; height: 44px; flex: none; display: grid; place-items: center; color: var(--rail-logo-ink); background: var(--rail-logo-bg); border: var(--rail-logo-frame-width) solid var(--rail-logo-frame); border-radius: min(50%, calc(var(--r-scale) * 33.4%)); }
+.rail-logo .mark-glyph { width: 70%; height: 70%; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 .rail-logo .word, .rail-item .label, .rail .conn-label { opacity: 0; width: 0; overflow: hidden; transition: opacity var(--t-base) var(--ease-out), width var(--t-base) var(--ease-out); white-space: nowrap; }
 .rail[data-open] .rail-logo .word, .rail[data-open] .rail-item .label, .rail[data-open] .conn-label { opacity: 1; width: auto; }
 /* the menu items are all the same 44px tile with a 22px glyph; "open a room" is the first of them */
@@ -2021,10 +2024,11 @@ html[data-calm] .bubble .text.streamed { padding-bottom: 30px; }
 .msg.mine .edit-box [data-ui="button"][data-kind="primary"]:hover:not(:disabled) { background: var(--bubble-mine-cta-bg); color: var(--bubble-mine-cta-ink); }
 .edit-area { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid var(--input-focus-border); border-radius: calc(12px * var(--r-scale)); background: var(--input-bg); color: var(--ink); font: inherit; font-weight: var(--w-text); resize: vertical; }
 .edit-box .row-btns { margin-top: 6px; }
-.skill-invoke { font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-bold); color: var(--primary); background: var(--lav); border-radius: var(--r-pill); padding: 2px 10px; display: inline-block; margin-bottom: 6px; }
-.msg.mine .skill-invoke { background: var(--bubble-mine-chip-bg); color: var(--bubble-mine-ink); }
 /* a permission or a proposal is the type ask-card (ui/components.css draws it); where it sits in the chat, and how it arrives, is the chat's */
-.messages [data-ui="ask-card"] { margin: 6px 0; max-width: 900px; animation: pop var(--t-base) var(--ease-out); }
+.messages [data-ui="ask-card"] { margin: 6px 0; max-width: 900px; }
+/* the entrance belongs to the card's arrival (arrival() in app.js), not to a drawing of the list that puts the same card
+   back: on the card itself, every drawing replayed it from nothing (TASK-VYSY-142) */
+.messages [data-ui="ask-card"].arrive { animation: pop var(--t-base) var(--ease-out); }
 
 /* a vibemate's proposal for the room (U93): the permission card's shape, with a diff inside */
 .prop-why { font-weight: var(--w-soft); margin: 4px 0 6px; }
@@ -2487,6 +2491,17 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 /* a vibemate named in the draft wears its colour, as its name does in a bubble; @All the accent */
 /* the colour is drawn a little toward the look's ink, so a dark vibemate colour still reads on dark paper and a pale one on white */
 .composer .cmp-mention { color: color-mix(in oklab, var(--mention, var(--primary)) 72%, var(--ink)); font-weight: var(--w-bold); }
+/* the skill a message runs (TASK-275, Todor's choice A): a pill with a spark, the same in the draft and in the bubble,
+   and only where the room would run it, so its look says it will. An agent's command wears its kind (MCP, plugin,
+   skill) inside the pill, before the name. The spark and the kind are the style's, never the text's: the field reads
+   the pill back as its letters and the caret walks through them. In the human's bubble it keeps its outline, so it
+   is told from a mention's chip beside it. */
+.composer .cmp-skill, .skill-pill { padding: 0 8px 0 6px; border-radius: var(--r-pill); font-weight: var(--w-bold); white-space: nowrap;
+  color: color-mix(in oklab, var(--primary) 82%, var(--ink)); background: color-mix(in oklab, var(--primary) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent); }
+.composer .cmp-skill::before, .skill-pill::before { content: "\2726"; margin-right: 4px; font-size: .8em; opacity: .85; }
+.composer .cmp-skill[data-tag]::before, .skill-pill[data-tag]::before { content: "\2726\00a0\00a0" attr(data-tag); font-size: .72em; letter-spacing: .04em; text-transform: uppercase; }
+.msg.mine .skill-pill { color: var(--bubble-mine-mention-ink); background: var(--bubble-mine-chip-bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bubble-mine-mention-ink) 40%, transparent); }
 @media (prefers-reduced-motion: reduce) { .composer .cmp-token { animation: none; } }
 .send-btn { width: 44px; height: 44px; border-radius: calc(14px * var(--r-scale)); border: 0; background: var(--btn-primary-bg); color: var(--btn-on-primary); display: grid; place-content: center; box-shadow: var(--shadow-primary); flex: none; transition: transform var(--t-fast) var(--ease-out), filter var(--t-fast); }
 .send-btn .i { width: 18px; height: 18px; display: block; }
@@ -3204,9 +3219,10 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .tpl-pane > * { flex: 1; min-width: 0; }
 .tpl-list { display: flex; flex-direction: column; gap: 8px; overflow: auto; padding-right: 4px; }
 .tpl-list::before { content: "Templates"; font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); padding: 0 4px; }
-.tpl-item { display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 10px; text-align: left; border: 2px solid transparent; border-radius: calc(14px * var(--r-scale)); padding: 10px 10px 10px 12px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--tpl-shadow); transition: border-color var(--t-fast), transform var(--t-fast); }
+.tpl-item { display: grid; grid-template-columns: 34px 1fr 18px; align-items: center; gap: 10px; text-align: left; border: 1px solid var(--tpl-edge); border-radius: calc(14px * var(--r-scale)); padding: 11px 11px 11px 13px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--tpl-shadow); transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast); }
 .tpl-item:hover { border-color: var(--lav-2); transform: translateY(-1px); }
-.tpl-item.on { border-color: var(--primary); background: var(--lav); }
+/* the chosen card keeps its two-pixel accent ring: the frame line plus one inside it, so nothing in the card moves */
+.tpl-item.on { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary), var(--tpl-shadow); background: var(--lav); }
 .tpl-emoji { font-size: 22px; line-height: 1; text-align: center; }
 /* a room picture where an emoji stood as text (Todor #7350): the chat's title, a template: the size of the text around it */
 .room-pic { display: inline-block; width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: middle; }
@@ -3512,11 +3528,6 @@ svg.scene-photo {
 /* What needs you (DECISION-VYSY-5; ui/attention.js): the cards at a page's top and the overview of Needs you */
 .attention-cards { display: grid; gap: var(--notice-gap); margin-bottom: var(--notice-gap); }
 .attention-cards[hidden] { display: none; }
-/* What is new (TASK-VYSY-114): one notice at the top of the window, over every view; the view below keeps the rest */
-.attention-banner { flex: none; padding: 12px 18px 0; }
-.attention-banner[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) { .attention-banner > [data-ui="notice"] { animation: attention-banner-in .22s ease-out; } }
-@keyframes attention-banner-in { from { opacity: 0; transform: translateY(-8px); } }
 .attention-overview { display: grid; gap: 16px; }
 .attention-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .attention-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--settings-group-bg); color: var(--settings-group-ink); }

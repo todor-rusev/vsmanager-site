@@ -579,6 +579,12 @@
 [data-ui="login-dialog"] .answer input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: calc(12px * var(--r-scale)); border: 1px solid var(--login-dialog-input-border); background-color: var(--login-dialog-input-bg); color: var(--login-dialog-ink); font: inherit; }
 /* the fine print folds behind the room's usual "for geeks" label: link-like, underlined on hover, no surface */
 [data-ui="login-dialog"] .fineprint { border-top: 1px solid var(--login-dialog-border); padding-top: 8px; }
+/* the folders an install looked in (TASK-VYSY-105): folded under their count, each on its line, long paths wrap */
+[data-ui="login-dialog"] .looked-in summary { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; list-style: none; color: var(--login-dialog-geek-ink); font-weight: var(--w-strong); font-size: calc(12px * var(--fs-scale)); }
+[data-ui="login-dialog"] .looked-in summary::-webkit-details-marker { display: none; }
+[data-ui="login-dialog"] .looked-in summary .i { width: 16px; height: 16px; }
+[data-ui="login-dialog"] .looked-in ul { margin: 6px 0 0; padding: 0 0 0 21px; max-height: 160px; overflow: auto; font-size: calc(11.5px * var(--fs-scale)); color: var(--login-dialog-quiet-ink); }
+[data-ui="login-dialog"] .looked-in code { font-family: var(--mono); overflow-wrap: anywhere; }
 [data-ui="login-dialog"] .fineprint summary { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; list-style: none; color: var(--login-dialog-geek-ink); font-weight: var(--w-strong); font-size: calc(12px * var(--fs-scale)); padding: 0 0 1px; }
 [data-ui="login-dialog"] .fineprint summary:hover, [data-ui="login-dialog"] .fineprint[open] summary { box-shadow: inset 0 -1.5px 0 currentColor; }
 [data-ui="login-dialog"] .fineprint summary::-webkit-details-marker { display: none; }
@@ -801,6 +807,9 @@
 :is([data-ui="option-list"] > [role="option"], [data-ui="action-menu"] > [role="menuitem"]) > .words { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
 :is([data-ui="option-list"] > [role="option"], [data-ui="action-menu"] > [role="menuitem"]) .title { font-weight: var(--w-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :is([data-ui="option-list"] > [role="option"], [data-ui="action-menu"] > [role="menuitem"]) .note { color: var(--muted); font-size: var(--fs-xs); font-weight: var(--w-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* whose or what kind an option is ("built-in", an agent's name, "mcp"): quiet pills before its words, never squeezing them */
+[data-ui="option-list"] > [role="option"] > .tags { display: flex; flex: none; gap: 4px; max-width: 40%; overflow: hidden; }
+[data-ui="option-list"] > [role="option"] > .tags > .tag { flex: none; max-width: 14ch; padding: 1px 6px; border-radius: 999px; background-color: color-mix(in srgb, var(--dropdown-list-ink) 8%, transparent); color: var(--muted); font-size: var(--fs-xs); font-weight: var(--w-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-ui="option-list"] > [role="option"] > .mark { display: flex; flex: none; width: var(--dropdown-glyph); color: var(--dropdown-option-on-ink); visibility: hidden; }
 [data-ui="option-list"] > [role="option"] > .mark .i { width: var(--dropdown-glyph); height: var(--dropdown-glyph); }
 :is([data-ui="option-list"] > [role="option"], [data-ui="action-menu"] > [role="menuitem"])[data-active] { background-color: var(--dropdown-option-hover-bg); box-shadow: var(--dropdown-option-hover-shadow); }
@@ -1148,6 +1157,8 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="question-card"] .question-status { flex: none; max-width: 100%; padding: 3px 12px; border-radius: var(--r-pill); background-color: var(--st-thinking); color: var(--st-thinking-ink); font-size: var(--fs-xs); font-weight: var(--w-bold); }
 [data-ui="question-card"][data-question-state="answered"] .question-status { background-color: var(--done); color: var(--done-ink); }
 [data-ui="question-card"][data-question-state="withdrawn"] .question-status { background-color: var(--soft); color: var(--ink-3); }
+/* the caller's buttons after the state, such as closing the question without an answer: quiet, at the card's corner */
+[data-ui="question-card"] .question-actions { display: inline-flex; flex: none; align-items: center; gap: 4px; margin-inline-end: -8px; color: var(--ink-3); }
 [data-ui="question-card"] > .question-prompt { margin: 0 0 16px; font-weight: var(--w-strong); white-space: pre-wrap; }
 [data-ui="question-card"] > .question-body { min-width: 0; }
 [data-ui="question-card"] [role="radiogroup"] { display: grid; gap: 6px; }

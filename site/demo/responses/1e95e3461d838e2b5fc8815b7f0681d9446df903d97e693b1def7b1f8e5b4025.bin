@@ -1,0 +1,1 @@
+{"runtime":{"phase":"stopped"},"software":{"phase":"missing","completed":[],"busy":false,"installed":false,"access":{"allowed":true,"elevated":false}},"shutdownBlocked":false,"restartRequired":false,"rebuild":null,"writing":{"state":"unknown","scope":"all","reason":"admission-unconfirmed"},"accessRepairAvailable":false}

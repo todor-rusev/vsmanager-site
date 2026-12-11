@@ -770,7 +770,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: 0 8px 18px -6px rgba(93, 101, 199, 0.6);
+  --rail-logo-ink: #5d65c7;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(93, 101, 199, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #fcfcfc;
   --rail-bg: transparent;
   --rail-ink: #8080a3;
@@ -1331,6 +1334,7 @@
   --step-num-ink: #fcfcfc;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(28, 27, 51, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #fcfcfc;
   /* element: browser */
   --browser-theme-color: #6f6ed2;
@@ -2105,7 +2109,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: 0 8px 18px -6px rgba(79, 179, 191, 0.6);
+  --rail-logo-ink: #4fb3bf;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(79, 179, 191, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #2a2b2c;
   --rail-bg: transparent;
   --rail-ink: #bab4ac;
@@ -2666,6 +2673,7 @@
   --step-num-ink: #2a2b2c;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(236, 230, 222, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #2a2b2c;
   /* element: browser */
   --browser-theme-color: #2a2b2c;
@@ -3440,7 +3448,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: 0 8px 18px -6px rgba(74, 58, 51, 0.6);
+  --rail-logo-ink: #4a3a33;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(74, 58, 51, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #ffffff;
   --rail-bg: transparent;
   --rail-ink: #75625a;
@@ -4001,6 +4012,7 @@
   --step-num-ink: #ffffff;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(58, 42, 36, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #ffffff;
   /* element: browser */
   --browser-theme-color: #4a3a33;
@@ -4775,7 +4787,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: none;
+  --rail-logo-ink: #3a7465;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(58, 116, 101, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #ffffff;
   --rail-bg: #e9ece5;
   --rail-ink: #6f6b62;
@@ -5336,6 +5351,7 @@
   --step-num-ink: #ffffff;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(43, 42, 39, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #ffffff;
   /* element: browser */
   --browser-theme-color: #3a7465;
@@ -6110,7 +6126,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: 0 8px 18px -6px rgba(217, 100, 74, 0.6);
+  --rail-logo-ink: #d9644a;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(217, 100, 74, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #fbf3e8;
   --rail-bg: #b6ccc0;
   --rail-ink: #3e5e50;
@@ -6671,6 +6690,7 @@
   --step-num-ink: #fbf3e8;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(80, 66, 53, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #fbf3e8;
   /* element: browser */
   --browser-theme-color: #ea785e;
@@ -7445,7 +7465,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: 0 8px 18px -6px rgba(61, 220, 132, 0.6);
+  --rail-logo-ink: #3ddc84;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(61, 220, 132, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #0f1411;
   --rail-bg: transparent;
   --rail-ink: #7c9282;
@@ -8006,6 +8029,7 @@
   --step-num-ink: #0f1411;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(215, 227, 217, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #0f1411;
   /* element: browser */
   --browser-theme-color: #0b0f0c;
@@ -8780,7 +8804,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: none;
+  --rail-logo-ink: #141416;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(20, 20, 22, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #ffffff;
   --rail-bg: #f6f6f8;
   --rail-ink: #77777f;
@@ -9341,6 +9368,7 @@
   --step-num-ink: #ffffff;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(20, 20, 22, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #ffffff;
   /* element: browser */
   --browser-theme-color: #141416;
@@ -10115,7 +10143,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: none;
+  --rail-logo-ink: #ece6de;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(236, 230, 222, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #2a2b2c;
   --rail-bg: #353537;
   --rail-ink: #bab4ac;
@@ -10676,6 +10707,7 @@
   --step-num-ink: #2a2b2c;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(236, 230, 222, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #2a2b2c;
   /* element: browser */
   --browser-theme-color: #1b1c1d;

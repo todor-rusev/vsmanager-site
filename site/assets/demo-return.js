@@ -13,8 +13,14 @@
     const from = JSON.parse(sessionStorage.getItem(KEY) || "null");
     if (!from || from.url !== location.href) return;
     sessionStorage.removeItem(KEY);
-    const restore = () => scrollTo(0, Number(from.scroll) || 0);
-    if (document.readyState === "complete") requestAnimationFrame(restore);
-    else addEventListener("load", () => requestAnimationFrame(restore), { once: true });
+    // The browser may still jump to the address's #fragment after load, so the
+    // remembered place is applied again until layout and fonts have settled.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const target = Number(from.scroll) || 0;
+    const restore = () => { for (const wait of [0, 120, 400, 900]) setTimeout(() => scrollTo(0, target), wait); };
+    // Apply it as soon as the page is parsed, and again once images have loaded.
+    if (document.readyState === "loading") addEventListener("DOMContentLoaded", restore, { once: true });
+    else restore();
+    if (document.readyState !== "complete") addEventListener("load", restore, { once: true });
   } catch {}
 })();

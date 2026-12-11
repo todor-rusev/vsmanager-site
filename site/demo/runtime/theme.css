@@ -804,7 +804,10 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-shadow: 0 8px 18px -6px rgba(93, 101, 199, 0.6);
+  --rail-logo-ink: #5d65c7;
+  --rail-logo-bg: transparent;
+  --rail-logo-frame: rgba(93, 101, 199, 0.32);
+  --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #fcfcfc;
   --rail-bg: transparent;
   --rail-ink: #8080a3;
@@ -1365,6 +1368,7 @@
   --step-num-ink: #fcfcfc;
   /* element: tpl */
   --tpl-shadow: 0 1px 3px rgba(28, 27, 51, 0.06);
+  --tpl-edge: var(--border);
   --tpl-check-ink: #fcfcfc;
   /* element: browser */
   --browser-theme-color: #6f6ed2;
@@ -1770,7 +1774,7 @@ code .open-link { color: inherit; }
 
 /* ---------- toasts ---------- */
 /* the stack the notices stand in; a notice itself is the toast type (components.css), a strip of tabs the tabs type */
-.toasts { position: fixed; right: 18px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 400px; z-index: 50; pointer-events: none; }
+.toasts { position: fixed; right: 18px; bottom: max(20px, calc(var(--toast-clearance, 0px) + 10px)); display: flex; flex-direction: column; gap: 8px; max-width: 400px; z-index: 50; pointer-events: none; }
 
 
 /* ---------- empty states ---------- */
