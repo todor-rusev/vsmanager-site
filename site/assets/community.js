@@ -49,7 +49,14 @@ function item(doc, entry, kind, now) {
   const when = relative(entry.updatedAt || entry.createdAt, now);
   if (when) parts.push(when);
   meta.textContent = parts.join(" · ");
-  li.append(a, meta);
+  li.append(a);
+  // A few lines of the post itself, as text; the stylesheet clamps them.
+  if (typeof entry.excerpt === "string" && entry.excerpt.trim()) {
+    const excerpt = doc.createElement("p");
+    excerpt.className = "community-excerpt"; excerpt.textContent = entry.excerpt.trim().slice(0, 300);
+    li.append(excerpt);
+  }
+  li.append(meta);
   // Votes have their own place: a signed-in page turns it into the ▲ button.
   const upvotes = Number.isSafeInteger(entry.upvotes) && entry.upvotes > 0 ? entry.upvotes : 0;
   if (kind !== "problems" && upvotes) {
