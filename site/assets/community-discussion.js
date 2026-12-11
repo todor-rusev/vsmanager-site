@@ -7,7 +7,9 @@
 // an allowlist into the page, so only plain formatting, safe links and
 // images from GitHub's own hosts can come through.
 
-import { el, sendPost, sendVote, loadVotes } from "./community-write.js";
+import { el, sendPost, loadVotes, voteButton } from "./community-write.js";
+
+export { voteButton };
 
 const ID = /^[A-Za-z0-9_=-]{1,100}$/;
 
@@ -112,33 +114,6 @@ function byline(doc, author, createdAt, extra = [], vote = null) {
   if (parts.length) line.append(el(doc, "span", { text: parts.join(" · ") }));
   if (vote) line.append(vote);
   return line;
-}
-
-/** The ▲ button: votes as the signed-in visitor, or leads to sign-in. */
-export function voteButton(doc, { subjectId, discussionId, count, voted, api, account, signInHref, fetcher = fetch }) {
-  const button = el(doc, "button", { type: "button", className: "vote-button" });
-  let current = { upvotes: count || 0, voted: voted === true };
-  const paint = () => {
-    button.textContent = `▲ ${current.upvotes}`;
-    button.setAttribute("aria-pressed", String(current.voted));
-    button.setAttribute("aria-label", current.voted ? `Remove your vote (${current.upvotes} votes)` : `Vote for this (${current.upvotes} votes)`);
-  };
-  paint();
-  const signedIn = account && !account.signedOut;
-  if (!signedIn) {
-    button.title = "Sign in with GitHub to vote";
-    button.addEventListener("click", () => { if (signInHref) doc.defaultView.location.assign(signInHref); });
-    return button;
-  }
-  button.addEventListener("click", async () => {
-    if (button.disabled) return;
-    button.disabled = true;
-    const result = await sendVote(api, subjectId, !current.voted, discussionId, fetcher);
-    button.disabled = false;
-    if (result.error) { button.title = result.message; return; }
-    current = result; button.title = ""; paint();
-  });
-  return button;
 }
 
 function body(doc, html) {

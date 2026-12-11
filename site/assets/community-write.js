@@ -68,6 +68,33 @@ export async function loadVotes(api, ids, fetcher = fetch) {
   } catch { return new Set(); }
 }
 
+/** The ▲ button: votes as the signed-in visitor, or leads to sign-in. */
+export function voteButton(doc, { subjectId, discussionId, count, voted, api, account, signInHref, fetcher = fetch }) {
+  const button = el(doc, "button", { type: "button", className: "vote-button" });
+  let current = { upvotes: count || 0, voted: voted === true };
+  const paint = () => {
+    button.textContent = `▲ ${current.upvotes}`;
+    button.setAttribute("aria-pressed", String(current.voted));
+    button.setAttribute("aria-label", current.voted ? `Remove your vote (${current.upvotes} votes)` : `Vote for this (${current.upvotes} votes)`);
+  };
+  paint();
+  const signedIn = account && !account.signedOut;
+  if (!signedIn) {
+    button.title = "Sign in with GitHub to vote";
+    button.addEventListener("click", () => { if (signInHref) doc.defaultView.location.assign(signInHref); });
+    return button;
+  }
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    const result = await sendVote(api, subjectId, !current.voted, discussionId, fetcher);
+    button.disabled = false;
+    if (result.error) { button.title = result.message; return; }
+    current = result; button.title = ""; paint();
+  });
+  return button;
+}
+
 export function el(doc, tag, props = {}, ...children) {
   const node = doc.createElement(tag);
   for (const [name, value] of Object.entries(props)) {
@@ -193,6 +220,7 @@ export async function setupWriting(doc, api, live, { fetcher = fetch, location =
     if (!account) { bar.hidden = true; return; }
     bar.hidden = false;
     for (const old of section.querySelectorAll(".community-reply")) old.remove();
+    listVotes(account);
     if (account.signedOut) {
       bar.replaceChildren(el(doc, "a", { className: "pill ink sm", href: signInUrl(api, location), text: "Sign in with GitHub to post here" }),
         el(doc, "small", { text: "Or use the links below to post directly on GitHub." }));
@@ -217,6 +245,17 @@ export async function setupWriting(doc, api, live, { fetcher = fetch, location =
       // The discussion opens on the site with its replies and the reply box.
       answer.addEventListener("click", () => open ? open(item.getAttribute("data-discussion-id"), item.querySelector("a")?.href) : openForm(doc, api, account, "reply", { discussionId: item.getAttribute("data-discussion-id"), title: item.getAttribute("data-discussion-title") }, fetcher, after));
       item.append(answer);
+    }
+  }
+  // Each idea and question gets the same ▲ button as its opened discussion.
+  async function listVotes(account) {
+    const items = [...section.querySelectorAll("[data-discussion-id]")];
+    const voted = account.signedOut ? new Set() : await loadVotes(api, items.map(item => item.getAttribute("data-discussion-id")), fetcher);
+    for (const item of items) {
+      const id = item.getAttribute("data-discussion-id");
+      const button = voteButton(doc, { subjectId: id, discussionId: id, count: Number(item.getAttribute("data-discussion-upvotes")) || 0, voted: voted.has(id), api, account, signInHref: signInUrl(api, location), fetcher });
+      const old = item.querySelector(".community-votes, .vote-button");
+      if (old) old.replaceWith(button); else item.append(button);
     }
   }
   async function after() { await reload(); await render(); }

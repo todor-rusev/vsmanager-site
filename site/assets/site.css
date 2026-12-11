@@ -60,7 +60,7 @@ main>section {max-width:var(--site-width);margin:0 auto;padding:54px 28px;scroll
 .skip {position:fixed;z-index:40;left:10px;top:8px;transform:translateY(-160%);background:var(--card);padding:10px 16px}
 .skip:focus {transform:none}
 .tape {display:inline-flex;align-items:center;gap:7px;background:var(--card);border-radius:5px;box-shadow:var(--shadow);font-weight:800}
-.pill,.button {display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:15px 24px;border-radius:999px;font-weight:900;font-size:15px;line-height:1.3;transition:transform 180ms ease,box-shadow 180ms ease}
+.pill,.button {border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:15px 24px;border-radius:999px;font-weight:900;font-size:15px;line-height:1.3;transition:transform 180ms ease,box-shadow 180ms ease}
 .pill:hover,.button:hover {transform:translateY(-2px);box-shadow:var(--shadow)}
 .pill.coral{background:var(--coral);color:var(--coral-ink)}
 .pill.ink,.button.primary{background:var(--ink);color:var(--paper)}
@@ -232,8 +232,11 @@ button.button.primary[data-unsigned-download-prompt]{border:1px solid transparen
 .community-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:transparent}
 .community-tabs button:focus-visible,.community-list a:focus-visible,.community-all:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .community-list{list-style:none;margin:0;padding:0}
-.community-list li{display:flex;flex-direction:column;gap:3px;padding:11px 0;border-bottom:1px solid var(--line)}
+.community-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:3px;padding:11px 0;border-bottom:1px solid var(--line)}
 .community-list li:last-child{border-bottom:0}
+.community-list li>*{grid-column:1;justify-self:start}
+.community-list li>.vote-button,.community-list li>.community-votes{grid-column:2;grid-row:1/span 3;align-self:center;margin-left:0}
+.community-votes{color:var(--muted);font-size:13px;font-weight:900}
 .community-title{font-weight:900;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
 .community-title:hover{color:var(--accent)}
 .community-meta,.community-empty,.community-status{color:var(--muted);font-size:13px}

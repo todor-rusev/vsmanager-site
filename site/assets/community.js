@@ -44,17 +44,24 @@ function item(doc, entry, kind, now) {
   const meta = doc.createElement("span");
   meta.className = "community-meta";
   const parts = [];
-  if (kind !== "problems" && Number(entry.upvotes) > 0) parts.push(`▲ ${entry.upvotes}`);
   parts.push(`${Number(entry.comments) || 0} ${Number(entry.comments) === 1 ? "reply" : "replies"}`);
   if (kind === "questions" && entry.answered) parts.push("answered");
   const when = relative(entry.updatedAt || entry.createdAt, now);
   if (when) parts.push(when);
   meta.textContent = parts.join(" · ");
   li.append(a, meta);
+  // Votes have their own place: a signed-in page turns it into the ▲ button.
+  const upvotes = Number.isSafeInteger(entry.upvotes) && entry.upvotes > 0 ? entry.upvotes : 0;
+  if (kind !== "problems" && upvotes) {
+    const votes = doc.createElement("span");
+    votes.className = "community-votes"; votes.textContent = `▲ ${upvotes}`;
+    li.append(votes);
+  }
   // A discussion can be answered from the site once the visitor signs in.
   if (kind !== "problems" && typeof entry.id === "string" && /^[A-Za-z0-9_=-]{1,100}$/.test(entry.id)) {
     li.setAttribute("data-discussion-id", entry.id);
     li.setAttribute("data-discussion-title", entry.title);
+    li.setAttribute("data-discussion-upvotes", String(upvotes));
   }
   return li;
 }
