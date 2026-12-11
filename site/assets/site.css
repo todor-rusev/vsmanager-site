@@ -464,3 +464,31 @@ footer nav a:hover{color:var(--ink)}
 .features-end .cta{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:760px){.feature-story{grid-template-columns:1fr;gap:20px}.feature-story:nth-of-type(even) .feature-story-shot{order:0}}
 @media(prefers-reduced-motion:reduce){.features-more,.features-more-arrow,.feature-story-shot{transition:none}}
+
+/* Key Features page: menu on the left, one feature at a time */
+.features-layout{display:grid;grid-template-columns:minmax(190px,230px) 1fr;gap:48px;align-items:start;padding-bottom:40px}
+.features-menu{position:sticky;top:24px}
+.features-menu nav{display:flex;flex-direction:column;gap:2px}
+.features-menu p{margin:18px 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.features-menu p:first-child{margin-top:0}
+.features-menu a{padding:8px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:700;transition:background .15s}
+.features-menu a:hover{background:rgba(127,127,127,.12)}
+.features-menu a[aria-current]{background:var(--ink);color:var(--paper)}
+.features-one .features-stage .feature-story{grid-template-columns:1fr;gap:28px;padding-top:0;border-top:0}
+.features-one .features-stage .feature-story>.feature-story-shot{order:0}
+.features-stage .feature-story-icon{display:grid;place-items:center;min-height:220px;border-radius:24px}
+.features-stage .feature-story-icon span{font-size:5rem;line-height:1;opacity:.8}
+@media (max-width:760px){
+  .features-layout{grid-template-columns:1fr;gap:20px}
+  .features-menu{position:static}
+  .features-menu nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .features-menu p{width:100%;margin:10px 0 0}
+  .features-menu a{border:1px solid rgba(127,127,127,.3);padding:6px 12px;border-radius:999px}
+}
+.features-stage .feature-story[hidden]{display:none}
+.features-layout{scroll-margin-top:96px}
+.features-menu{top:96px}
+.features-stage .feature-story-icon{min-height:120px}
+.features-stage .feature-story-icon span{font-size:3.2rem}
+.features-stage{scroll-margin-top:96px}
+@media (max-width:760px){.features-layout{padding-inline:18px}}

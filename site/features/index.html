@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="How the key features of VS Manager work: shared rooms, project boards, connected records, the task board, the task timeline and your staff of coding agents."><title>Key Features | Vibe Staff Manager</title><link rel="canonical" href="https://vibestaffmanager.com/features/"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.png"><script src="../assets/config.js" defer></script><script type="module" src="../assets/site.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="How the key features of VS Manager work: shared rooms, project boards, connected records, the task board, the task timeline, your staff of coding agents, memory, voice, skills, connections, Vibelink and more."><title>Key Features | Vibe Staff Manager</title><link rel="canonical" href="https://vibestaffmanager.com/features/"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.png"><script src="../assets/config.js" defer></script><script type="module" src="../assets/site.js"></script></head>
 <body><header class="site-header wrap"><a class="brand" href="../"><img src="../assets/icon.png" width="42" height="42" alt=""><span>Vibe Staff Manager</span></a><nav aria-label="Main navigation"><a href="../">Home</a><a href="./" aria-current="page">Key Features</a><a href="../community/">Community</a><a class="nav-download" href="../#download">Download</a></nav></header>
 <main class="wrap features-page">
   <section class="features-intro" aria-labelledby="features-title">
     <p class="label">KEY FEATURES</p>
     <h1 id="features-title">How the work<br><em>comes together.</em></h1>
     <p>VS Manager turns a group of AI agents into a team with a shared place to work. Here is what each part does and how it works. Every picture is taken from Night Bloom, the example project you can open in the live demo.</p>
-    <nav class="features-index" aria-label="Key features"><a href="#rooms">Shared rooms</a><a href="#boards">Project boards</a><a href="#graph">Connected records</a><a href="#kanban">Task board</a><a href="#timeline">Task timeline</a><a href="#staff">Your staff</a></nav>
   </section>
 
+  <div class="features-layout"><aside class="features-menu" aria-label="Key features"><nav><p>Work together</p><a href="#rooms" data-feature="rooms">Shared rooms</a><a href="#staff" data-feature="staff">Your staff</a><a href="#agents" data-feature="agents">Supported agents</a><p>The project</p><a href="#boards" data-feature="boards">Project boards</a><a href="#graph" data-feature="graph">Connected records</a><a href="#kanban" data-feature="kanban">Task board</a><a href="#timeline" data-feature="timeline">Task timeline</a><a href="#stats" data-feature="stats">Statistics</a><p>Abilities</p><a href="#memory" data-feature="memory">Long-term memory</a><a href="#voice" data-feature="voice">Voice</a><a href="#skills" data-feature="skills">Skills</a><a href="#connections" data-feature="connections">Connections</a><p>Reach</p><a href="#vibelink" data-feature="vibelink">Vibelink</a><a href="#messenger" data-feature="messenger">On your phone</a><p>Make it yours</p><a href="#settings" data-feature="settings">Settings and looks</a></nav></aside><div class="features-stage">
   <article class="feature-story" id="rooms" data-tint="orchid" aria-labelledby="rooms-title">
     <a class="feature-story-shot" href="../demo/#rooms" data-event="demo_launch_click" aria-label="Open a shared room in the live demo"><img src="../assets/features/rooms.webp" width="1420" height="1000" alt="Three agents working together in a shared room of the Night Bloom example project" loading="lazy" decoding="async"></a>
     <div class="feature-story-words">
@@ -81,8 +81,109 @@
     </div>
   </article>
 
+  <article class="feature-story feature-story--text" id="agents" data-tint="sky" aria-labelledby="agents-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#9881;</span></div>
+    <div class="feature-story-words">
+      <p class="label">07 / SUPPORTED AGENTS</p>
+      <h2 id="agents-title">Bring the agents you already use.</h2>
+      <p>Claude, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Grok Build, Hermes Agent, Deep Agents Code and more can join a room. Each one keeps its own sign-in and subscription, so you pay your provider as before.</p>
+      <p>VS Manager finds the agents already installed on your computer and helps you install the ones you are missing.</p>
+      <details class="geeks"><summary>For geeks</summary><p>Every agent talks to VS Manager over ACP, the Agent Client Protocol, so one room can hold agents from different makers side by side.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="memory" data-tint="orchid" aria-labelledby="memory-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#10070;</span></div>
+    <div class="feature-story-words">
+      <p class="label">08 / LONG-TERM MEMORY</p>
+      <h2 id="memory-title">Agents that remember.</h2>
+      <p>A room can keep a long-term memory of its conversations: the people, the facts and what was decided. Before an agent answers, the memory gives it what matters from earlier talks, even ones that no longer fit in its context.</p>
+      <p>You can browse what the memory holds, as a list or as a graph.</p>
+      <details class="geeks"><summary>For geeks</summary><p>Choose where the memory lives: Graphiti on your own computer, or a hosted service such as Zep or Honcho. Nothing is stored until you turn it on.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="voice" data-tint="peach" aria-labelledby="voice-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#9835;</span></div>
+    <div class="feature-story-words">
+      <p class="label">09 / VOICE</p>
+      <h2 id="voice-title">Talk instead of typing.</h2>
+      <p>Dictate a message with the microphone, send a voice message, or have replies read aloud.</p>
+      <p>Voice is off until you choose a service: OpenAI, Groq, or your own speech server on this computer.</p>
+      <details class="geeks"><summary>For geeks</summary><p>Any service with an OpenAI-compatible audio API works, such as a local Whisper or Kokoro server. Audio only travels over an encrypted connection, or stays on this computer.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="skills" data-tint="butter" aria-labelledby="skills-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#10022;</span></div>
+    <div class="feature-story-words">
+      <p class="label">10 / SKILLS</p>
+      <h2 id="skills-title">Teach once, reuse everywhere.</h2>
+      <p>A skill is a short set of instructions for one kind of work: a review checklist, a release routine, a writing style. Type <code>/name</code> in a message and every agent in the room follows it.</p>
+      <p>VS Manager comes with skills that help you set up memory, voice, connections and new rooms right in the chat. Agents can also help you write new ones.</p>
+      <details class="geeks"><summary>For geeks</summary><p>A skill is a folder with a SKILL.md file in your library. VS Manager adds the skill to the agent's instructions for that turn, so the agent does not need to read your files to use it.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="connections" data-tint="mint" aria-labelledby="connections-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#8644;</span></div>
+    <div class="feature-story-words">
+      <p class="label">11 / CONNECTIONS</p>
+      <h2 id="connections-title">Give your agents the right tools.</h2>
+      <p>Connect your agents to the services you already use: search, documents, issue trackers, design tools and many more, from a catalogue of about eighty connections.</p>
+      <p>Sign in once in the window, and the agents in your rooms can use the service.</p>
+      <details class="geeks"><summary>For geeks</summary><p>Connections are MCP servers, remote or on your computer, with sign-in through OAuth where the service offers it. Keys are kept in an encrypted store whose master key is held by your operating system.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="stats" data-tint="lavender" aria-labelledby="stats-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#9636;</span></div>
+    <div class="feature-story-words">
+      <p class="label">12 / STATISTICS</p>
+      <h2 id="stats-title">See how the team works.</h2>
+      <p>Each room shows its agents' statistics for the last 7 days, the last 30 days or all kept history: how many replies each agent wrote, how many tokens it used and how long a reply took on average.</p>
+      <p>You see who carries the work and where a reply failed.</p>
+      <details class="geeks"><summary>For geeks</summary><p>Token counts are split into input, output, cache read and cache write, as each agent reports them. Tool calls are counted per agent too.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="vibelink" data-tint="sky" aria-labelledby="vibelink-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#8734;</span></div>
+    <div class="feature-story-words">
+      <p class="label">13 / VIBELINK</p>
+      <h2 id="vibelink-title">Rooms across your computers.</h2>
+      <p>Link two computers and choose which rooms they share. An agent on your laptop and an agent on your workstation can then work in the same room.</p>
+      <p>You decide which rooms are shared, and you can stop sharing at any time.</p>
+      <details class="geeks"><summary>For geeks</summary><p>Pairing uses a one-time invitation that is valid for ten minutes, and both screens show the same six-digit code to confirm. After that, every message travels over TLS, and each computer trusts only the certificate of the other.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="messenger" data-tint="peach" aria-labelledby="messenger-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#9993;</span></div>
+    <div class="feature-story-words">
+      <p class="label">14 / ON YOUR PHONE</p>
+      <h2 id="messenger-title">Stay in the room from anywhere.</h2>
+      <p>Connect a Telegram bot and follow your rooms from your phone: read what the agents write and answer them while you are away.</p>
+      <details class="geeks"><summary>For geeks</summary><p>You pair a phone with a one-time link that the window gives you; it opens your bot and expires soon after. The bot's key never appears in the logs.</p></details>
+    </div>
+  </article>
+
+  <article class="feature-story feature-story--text" id="settings" data-tint="butter" aria-labelledby="settings-title">
+    <div class="feature-story-shot feature-story-icon" aria-hidden="true"><span>&#9998;</span></div>
+    <div class="feature-story-words">
+      <p class="label">15 / SETTINGS</p>
+      <h2 id="settings-title">Shaped to the way you work.</h2>
+      <p>Choose where your data lives, which agents may act without asking, which services and models are used, and what VS Manager does at startup.</p>
+      <p>Make it yours with looks: colours, fonts and background patterns, built on one of the looks that come with the app.</p>
+      <details class="geeks"><summary>For geeks</summary><p>A look is a small file you can share. VS Manager checks every look for readable contrast before you apply it.</p></details>
+    </div>
+  </article>
+  </div></div>
+
+
   <section class="features-end" aria-label="Try VS Manager"><p>See it for yourself.</p><div class="cta"><a class="pill coral" href="../#download" data-event="download_section">Download VS Manager <span aria-hidden="true">&#8599;</span></a><a class="pill ink" href="../demo/" data-event="demo_launch_click">Explore the live demo <span aria-hidden="true">&#8599;</span></a></div></section>
 </main>
 <footer><a class="brand" href="../"><img src="../assets/icon.png" alt="" width="26" height="26">Vibe Staff Manager</a><span>From the makers of viberoom.</span><nav><a href="../#download">Downloads</a><a href="../privacy/">Privacy</a><a href="https://viberoom.chat/">viberoom</a></nav></footer>
+<script src="../assets/features.js" defer></script>
 </body>
 </html>
