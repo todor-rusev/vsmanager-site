@@ -16,7 +16,7 @@
   --orchid:#f3e0f1; --orchid-ink:#93407f;
   --shadow:0 1px 0 #2025440f,0 12px 30px -18px #20254455;
   --shadow-lift:0 2px 0 #2025440f,0 24px 60px -24px #20254470;
-  --radius:24px; --site-width:1120px; --accent:var(--blue);
+  --radius:24px; --site-width:896px; --accent:var(--blue);
   color-scheme:light; font-family:Nunito,system-ui,sans-serif; font-synthesis:none;
   color:var(--ink); background:var(--paper); scroll-behavior:smooth;
 }
