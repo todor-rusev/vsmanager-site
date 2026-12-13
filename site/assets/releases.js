@@ -66,6 +66,21 @@ export function visitorSystem(nav) {
   return null;
 }
 
+export async function visitorMacArchitecture(nav) {
+  const hints = nav.userAgentData;
+  if (visitorSystem(nav) !== "mac" || hints?.platform !== "macOS" ||
+      typeof hints.getHighEntropyValues !== "function") return null;
+  try {
+    const { architecture, bitness } = await hints.getHighEntropyValues(["architecture", "bitness"]);
+    if (bitness !== "64") return null;
+    if (architecture === "arm") return "arm64";
+    if (architecture === "x86") return "x64";
+  } catch {
+    // Both installers stay equally visible if the browser withholds the hints.
+  }
+  return null;
+}
+
 export async function loadLatest(fetcher = fetch) {
   try {
     const response = await fetcher(LATEST_API, { headers: { Accept: "application/vnd.github+json" },

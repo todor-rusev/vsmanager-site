@@ -1,4 +1,4 @@
-import { SYSTEMS, RELEASES, STORE_URL, STORE_PRODUCT_ID, windowsInstallerSigning, formatBytes, architectureLabel, visitorSystem, loadLatest } from "./releases.js";
+import { SYSTEMS, RELEASES, STORE_URL, STORE_PRODUCT_ID, windowsInstallerSigning, formatBytes, architectureLabel, visitorSystem, visitorMacArchitecture, loadLatest } from "./releases.js";
 import { PRODUCTION_HOSTS, setupAnalytics } from "./analytics.js";
 import { setupCommunity } from "./community.js";
 import { setupWriting, loadAccount, signInUrl } from "./community-write.js";
@@ -47,10 +47,10 @@ function fallbackLink(system,appearance="button outline") {
   const link=document.createElement("a");link.className=appearance;link.href=RELEASES;link.textContent="View GitHub releases ↗";link.dataset.releaseFallback=system;return link;
 }
 function storeAction(caption = "Get it from Microsoft Store") {
-  const group=document.createElement("div");group.className="store-action";
+  const text=document.createElement("span");text.textContent=caption;
   const badge=document.createElement("span");badge.className="recommended-badge";badge.textContent="✓ Recommended";
-  const link=document.createElement("a");link.className="button primary";link.href=STORE_URL;link.textContent=caption;link.dataset.storeProduct=STORE_PRODUCT_ID;
-  group.append(badge,link);return group;
+  const link=document.createElement("a");link.className="button primary store-action";link.href=STORE_URL;link.dataset.storeProduct=STORE_PRODUCT_ID;
+  link.append(text,badge);return link;
 }
 // The initial control is a button, not a download URL: no modifier click
 // or context-menu shortcut can start the transfer before the notice.
@@ -69,7 +69,7 @@ function showUnsignedNotice(asset, trigger, storeAvailable) {
   const direct=installerLink("windows",asset,"Download from GitHub",storeAvailable?"button outline":"button primary");
   const cancel=document.createElement("button");cancel.type="button";cancel.className="notice-cancel";cancel.textContent="Cancel";
   const close=()=>{if(typeof dialog.close==="function"&&dialog.open)dialog.close();else{dialog.remove();trigger.focus();}};
-  if(storeAvailable){const store=storeAction("Get from Microsoft Store");store.querySelector("a").addEventListener("click",close);actions.append(store);}
+  if(storeAvailable){const store=storeAction("Get from Microsoft Store");store.addEventListener("click",close);actions.append(store);}
   actions.append(direct,cancel);
   cancel.addEventListener("click",close);direct.addEventListener("click",close);
   dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});
@@ -94,7 +94,7 @@ function directAlternative(asset,system,withArch,signing) {
   const link=installerControl(system,asset,withArch?`or download ${architectureLabel(system,asset.architecture)} from GitHub`:"or download from GitHub","direct-download",true,signing);
   const details=document.createElement("span");details.textContent=" · "+metadata(asset);wrapper.append(link,details);return wrapper;
 }
-export function renderDownloads(cards, result, availability=config) {
+export function renderDownloads(cards, result, availability=config, macArchitecture=null) {
   const summary=document.querySelector("[data-release-summary]");
   if(summary){const versions=[...new Set(result.installers.map(a=>a.version))],version=result.release?.version??(versions.length===1?versions[0]:null);summary.hidden=!version;summary.textContent=version?`Newest release: v${version}${result.release?.publishedAt?` · ${new Date(result.release.publishedAt).toLocaleDateString("en-GB")}`:""}`:"";}
   for (const card of cards) {
@@ -126,8 +126,21 @@ export function renderDownloads(cards, result, availability=config) {
       addListing();links.replaceChildren(fragment);continue;
     }
     if(storeAvailable){for(const asset of matching)fragment.append(directAlternative(asset,system,allMatching.length>1,signing(asset)));}
-    else for(const [i,asset] of matching.entries()){
-      const arch=architectureLabel(system,asset.architecture),label=system==="mac"?(i===0?`Download · ${arch}`:arch):allMatching.length>1?`Download · ${arch}`:`Download for ${SYSTEMS[system]}`;
+    else if(system==="mac"){
+      const preferred=matching.find(asset=>asset.architecture===macArchitecture);
+      for(const asset of matching){
+        const label=`Download for ${architectureLabel(system,asset.architecture)}`;
+        const link=installerLink(system,asset,label,!preferred||asset===preferred?"button primary":"button outline");
+        if(asset===preferred){
+          const badge=document.createElement("span");badge.className="mac-match-badge";badge.textContent="For this Mac";
+          link.classList.add("mac-download-match");
+          link.setAttribute("aria-label",link.getAttribute("aria-label")+", recommended for this Mac");
+          link.append(badge);
+        }
+        fragment.append(link);
+      }
+    }else for(const [i,asset] of matching.entries()){
+      const label=allMatching.length>1?`Download · ${architectureLabel(system,asset.architecture)}`:`Download for ${SYSTEMS[system]}`;
       fragment.append(installerControl(system,asset,label,i===0?"button primary":"button outline",false,signing(asset)));
     }
     const sharedVersion=matching.every(asset=>asset.version===matching[0].version);
@@ -148,6 +161,9 @@ export function renderDownloads(cards, result, availability=config) {
 if (cards.length) {
   // Network-free local and staging previews; no production counts are faked.
   if (PRODUCTION_HOSTS.includes(location.hostname)) for (const card of cards) card.querySelector("[data-release-state]").textContent = "Checking public release availability…";
-  const result = PRODUCTION_HOSTS.includes(location.hostname) ? await loadLatest() : { state: "preview", installers: [] };
-  renderDownloads(cards, result);
+  const [result, macArchitecture] = await Promise.all([
+    PRODUCTION_HOSTS.includes(location.hostname) ? loadLatest() : { state: "preview", installers: [] },
+    cards.some(card=>card.dataset.os==="mac") ? visitorMacArchitecture(navigator) : null,
+  ]);
+  renderDownloads(cards, result, config, macArchitecture);
 }
