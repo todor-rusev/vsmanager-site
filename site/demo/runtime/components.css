@@ -23,7 +23,7 @@
 [data-ui="hub-row"] { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; max-width: 80%; padding: 2px 10px; border: 0; background: none; color: var(--hub-row-ink); font: inherit; font-family: var(--font-aside); font-style: var(--aside-style); font-synthesis: none; font-size: calc(var(--fs-xs) * var(--aside-scale)); font-weight: var(--aside-weight); text-align: left; }
 /* The face of Hush (Todor #7068): a picture, not the 🤫 each OS draws its own way. It is as big as the font around it, so
    every rule that sized the emoji by its font sizes the picture: the button 22 px, the room's row, the home page's tile. */
-.hush-face { display: inline-block; flex: none; width: 1em; height: 1em; background: url("/hush-face.png") center / contain no-repeat; }
+.hush-face { display: inline-block; flex: none; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: url("/hush-face.svg") center / contain no-repeat; mask: url("/hush-face.svg") center / contain no-repeat; }
 [data-ui="hub-row"] .hush-face { font-size: var(--hub-row-face-size); line-height: 1; }
 [data-ui="hub-row"][data-tone="attention"], [data-ui="hub-row"][data-tone="hush"] { color: var(--hub-row-attention-ink); font-weight: var(--w-bold); }
 [data-ui="hub-row"][data-tone="error"] { color: var(--hub-row-error-ink); font-weight: var(--w-bold); }
@@ -47,6 +47,9 @@
 [data-ui="button"][data-kind="primary"] { background-color: transparent; background-image: var(--bevel), var(--btn-primary-bg); color: var(--btn-on-primary); box-shadow: var(--shadow-primary); }
 [data-ui="button"][data-kind="primary"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: transparent; background-image: var(--bevel), var(--btn-primary-bg); color: var(--btn-on-primary); box-shadow: var(--shadow-primary); filter: var(--btn-primary-hover-filter); transform: translateY(-1px); }
 [data-ui="button"][data-kind="primary"]:is(:active, [data-state="active"]):not(:disabled) { transform: translateY(1px); box-shadow: var(--btn-primary-active-shadow); background-color: transparent; background-image: var(--bevel-pressed), var(--btn-primary-bg); }
+/* a primary that cannot act yet keeps its words in their own colour (Todor, 12.12.2026: white letters on Confirm
+   answer): its fill steps back towards the muted ink and loses its lift, instead of the whole button fading with them */
+[data-ui="button"][data-kind="primary"]:is(:disabled, [data-state="disabled"]) { opacity: 1; background-image: none; background-color: color-mix(in srgb, var(--primary) 40%, var(--muted)); box-shadow: none; }
 [data-ui="button"][data-kind="secondary"] { background-color: var(--btn-secondary-bg); color: var(--btn-ink); box-shadow: var(--shadow-tile); }
 [data-ui="button"][data-kind="secondary"]:is(:hover, [data-state="hover"]):not(:disabled) { background-color: var(--btn-secondary-hover-bg); color: var(--btn-hover-ink); box-shadow: var(--btn-secondary-hover-shadow); }
 [data-ui="button"][data-kind="secondary"]:is(:active, [data-state="active"]):not(:disabled) { box-shadow: var(--btn-secondary-active-shadow); }
@@ -90,6 +93,14 @@
 [data-ui="button"][data-size="xs"] .i { width: 13px; height: 13px; }
 [data-ui="button"][data-size="lg"] { height: var(--btn-h-lg); padding: 0 22px; font-size: var(--btn-fs-lg); border-radius: max(calc(14px * var(--r-scale)), var(--r-ctl-min)); }
 [data-ui="button"][data-size="cta"] { height: var(--btn-h-cta); border-radius: max(var(--r-md), var(--r-ctl-min)); font-size: var(--btn-fs-cta); padding: 0 18px; }
+/* the call to action's glyph (the room's summon: viberoom's spark, VS Manager's briefcase) stands as large as the rail's
+   glyphs, centred on the letters of the words beside it (Todor, 11.12.2026). Its box is a flex box, so the glyph is not
+   dropped to a baseline; the words' box is trimmed to their letters, from the capitals' top to the baseline, so the
+   space a line keeps for descenders does not pull the middle the button centres on below the letters (a browser
+   without text-box keeps the line's box: the glyph then stands about a pixel low) */
+[data-ui="button"][data-size="cta"] .cta-ico { display: flex; }
+[data-ui="button"][data-size="cta"] .cta-ico > .i { width: 22px; height: 22px; }
+[data-ui="button"][data-size="cta"] .cta-ico + .label { text-box: trim-both cap alphabetic; }
 [data-ui="button"][data-full] { width: 100%; }
 [data-ui="button"][data-pill] { border-radius: var(--r-pill); }
 /* loading: the words go quiet and a ring turns in their place */
@@ -830,7 +841,9 @@
 /* an option with options of its own: the arrow says they open beside it; it stays tinted while they are open */
 [data-ui="option-list"] > [role="option"] > .more { display: flex; flex: none; width: var(--dropdown-glyph); color: var(--dropdown-glyph-ink); }
 [data-ui="option-list"] > [role="option"] > .more .i { width: var(--dropdown-glyph); height: var(--dropdown-glyph); }
-[data-ui="option-list"] > [role="option"][aria-expanded="true"] { background-color: var(--dropdown-option-hover-bg); }
+[data-ui="option-list"] > [role="option"][aria-expanded="true"]:not([data-group-row]) { background-color: var(--dropdown-option-hover-bg); }
+/* a group's row (the / list's built-in, custom and each agent): what it holds opens below it, a little in from its edge */
+[data-ui="option-list"] > [role="option"][data-group-row] .title { font-weight: var(--w-bold); }
 [data-ui="option-list"][data-side="right"]:popover-open, [data-ui="option-list"][data-side="left"]:popover-open { animation: none; }
 [data-ui="option-list"] > .empty { padding: var(--dropdown-option-pad); color: var(--muted); font-size: var(--fs-sm); }
 :is([data-ui="option-list"] > [role="option"], [data-ui="action-menu"] > [role="menuitem"]) > .count { flex: none; color: var(--muted); font-size: var(--fs-xs); font-weight: var(--w-strong); font-variant-numeric: tabular-nums; }
@@ -1506,6 +1519,9 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 .side-menu-ground > .cast { position: absolute; inset: 0; filter: var(--side-menu-ground-shadow); }
 .side-menu-ground .ground { --ground-radius: var(--side-menu-radius); position: absolute; pointer-events: none; background: var(--pad-color, var(--side-menu-selected-bg)); }
 .side-menu-ground .ground[hidden] { display: none; }
+/* the hill's rim (app-flow.js rim): the look's hairline round it, open into the surface; none in most looks */
+.side-menu-ground > .rim { --ground-radius: var(--side-menu-radius); position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.side-menu-ground > .rim path { fill: none; stroke: var(--side-menu-rim); stroke-width: var(--side-menu-rim-width); }
 [data-ui="side-menu-item"] { position: relative; display: flex; align-items: center; border-radius: var(--side-menu-radius); min-width: 0; }
 [data-ui="side-menu-item"][data-kind="row"] { cursor: pointer; transition: background var(--t-fast), box-shadow var(--t-fast); }
 [data-ui="side-menu-item"][data-kind="row"]:hover { background: var(--side-menu-hover-bg); box-shadow: var(--side-menu-hover-shadow); }
@@ -1827,17 +1843,18 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="activity-row"][data-open] .line .sentence { flex-wrap: wrap; overflow: visible; white-space: normal; }
 [data-ui="activity-row"][data-open] .line .copy { white-space: pre-wrap; }
 [data-ui="activity-row"] :is(.total, time) { font-size: calc(var(--fs-xs) * var(--aside-scale)); color: var(--activity-row-muted-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-[data-ui="activity-row"] .toggle { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--activity-row-muted-ink); cursor: pointer; }
+/* the toggle is a type too (row-toggle): a card a page composes on the row's paper asks for the same one */
+:is([data-ui="activity-row"] .toggle, [data-ui="row-toggle"]) { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--activity-row-muted-ink); cursor: pointer; }
 /* a row that opens onto nothing keeps the toggle's room, so its time stands under the other rows' */
 [data-ui="activity-row"] .toggle-room { width: 24px; height: 24px; }
 [data-ui="activity-row"][data-still] > .row { cursor: default; }
-[data-ui="activity-row"] .toggle:is(:hover, [data-state="hover"]) { background: var(--activity-row-edge); }
-[data-ui="activity-row"] .toggle .i { width: 14px; height: 14px; transition: transform var(--t-fast); }
-[data-ui="activity-row"][data-open] .toggle .i { transform: rotate(180deg); }
+:is([data-ui="activity-row"] .toggle, [data-ui="row-toggle"]):is(:hover, [data-state="hover"]) { background: var(--activity-row-edge); }
+:is([data-ui="activity-row"] .toggle, [data-ui="row-toggle"]) .i { width: 14px; height: 14px; transition: transform var(--t-fast); }
+[data-ui="activity-row"][data-open] .toggle .i, [data-ui="row-toggle"][aria-expanded="true"] .i { transform: rotate(180deg); }
 [data-ui="activity-row"] .object { display: inline-flex; align-items: center; gap: 5px; flex: none; max-width: 100%; min-height: 22px; padding: 0 7px 0 3px; box-sizing: border-box; border: 1px solid var(--activity-row-edge); border-radius: var(--activity-row-chip-radius); background: var(--activity-row-chip-bg); color: var(--activity-row-chip-ink); font-family: var(--mono); font-size: calc(var(--fs-xs) * var(--aside-scale)); font-weight: var(--w-strong); line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; }
 [data-ui="activity-row"] .object.plain { font-family: inherit; padding: 2px 7px; }
 [data-ui="activity-row"] .object:is(:hover, [data-state="hover"]) { background: var(--activity-row-hover-bg); }
-[data-ui="activity-row"] :is(.object, .toggle):focus-visible { outline: 2px solid var(--activity-row-focus); outline-offset: 1px; }
+[data-ui="activity-row"] :is(.object, .toggle):focus-visible, [data-ui="row-toggle"]:focus-visible { outline: 2px solid var(--activity-row-focus); outline-offset: 1px; }
 [data-ui="activity-row"]:is([data-open], [data-open] *) .object, [data-ui="activity-row"] .body .object { white-space: normal; overflow-wrap: anywhere; }
 [data-ui="activity-row"] .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 [data-ui="activity-row"] .mark { display: inline-grid; place-items: center; flex: none; width: var(--activity-row-mark-size); height: var(--activity-row-mark-size); }

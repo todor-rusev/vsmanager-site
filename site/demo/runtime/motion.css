@@ -120,74 +120,61 @@
 @keyframes rig-quarter-lead { 70%, to { transform: rotate(90deg); } }
 @keyframes rig-quarter-follow { 30% { transform: rotate(0deg); } to { transform: rotate(90deg); } }
 
-/* Onboarding (Todor, 02.10; a fourth drawing 03.10): someone comes aboard, and that is where the gesture ends (Todor).
-   The person on the deck gives way to the same person on the quay (a crossfade where each stands, so nothing jumps),
-   who climbs the gangway in steps (2.4 units across, 2.9 up), takes the steps to the place on the deck and becomes the
-   person at rest again, with a hop; then the wind fills the sail and the pennant flies, the boat rocks once, the gull
-   flaps and comes round and the waves run a wave's length past. Two and a half gestures long, as a story is */
-.rig-ship > :is(.p-hull, .p-mast, .p-sail, .p-jib, .p-flag, .p-gangway) { transform-origin: 51.04% 70%; }
-.rig-ship > .p-sail { transform-origin: 57.08% 54.58%; }
-.rig-ship > .p-flag { transform-origin: 54.17% 13.75%; }
-.rig-ship > .p-gull { transform-origin: 18.33% 21.25%; }
-.rig-ship.play > :is(.p-hull, .p-mast, .p-jib, .p-gangway) { animation: rig-ship-rock calc(var(--t-gesture) * 2.5) var(--ease-soft); }
+/* Onboarding: the person steps up from the left, then stands on deck as the boat rocks. */
+.rig-ship > :is(.p-hull, .p-mast, .p-person) { transform-origin: 50.83% 70%; }
+.rig-ship > .p-sail { transform-origin: 50.83% 57.5%; }
+.rig-ship > .p-flag { transform-origin: 50.83% 12.08%; }
+.rig-ship.play > :is(.p-hull, .p-mast) { animation: rig-ship-rock calc(var(--t-gesture) * 2.5) var(--ease-soft); }
 .rig-ship.play > .p-sail { animation: rig-ship-sail calc(var(--t-gesture) * 2.5) var(--ease-soft); }
 .rig-ship.play > .p-flag { animation: rig-ship-flag calc(var(--t-gesture) * 2.5) var(--ease-soft); }
-.rig-ship.play > .p-gull { animation: rig-ship-gull calc(var(--t-gesture) * 2.5) var(--ease-soft); }
 .rig-ship.play > .p-waves { animation: rig-ship-waves calc(var(--t-gesture) * 2.5) var(--ease-soft); }
 .rig-ship.play > .p-person { animation: rig-ship-aboard calc(var(--t-gesture) * 2.5) var(--ease-soft); }
-.rig-ship.play > .p-climber { animation: rig-ship-climb calc(var(--t-gesture) * 2.5) var(--ease-soft); }
-/* the boat rocks as one about its hull (the rotate property, so that the sail's fill and the person's hop keep their own
-   scale and translate); the sail, the pennant and the person turn about points of their own, so a small translate
-   brings each to where a turn about the hull would put it (Bob's review: at 128 px they stood upright, 4 px off) */
-@keyframes rig-ship-rock { 74% { rotate: 0deg; } 82% { rotate: -3deg; } 92% { rotate: 1.5deg; } }
+/* Ten consecutive drawings, each held for .12 of a gesture. The last hands over to the deck figure at 51.2%. */
+.rig-ship.play > .travel {
+  animation: rig-ship-step calc(var(--t-gesture) * .12) var(--ease-soft);
+  animation-delay: calc(var(--t-gesture) * (.08 + .12 * var(--ship-step)));
+}
+.rig-ship > .p-step-1 { --ship-step: 0; }
+.rig-ship > .p-step-2 { --ship-step: 1; }
+.rig-ship > .p-step-3 { --ship-step: 2; }
+.rig-ship > .p-step-4 { --ship-step: 3; }
+.rig-ship > .p-step-5 { --ship-step: 4; }
+.rig-ship > .p-step-6 { --ship-step: 5; }
+.rig-ship > .p-step-7 { --ship-step: 6; }
+.rig-ship > .p-step-8 { --ship-step: 7; }
+.rig-ship > .p-step-9 { --ship-step: 8; }
+.rig-ship > .p-step-10 { --ship-step: 9; }
+@keyframes rig-ship-step { from, to { opacity: 1; } }
+@keyframes rig-ship-aboard {
+  3.2%, 51.2% { opacity: 0; }
+  52% { opacity: 1; rotate: 0deg; }
+  64% { rotate: -3deg; }
+  84% { rotate: 1.5deg; }
+}
+/* the boat rocks as one about its hull (the rotate property, so that the sail's fill keeps its own scale); the sail and
+   the pennant turn about their own points on the mast, so a small translate brings each to where a turn about the hull
+   would put it (Bob's review: at 128 px they stood upright, 4 px off). The sail's foot is 3 units above the hull's
+   point and the pennant's 13.9, both on the mast: a turn of -3deg moves them 0.157 and 0.728 units across */
+@keyframes rig-ship-rock { 52% { rotate: 0deg; } 64% { rotate: -3deg; } 84% { rotate: 1.5deg; } }
 @keyframes rig-ship-sail {
-  66% { scale: 1 1; }
-  76% { scale: 1.16 1.03; }
-  88% { scale: 0.97 1; }
-  74% { rotate: 0deg; translate: 0 0; }
-  82% { rotate: -3deg; translate: -0.82% -0.3%; }
-  92% { rotate: 1.5deg; translate: 0.4% 0.16%; }
+  32% { scale: 1 1; }
+  52% { scale: 1.16 1.03; }
+  76% { scale: 0.97 1; }
+  52% { rotate: 0deg; translate: 0 0; }
+  64% { rotate: -3deg; translate: -0.65% 0.02%; }
+  84% { rotate: 1.5deg; translate: 0.33% 0; }
 }
 @keyframes rig-ship-flag {
-  66% { scale: 1 1; rotate: 0deg; translate: 0 0; }
-  72% { scale: 1.35 1; rotate: -8deg; }
-  74% { translate: 0 0; }
-  80% { scale: 0.75 1; rotate: 2.75deg; }
-  82% { rotate: 0.25deg; translate: -2.95% -0.09%; }
-  88% { scale: 1.12 1; rotate: -2.3deg; }
-  92% { rotate: 0.5deg; translate: 1.47% 0.1%; }
-  96% { scale: 1 1; rotate: 0.75deg; }
-}
-@keyframes rig-ship-gull {
-  10% { transform: translate(0, 0) scaleY(-0.6); }
-  20% { transform: translate(6%, -2%) scaleY(1); }
-  30% { transform: translate(12%, -4%) scaleY(-0.6); }
-  40% { transform: translate(18%, -3%) scaleY(1); }
-  55% { transform: translate(22%, -1%); opacity: 0; }
-  56% { transform: translate(-8%, 2%); opacity: 0; }
-  75% { transform: translate(-3%, 1%) scaleY(-0.6); opacity: 1; }
-  85% { transform: translate(0, 0) scaleY(1); }
+  32% { scale: 1 1; rotate: 0deg; translate: 0 0; }
+  44% { scale: 1.35 1; rotate: -8deg; }
+  52% { translate: 0 0; }
+  60% { scale: 0.75 1; rotate: 2.75deg; }
+  64% { rotate: 0.25deg; translate: -3.03% 0.08%; }
+  76% { scale: 1.12 1; rotate: -2.3deg; }
+  84% { rotate: 0.5deg; translate: 1.52% 0.02%; }
+  92% { scale: 1 1; rotate: 0.75deg; }
 }
 @keyframes rig-ship-waves { to { transform: translateX(-25%); } }
-@keyframes rig-ship-aboard {
-  6%, 60% { opacity: 0; translate: 0 0; }
-  62% { opacity: 1; translate: 0 0; }
-  68% { translate: 0 -6.25%; }
-  74% { translate: 0 0; rotate: 0deg; }
-  82% { translate: -1.05% 0.08%; rotate: -3deg; }
-  92% { translate: 0.52% -0.02%; rotate: 1.5deg; }
-}
-@keyframes rig-ship-climb {
-  from { opacity: 0; transform: translate(0, 0); }
-  6% { opacity: 1; transform: translate(0, 0); }
-  14% { transform: translate(2.5%, -4.2%); }
-  22% { transform: translate(5%, -6.04%); }
-  30% { transform: translate(7.5%, -10.3%); }
-  38% { transform: translate(10%, -12.08%); }
-  48% { transform: translate(14%, -13.3%); }
-  60% { opacity: 1; transform: translate(18.33%, -12.08%); }
-  62%, to { opacity: 0; transform: translate(18.33%, -12.08%); }
-}
 
 
 
@@ -344,6 +331,20 @@
 .rig-pin-solid.play > .p-needle { animation: rig-press-needle var(--t-gesture) var(--ease-soft); }
 @keyframes rig-press { 30%, 45% { transform: translateY(12.5%); } 75% { transform: translateY(-4%); } }
 @keyframes rig-press-needle { 30%, 45% { transform: scaleY(0.571); } 75% { transform: scaleY(1.14); } }
+
+/* the question mark wonders (the toolbar's ?, TASK-278): it leans one way and the other about the foot of its face
+   (21 units down), as a head tilted in doubt, and settles; its dot follows a moment behind */
+.rig-question-circle-solid > :is(.p-hook, .p-dot) { transform-origin: 50% 87.5%; }
+.rig-question-circle-solid.play > .p-hook { animation: rig-wonder var(--t-gesture) var(--ease-soft); }
+.rig-question-circle-solid.play > .p-dot { animation: rig-wonder calc(var(--t-gesture) * 0.9) var(--ease-soft) calc(var(--t-gesture) * 0.1); }
+@keyframes rig-wonder { 25% { transform: rotate(-20deg); } 60% { transform: rotate(13deg); } 85% { transform: rotate(-4deg); } }
+/* the exclamation mark rings (the toolbar's !): it swings from the top of its bar (6 units down) as a bell's clapper,
+   wide, then narrower, and the face swells once with the first stroke */
+.rig-exclamation-circle-solid > :is(.p-bar, .p-dot) { transform-origin: 50% 25%; }
+.rig-exclamation-circle-solid.play > :is(.p-bar, .p-dot) { animation: rig-ring var(--t-gesture) var(--ease-soft); }
+.rig-exclamation-circle-solid.play > .p-face { animation: rig-swell var(--t-gesture) var(--ease-soft); }
+@keyframes rig-ring { 15% { transform: rotate(16deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(7deg); } 75% { transform: rotate(-3deg); } }
+@keyframes rig-swell { 20% { transform: scale(1.1); } 55%, to { transform: none; } }
 
 /* the clock: the minute hand goes once round; the hour hand keeps its hour */
 .rig-clock-solid.play > .p-minute { animation: rig-round calc(var(--t-gesture) * 1.25) var(--ease-soft); }

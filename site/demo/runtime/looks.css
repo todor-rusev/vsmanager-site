@@ -1257,6 +1257,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: color-mix(in oklch, var(--primary) 5%, var(--panel));
@@ -1266,6 +1267,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: #b7b9c3;
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #ecedf7;
   --side-menu-tab-on-ink: #5159ba;
   --side-menu-section-ink: #8080a3;
@@ -2596,6 +2599,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: color-mix(in oklch, var(--primary) 5%, var(--panel));
@@ -2605,6 +2609,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: rgba(0, 0, 0, 0.45);
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #2e393b;
   --side-menu-tab-on-ink: #4fb3bf;
   --side-menu-section-ink: #bab4ac;
@@ -3935,6 +3941,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: color-mix(in oklch, var(--primary) 5%, var(--panel));
@@ -3944,6 +3951,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: #ccc5be;
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #edebeb;
   --side-menu-tab-on-ink: #3a2a24;
   --side-menu-section-ink: #75625a;
@@ -5274,6 +5283,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: #e9ece5;
@@ -5283,6 +5293,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: #c7c8c3;
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #ebf1f0;
   --side-menu-tab-on-ink: #2f6257;
   --side-menu-section-ink: #6f6b62;
@@ -6613,6 +6625,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: color-mix(in oklch, var(--primary) 5%, var(--panel));
@@ -6622,6 +6635,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: #d2c6b8;
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #f8e5d8;
   --side-menu-tab-on-ink: #c25035;
   --side-menu-section-ink: #8e7e70;
@@ -7952,6 +7967,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: color-mix(in oklch, var(--primary) 5%, var(--panel));
@@ -7961,6 +7977,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: #363b38;
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #14281d;
   --side-menu-tab-on-ink: #2bc472;
   --side-menu-section-ink: #7c9282;
@@ -8053,14 +8071,14 @@
   --white: #ffffff;
   --black: #000000;
   --snow: #ffffff;
-  --bg: #fafafb;
+  --bg: #ffffff;
   --soft: #f6f6f8;
   --softer: #f0f0f3;
   --lav: #f0f0f3;
   --lav-2: #e4e4e8;
-  --canvas-top: #fafafb;
-  --canvas-mid: #fafafb;
-  --canvas-bottom: #fafafb;
+  --canvas-top: #ffffff;
+  --canvas-mid: #ffffff;
+  --canvas-bottom: #ffffff;
   --shadow-ink: #141416;
   --mint: #e2f5f1;
   --mint-2: #bfe3dc;
@@ -8193,13 +8211,13 @@
   --bevel-pressed: none;
   --panel-edge: none;
   /* canvas */
-  --grad-canvas: #fafafb;
+  --grad-canvas: #ffffff;
   --canvas-pattern: none;
   --canvas-pattern-size: 0 0;
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(20, 20, 22, 0.1);
   --canvas-pattern-dot: 0.9px;
-  --grad-page: #fafafb;
+  --grad-page: #ffffff;
   --sb-w: 8px;
   --sb-thumb: rgba(20, 20, 22, 0.18);
   --sb-thumb-hover: rgba(20, 20, 22, 0.32);
@@ -8471,8 +8489,8 @@
   --setting-hover-bg: #f6f6f8;
   --setting-geek-bg: #f6f6f8;
   --setting-geek-ink: #46464e;
-  --setting-control-border: #cbcbcf;
-  --setting-control-border-w: 0 0 1px 0;
+  --setting-control-border: #d4d4da;
+  --setting-control-border-w: var(--device-px);
   --setting-control-hover-border: #77777f;
   --setting-control-h: 38px;
   --setting-control-w: 280px;
@@ -8515,22 +8533,22 @@
   --switch-on: #141416;
   /* element: settings-glyph */
   --settings-glyph-violet-bg: #f0f0f3;
-  --settings-glyph-violet-ink: #0e0e10;
-  --settings-glyph-sky-bg: #e6eef8;
-  --settings-glyph-sky-ink: #1d4ed8;
-  --settings-glyph-orchid-bg: #f0e9f7;
-  --settings-glyph-orchid-ink: #6b3fa0;
-  --settings-glyph-amber-bg: #faf1da;
-  --settings-glyph-amber-ink: #8a6510;
-  --settings-glyph-mint-bg: #e2f5f1;
-  --settings-glyph-mint-ink: #0b6f62;
-  --settings-glyph-peach-bg: #f7e7dc;
-  --settings-glyph-peach-ink: #a24a1d;
+  --settings-glyph-violet-ink: #141416;
+  --settings-glyph-sky-bg: #f0f0f3;
+  --settings-glyph-sky-ink: #141416;
+  --settings-glyph-orchid-bg: #f0f0f3;
+  --settings-glyph-orchid-ink: #141416;
+  --settings-glyph-amber-bg: #f0f0f3;
+  --settings-glyph-amber-ink: #141416;
+  --settings-glyph-mint-bg: #f0f0f3;
+  --settings-glyph-mint-ink: #141416;
+  --settings-glyph-peach-bg: #f0f0f3;
+  --settings-glyph-peach-ink: #141416;
   --settings-glyph-slate-bg: #f0f0f3;
-  --settings-glyph-slate-ink: #46464e;
+  --settings-glyph-slate-ink: #141416;
   --settings-glyph-geek-bg: #ffffff;
   --settings-glyph-geek-ink: #46464e;
-  --settings-glyph-pad-bg: #eaeaeb;
+  --settings-glyph-pad-bg: #efefef;
   --settings-glyph-pad-ink: #46464e;
   --settings-glyph-sm: 30px;
   --settings-glyph-lg: 52px;
@@ -8804,12 +8822,12 @@
   --tabs-gap-alone: 6px;
   --tabs-glyph-alone: 24px;
   /* element: rail */
-  --rail-logo-ink: #141416;
+  --rail-logo-ink: #77777f;
   --rail-logo-bg: transparent;
-  --rail-logo-frame: rgba(20, 20, 22, 0.32);
+  --rail-logo-frame: rgba(119, 119, 127, 0.32);
   --rail-logo-frame-width: 1.5px;
   --rail-active-bg: #ffffff;
-  --rail-bg: #f6f6f8;
+  --rail-bg: #ffffff;
   --rail-ink: #77777f;
   --rail-hover-ink: #141416;
   --rail-active-ink: #141416;
@@ -8819,7 +8837,7 @@
   --rail-padded-shadow: none;
   --rail-pad-rim: #e4e4e8;
   --rail-pad-rim-width: 1px;
-  --rail-cut: #f6f6f8;
+  --rail-cut: #ffffff;
   --rail-mark: #141416;
   --rail-rule: #e4e4e8;
   --rail-count-ring: #ffffff;
@@ -8833,14 +8851,14 @@
   --cast-c-7: #a24a1d;
   --cast-c-8: #46464e;
   /* element: timeline */
-  --timeline-view-bg: rgba(20, 20, 22, 0.035);
-  --timeline-view-edge: rgba(20, 20, 22, 0);
+  --timeline-view-bg: rgba(20, 20, 22, 0);
+  --timeline-view-edge: #e4e4e8;
   --timeline-tick-blend: #ffffff;
   --timeline-pin-halo: #ffffff;
   --timeline-flash: rgba(20, 20, 22, 0.55);
   --timeline-flash-out: rgba(20, 20, 22, 0);
   /* element: bubble */
-  --bubble-bg: #fafafb;
+  --bubble-bg: #ffffff;
   --bubble-mine-selection: var(--page-selection);
   --bubble-ink: #2a2a2f;
   --bubble-border: rgba(20, 20, 22, 0);
@@ -9286,20 +9304,23 @@
   --mention-bg: transparent;
   --mention-floor: 0;
   /* element: side */
-  --side-bg: #f6f6f8;
+  --side-bg: #ffffff;
   --side-fade: none;
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--device-px);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
-  --side-menu-hover-bg: #f0f0f3;
-  --side-menu-hover-shadow: 0 1px 6px var(--side-menu-ground-shade);
-  --side-menu-selected-bg: #ffffff;
+  --side-menu-hover-bg: #f6f6f8;
+  --side-menu-hover-shadow: none;
+  --side-menu-selected-bg: #f0f0f3;
   --side-menu-selected-ink: #141416;
   --side-menu-selected-mark: none;
-  --side-menu-ground-shade: #c7c7c9;
-  --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-ground-shade: #cbcbcc;
+  --side-menu-ground-shadow: drop-shadow(0 calc(2 * var(--screen-px)) calc(3 * var(--screen-px)) rgba(20, 20, 22, 0.07));
+  --side-menu-rim: #e4e4e8;
+  --side-menu-rim-width: var(--device-px);
   --side-menu-tab-on-bg: #e8e8e8;
   --side-menu-tab-on-ink: #0e0e10;
   --side-menu-section-ink: #77777f;
@@ -9310,13 +9331,13 @@
   /* element: side-head */
   --side-head-title-align: left;
   /* element: chat */
-  --chat-bg: #fafafb;
+  --chat-bg: #ffffff;
   --chat-fade: var(--side-fade);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
   --chat-head-room-name: block;
-  --chat-head-border: 0;
+  --chat-head-border: var(--screen-px) solid #e4e4e8;
   --chat-head-bg: #ffffff;
   /* element: toolbar */
   --toolbar-pad-paper: rgba(255, 255, 255, 0);
@@ -9353,8 +9374,8 @@
   --composer-bg: rgba(255, 255, 255, 0);
   --composer-radius: 0px;
   --composer-pad-x: 0px;
-  --composer-area-bg: #f6f6f8;
-  --composer-area-edge: none;
+  --composer-area-bg: #ffffff;
+  --composer-area-edge: 0 0 0 1px #e4e4e8;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: #b6b6be;
@@ -10630,6 +10651,7 @@
   --side-corners: var(--panel-radius);
   --side-edge: var(--panel-edge);
   --side-settings-bg: var(--panel);
+  --side-settings-gap: var(--gap);
   /* element: side-menu */
   --side-menu-radius: calc(14px * var(--r-scale));
   --side-menu-hover-bg: #3f4043;
@@ -10639,6 +10661,8 @@
   --side-menu-selected-mark: none;
   --side-menu-ground-shade: rgba(0, 0, 0, 0.45);
   --side-menu-ground-shadow: drop-shadow(0 2px 10px var(--side-menu-ground-shade));
+  --side-menu-rim: transparent;
+  --side-menu-rim-width: 1px;
   --side-menu-tab-on-bg: #3d3e3e;
   --side-menu-tab-on-ink: #d0cac2;
   --side-menu-section-ink: #bab4ac;

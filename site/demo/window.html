@@ -120,6 +120,9 @@
                   <span id="search-slot" hidden></span>
                   <button id="room-usage-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" type="button" title="Agent statistics" aria-label="Agent statistics"><span class="pad" aria-hidden="true"></span><span data-icon="agent-chart"></span></button>
                   <button id="pins-btn" data-ui="chip" data-button type="button" hidden title="Pinned messages"></button>
+                  <!-- what the room asks of the human (TASK-278): the questions waiting for an answer, and the requests waiting for a decision -->
+                  <button id="questions-btn" class="attention-chip" data-ui="chip" data-button type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="questions-panel"></button>
+                  <button id="requests-btn" class="attention-chip" data-ui="chip" data-button type="button" hidden aria-haspopup="true" aria-expanded="false" aria-controls="requests-panel"></button>
                   <!-- the product's own buttons for this room (app.js renderProductActions): none in viberoom -->
                   <span id="chat-product-actions" class="chat-product-actions" hidden></span>
                   <button id="automations-btn" data-ui="icon-button" data-kind="ghost" data-size="sm" title="Automations: scheduled tasks and reminders" aria-label="Automations: scheduled tasks and reminders"><span data-rig="clock-solid"></span></button>
@@ -145,6 +148,9 @@
             <div id="messages" class="messages" tabindex="0"></div>
             <!-- pinned messages as a list (U70): avatar, first line, time; click jumps, × unpins -->
             <div id="pins-panel" class="pins-panel" hidden></div>
+            <!-- the questions and the requests as lists (TASK-278): face, what it is about, time; a row leads to it, × closes it unanswered -->
+            <div id="questions-panel" class="pins-panel attention-panel" hidden></div>
+            <div id="requests-panel" class="pins-panel attention-panel" hidden></div>
             <!-- timeline of the vibemates' messages (U69): a tick per message in the vibemate's colour -->
             <div id="timeline-left" class="timeline left" hidden>
               <div class="tl-view"></div>
@@ -389,6 +395,7 @@
   
   
 
+  
   
   
   

@@ -37,6 +37,13 @@
 .memory-settings-react-root:has(.memory-settings[data-setup-open="true"]) { display: flex; flex: 1; flex-direction: column; min-block-size: 0; }
 .memory-settings [hidden] { display: none !important; }
 .memory-settings[data-setup-open="true"] > :not([data-memory-setup-host]) { display: none; }
+.settings-pages:has([data-ui="settings-category"]:not([hidden]) .memory-settings[data-setup-open="true"]) {
+  background: var(--wizard-journey-bg);
+}
+.settings-page:has(.settings-pages [data-ui="settings-category"]:not([hidden]) .memory-settings[data-setup-open="true"])
+  > .side-menu-ground .ground {
+  background: var(--wizard-journey-bg);
+}
 /* The setup is a task of its own: the page's cards wait for its end, they do not stand over its steps (TASK-188). */
 .body:has(.memory-settings[data-setup-open="true"]) > .attention-cards { display: none; }
 .setup-wizard { display: grid; flex: 1; grid-template-columns: minmax(210px, 27%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; inline-size: 100%; min-block-size: 0; min-inline-size: 0; background: var(--wizard-surface); overflow: hidden; }
