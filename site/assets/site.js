@@ -46,10 +46,11 @@ function installerLink(system,asset,caption,appearance) {
 function fallbackLink(system,appearance="button outline") {
   const link=document.createElement("a");link.className=appearance;link.href=RELEASES;link.textContent="View GitHub releases ↗";link.dataset.releaseFallback=system;return link;
 }
-function storeAction(caption = "Get it from Microsoft Store") {
-  const text=document.createElement("span");text.textContent=caption;
+function storeAction() {
+  const text=document.createElement("span");text.textContent="Microsoft Store";
   const badge=document.createElement("span");badge.className="recommended-badge";badge.textContent="✓ Recommended";
   const link=document.createElement("a");link.className="button primary store-action";link.href=STORE_URL;link.dataset.storeProduct=STORE_PRODUCT_ID;
+  link.setAttribute("aria-label","Get it from Microsoft Store, recommended");
   link.append(text,badge);return link;
 }
 // The initial control is a button, not a download URL: no modifier click
@@ -69,7 +70,7 @@ function showUnsignedNotice(asset, trigger, storeAvailable) {
   const direct=installerLink("windows",asset,"Download from GitHub",storeAvailable?"button outline":"button primary");
   const cancel=document.createElement("button");cancel.type="button";cancel.className="notice-cancel";cancel.textContent="Cancel";
   const close=()=>{if(typeof dialog.close==="function"&&dialog.open)dialog.close();else{dialog.remove();trigger.focus();}};
-  if(storeAvailable){const store=storeAction("Get from Microsoft Store");store.addEventListener("click",close);actions.append(store);}
+  if(storeAvailable){const store=storeAction();store.addEventListener("click",close);actions.append(store);}
   actions.append(direct,cancel);
   cancel.addEventListener("click",close);direct.addEventListener("click",close);
   dialog.addEventListener("close",()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});

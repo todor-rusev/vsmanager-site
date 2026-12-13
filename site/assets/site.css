@@ -194,8 +194,10 @@ main>section.band{max-width:none;padding:0;scroll-margin-top:82px}
 .release-state.unsigned-note{font-size:12px;font-weight:600;line-height:1.45;color:var(--ink-2)}
 .asset-links{display:flex;flex-direction:column;gap:8px;margin-top:auto}.asset-links .button{font-size:13px;min-height:44px;padding:12px 10px}
 .asset-links .button.outline{background:transparent;border-color:color-mix(in srgb,var(--ink) 17%,transparent);box-shadow:none}
-.store-action,.mac-download-match{flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.store-action{flex-wrap:nowrap;gap:6px;white-space:nowrap}
+.mac-download-match{flex-wrap:wrap;justify-content:center;gap:4px 8px}
 .recommended-badge,.mac-match-badge{flex:none;color:var(--mint-ink);background:var(--mint);padding:4px 8px;border-radius:6px;font-weight:900;font-size:11px;line-height:1.2}
+.store-action .recommended-badge{padding:3px 6px;font-size:10px}
 .direct-channel{margin:3px 0 0;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.5}.direct-download{color:var(--ink);font-weight:900;text-decoration:underline;text-underline-offset:2px}.direct-download:hover{color:var(--accent)}
 button.direct-download{padding:0;border:0;background:none;font:inherit;font-weight:900;cursor:pointer}
 button[data-unsigned-download-prompt]{cursor:pointer}
