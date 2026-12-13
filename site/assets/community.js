@@ -5,11 +5,11 @@
 // the section stay usable.
 
 const TABS = Object.freeze([
-  { key: "ideas", label: "Ideas", empty: "No ideas yet. Be the first to suggest one." },
-  { key: "questions", label: "Questions", empty: "No questions yet." },
-  { key: "problems", label: "Known problems", empty: "No open problems are reported." },
+  { key: "ideas", label: "Ideas" },
+  { key: "questions", label: "Questions" },
+  { key: "problems", label: "Known problems" },
 ]);
-const SHOWN = 6;
+
 
 export async function loadCommunity(endpoint, fetcher = fetch) {
   try {
@@ -78,32 +78,36 @@ export function renderCommunity(section, data, now = Date.now()) {
   const panel = section.querySelector("[data-community-panel]");
   const status = section.querySelector("[data-community-status]");
   if (!panel) return;
+  const selectedTab = panel.querySelector('[aria-selected="true"]')?.id;
+  panel.hidden = true;
+  panel.replaceChildren();
   if (!data) {
     if (status) status.textContent = "The latest discussions could not be loaded here. They are always on GitHub.";
     return;
   }
   const tablist = doc.createElement("div");
   tablist.className = "community-tabs"; tablist.setAttribute("role", "tablist"); tablist.setAttribute("aria-label", "Community topics");
+  const topics = TABS.map(tab => ({
+    ...tab,
+    entries: data[tab.key].map(entry => item(doc, entry, tab.key, now)).filter(Boolean),
+  })).filter(tab => tab.entries.length);
+  if (status) status.textContent = data.stale ? "Showing a recent copy; GitHub could not be reached just now." : "";
+  if (!topics.length) return;
   const panels = [];
-  const buttons = TABS.map((tab, index) => {
+  const buttons = topics.map((tab, index) => {
     const button = doc.createElement("button");
     button.type = "button"; button.id = `community-tab-${tab.key}`; button.setAttribute("role", "tab");
     button.setAttribute("aria-controls", `community-list-${tab.key}`);
-    const count = data[tab.key].length;
-    button.textContent = count ? `${tab.label} (${count})` : tab.label;
+    button.textContent = `${tab.label} (${tab.entries.length})`;
     const list = doc.createElement("ul");
     list.id = `community-list-${tab.key}`; list.className = "community-list"; list.setAttribute("role", "tabpanel");
     list.setAttribute("aria-labelledby", button.id);
-    // The Community page lists everything the Worker returns; the home page a few.
-    const shown = section.hasAttribute("data-community-full") ? Infinity : SHOWN;
-    const entries = data[tab.key].map(entry => item(doc, entry, tab.key, now)).filter(Boolean).slice(0, shown);
-    if (entries.length) list.append(...entries);
-    else { const empty = doc.createElement("li"); empty.className = "community-empty"; empty.textContent = tab.empty; list.append(empty); }
+    list.append(...tab.entries);
     panels.push(list);
     button.addEventListener("click", () => select(index));
     button.addEventListener("keydown", event => {
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        const next = (index + (event.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
+        const next = (index + (event.key === "ArrowRight" ? 1 : topics.length - 1)) % topics.length;
         select(next); buttons[next].focus(); event.preventDefault();
       }
     });
@@ -117,9 +121,8 @@ export function renderCommunity(section, data, now = Date.now()) {
   }
   tablist.append(...buttons);
   panel.replaceChildren(tablist, ...panels);
-  select(0);
+  select(Math.max(0, buttons.findIndex(button => button.id === selectedTab)));
   panel.hidden = false;
-  if (status) status.textContent = data.stale ? "Showing a recent copy; GitHub could not be reached just now." : "";
 }
 
 export async function setupCommunity(doc, endpoint, live, fetcher = fetch) {
