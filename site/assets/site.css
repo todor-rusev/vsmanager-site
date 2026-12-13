@@ -513,8 +513,14 @@ footer nav a:hover{color:var(--ink)}
   .market-header{flex-wrap:wrap;row-gap:8px}
   .market-header nav{width:100%;flex-wrap:wrap;gap:6px 12px;font-size:13px}
   .features-layout{padding-inline:18px}
-  .features-stage{scroll-margin-top:114px}
+  .features-stage,.features-stage .feature-story{scroll-margin-top:114px}
 }
+@media (max-width:430px){
+  .market-header nav{gap:5px 8px;font-size:12px}
+  .market-header .nav-features{padding:6px 8px}
+  .market-header .nav-download{padding:8px;font-size:11px}
+}
+@media (max-width:360px){.features-stage,.features-stage .feature-story{scroll-margin-top:144px}}
 @media (max-width:480px){.feature-options>div{grid-template-columns:1fr;gap:3px}}
 .feature-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 18px;margin:0 0 18px;padding-left:1.1em}
 .feature-list a{font-weight:700}
