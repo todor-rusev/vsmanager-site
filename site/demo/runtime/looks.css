@@ -160,11 +160,14 @@
   --panel-edge: var(--edge);
   /* canvas */
   --grad-canvas: radial-gradient(900px 520px at 100% 100%, rgba(93, 101, 199, 0.06), transparent 70%), linear-gradient(rgba(71, 199, 131, 0.04), rgba(71, 199, 131, 0.04)), linear-gradient(165deg, #f5f6f8 0%, #f3f5f7 55%, #f2f3f6 100%);
-  --canvas-pattern: radial-gradient(circle at 1px 1px, var(--canvas-pattern-ink) var(--canvas-pattern-dot), transparent calc(var(--canvas-pattern-dot) + 0.7px));
-  --canvas-pattern-size: 22px 22px;
+  --canvas-pattern: radial-gradient(circle at calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)) calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)), var(--canvas-pattern-ink) calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)), transparent calc(calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)) + 0.7px));
+  --canvas-pattern-size: calc(22px * var(--canvas-pattern-spacing)) calc(22px * var(--canvas-pattern-spacing));
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(93, 101, 199, 0.13);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #eef0fb;
   --sb-w: 8px;
   --sb-thumb: rgba(93, 101, 199, 0.22);
@@ -225,7 +228,7 @@
   --scheme-light: 1;
   --scheme-dark: 0;
   /* canvas pattern */
-  --canvas-pattern-layers: radial-gradient(circle at 1px 1px, var(--canvas-pattern-ink) var(--canvas-pattern-dot), transparent calc(var(--canvas-pattern-dot) + 0.7px)) 0 0 / 22px 22px content-box;
+  --canvas-pattern-layers: radial-gradient(circle at calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)) calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)), var(--canvas-pattern-ink) calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)), transparent calc(calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)) + 0.7px)) 0 0 / calc(22px * var(--canvas-pattern-spacing)) calc(22px * var(--canvas-pattern-spacing)) content-box;
   --canvas-pattern-ink-alpha: 0.13;
   /* element: page */
   --page-bg: linear-gradient(180deg, #e3e6ec 0%, #e3e6ec 35%, #e6e7e3 70%, #dfe9eb 100%);
@@ -1185,6 +1188,8 @@
   --activity-row-bg: #f7eff2;
   --activity-row-hover-bg: #f4e7ec;
   --activity-row-edge: rgba(28, 27, 51, 0.1);
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #fcfcfc;
   --activity-row-chip-ink: #5159ba;
   --activity-row-ink: #1c1b33;
@@ -1229,6 +1234,8 @@
   --activity-stack-fill-1: initial;
   --activity-stack-fill-2: initial;
   --activity-stack-fill-3: initial;
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: column;
   --action-gap: 6px;
@@ -1281,6 +1288,9 @@
   /* element: chat */
   --chat-bg: transparent;
   --chat-fade: var(--side-fade);
+  --chat-message-glow: #fcfcfc;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -1324,6 +1334,7 @@
   --composer-pad-x: 12px;
   --composer-area-bg: var(--page-bg);
   --composer-area-edge: none;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: var(--primary);
@@ -1502,11 +1513,14 @@
   --panel-edge: var(--edge);
   /* canvas */
   --grad-canvas: #2e2f30;
-  --canvas-pattern: radial-gradient(circle at 1px 1px, var(--canvas-pattern-ink) var(--canvas-pattern-dot), transparent calc(var(--canvas-pattern-dot) + 0.7px));
-  --canvas-pattern-size: 22px 22px;
+  --canvas-pattern: radial-gradient(circle at calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)) calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)), var(--canvas-pattern-ink) calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)), transparent calc(calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)) + 0.7px));
+  --canvas-pattern-size: calc(22px * var(--canvas-pattern-spacing)) calc(22px * var(--canvas-pattern-spacing));
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(236, 230, 222, 0.16);
   --canvas-pattern-dot: 1px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #1b1c1d;
   --sb-w: 8px;
   --sb-thumb: rgba(79, 179, 191, 0.22);
@@ -1567,7 +1581,7 @@
   --scheme-light: 0;
   --scheme-dark: 1;
   /* canvas pattern */
-  --canvas-pattern-layers: radial-gradient(circle at 1px 1px, var(--canvas-pattern-ink) var(--canvas-pattern-dot), transparent calc(var(--canvas-pattern-dot) + 0.7px)) 0 0 / 22px 22px content-box;
+  --canvas-pattern-layers: radial-gradient(circle at calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)) calc(1px + (var(--canvas-pattern-weight) - 1) * (var(--canvas-pattern-dot) + 0.7px)), var(--canvas-pattern-ink) calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)), transparent calc(calc(var(--canvas-pattern-dot) * var(--canvas-pattern-weight)) + 0.7px)) 0 0 / calc(22px * var(--canvas-pattern-spacing)) calc(22px * var(--canvas-pattern-spacing)) content-box;
   --canvas-pattern-ink-alpha: 0.16;
   /* element: page */
   --page-bg: #1b1c1d;
@@ -2527,6 +2541,8 @@
   --activity-row-bg: #383134;
   --activity-row-hover-bg: #41343a;
   --activity-row-edge: #4f3a42;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #2a2b2c;
   --activity-row-chip-ink: #3f9fab;
   --activity-row-ink: #ece6de;
@@ -2571,6 +2587,8 @@
   --activity-stack-fill-1: color-mix(in srgb, black 9%, var(--activity-row-bg));
   --activity-stack-fill-2: color-mix(in srgb, black 16%, var(--activity-row-bg));
   --activity-stack-fill-3: color-mix(in srgb, black 23%, var(--activity-row-bg));
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: column;
   --action-gap: 6px;
@@ -2623,6 +2641,9 @@
   /* element: chat */
   --chat-bg: transparent;
   --chat-fade: var(--side-fade);
+  --chat-message-glow: #2a2b2c;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -2666,6 +2687,7 @@
   --composer-pad-x: 0px;
   --composer-area-bg: #353537;
   --composer-area-edge: none;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: var(--primary);
@@ -2849,6 +2871,9 @@
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(74, 58, 51, 0.13);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #f5f1e9;
   --sb-w: 8px;
   --sb-thumb: rgba(74, 58, 51, 0.22);
@@ -3869,6 +3894,8 @@
   --activity-row-bg: #faf2f4;
   --activity-row-hover-bg: #f7eaee;
   --activity-row-edge: #f2dce4;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #ffffff;
   --activity-row-chip-ink: #3a2a24;
   --activity-row-ink: #3a2a24;
@@ -3913,6 +3940,8 @@
   --activity-stack-fill-1: initial;
   --activity-stack-fill-2: initial;
   --activity-stack-fill-3: initial;
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: column;
   --action-gap: 6px;
@@ -3965,6 +3994,9 @@
   /* element: chat */
   --chat-bg: transparent;
   --chat-fade: linear-gradient(to bottom right, var(--panel) 0 25%, oklch(from color-mix(in oklch, var(--primary) 2%, var(--panel)) l max(c, 0.007) calc(h + 0)) 50%, oklch(from color-mix(in oklch, var(--primary) 3%, var(--panel)) l max(c, 0.009) calc(h + 35)) 75%, oklch(from color-mix(in oklch, var(--primary) 3.5%, var(--panel)) l max(c, 0.011) calc(h + -25)) 100%);
+  --chat-message-glow: #ffffff;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -4008,6 +4040,7 @@
   --composer-pad-x: 12px;
   --composer-area-bg: #f3f0e8;
   --composer-area-edge: none;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: #4a3a33;
@@ -4191,6 +4224,9 @@
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(58, 116, 101, 0.13);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #f3f5ef;
   --sb-w: 8px;
   --sb-thumb: rgba(58, 116, 101, 0.22);
@@ -5211,6 +5247,8 @@
   --activity-row-bg: #faf2f4;
   --activity-row-hover-bg: #f7eaee;
   --activity-row-edge: #f2dce4;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #ffffff;
   --activity-row-chip-ink: #2f6257;
   --activity-row-ink: #2b2a27;
@@ -5255,6 +5293,8 @@
   --activity-stack-fill-1: initial;
   --activity-stack-fill-2: initial;
   --activity-stack-fill-3: initial;
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: column;
   --action-gap: 6px;
@@ -5307,6 +5347,9 @@
   /* element: chat */
   --chat-bg: #f3f5ef;
   --chat-fade: none;
+  --chat-message-glow: #ffffff;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -5350,6 +5393,7 @@
   --composer-pad-x: 0px;
   --composer-area-bg: #ffffff;
   --composer-area-edge: 0 0 0 1px #e2e7dd;
+  --composer-area-rim: transparent;
   --composer-area-radius: 12px;
   --composer-top-border: 0;
   --composer-focus-ring: var(--primary);
@@ -5533,6 +5577,9 @@
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(217, 100, 74, 0.13);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #f7ebdd;
   --sb-w: 8px;
   --sb-thumb: rgba(217, 100, 74, 0.22);
@@ -6553,6 +6600,8 @@
   --activity-row-bg: #f6e7e0;
   --activity-row-hover-bg: #f4dfda;
   --activity-row-edge: #efd3d2;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #fbf3e8;
   --activity-row-chip-ink: #c25035;
   --activity-row-ink: #504235;
@@ -6597,6 +6646,8 @@
   --activity-stack-fill-1: initial;
   --activity-stack-fill-2: initial;
   --activity-stack-fill-3: initial;
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: column;
   --action-gap: 6px;
@@ -6649,6 +6700,9 @@
   /* element: chat */
   --chat-bg: #f8eee2;
   --chat-fade: none;
+  --chat-message-glow: #fbf3e8;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -6692,6 +6746,7 @@
   --composer-pad-x: 12px;
   --composer-area-bg: transparent;
   --composer-area-edge: none;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: var(--primary);
@@ -6875,6 +6930,9 @@
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(61, 220, 132, 0.13);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #090c0a;
   --sb-w: 8px;
   --sb-thumb: rgba(61, 220, 132, 0.22);
@@ -7895,6 +7953,8 @@
   --activity-row-bg: #201c1c;
   --activity-row-hover-bg: #292122;
   --activity-row-edge: #3a282d;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #0f1411;
   --activity-row-chip-ink: #2bc472;
   --activity-row-ink: #d7e3d9;
@@ -7939,6 +7999,8 @@
   --activity-stack-fill-1: color-mix(in srgb, black 9%, var(--activity-row-bg));
   --activity-stack-fill-2: color-mix(in srgb, black 16%, var(--activity-row-bg));
   --activity-stack-fill-3: color-mix(in srgb, black 23%, var(--activity-row-bg));
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: column;
   --action-gap: 6px;
@@ -7991,6 +8053,9 @@
   /* element: chat */
   --chat-bg: transparent;
   --chat-fade: var(--side-fade);
+  --chat-message-glow: #0f1411;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -8034,6 +8099,7 @@
   --composer-pad-x: 0px;
   --composer-area-bg: #10160f;
   --composer-area-edge: none;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: var(--primary);
@@ -8217,6 +8283,9 @@
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(20, 20, 22, 0.1);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #ffffff;
   --sb-w: 8px;
   --sb-thumb: rgba(20, 20, 22, 0.18);
@@ -9237,6 +9306,8 @@
   --activity-row-bg: #faf2f4;
   --activity-row-hover-bg: #f7eaee;
   --activity-row-edge: #f2dce4;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #ffffff;
   --activity-row-chip-ink: #0e0e10;
   --activity-row-ink: #141416;
@@ -9281,6 +9352,8 @@
   --activity-stack-fill-1: initial;
   --activity-stack-fill-2: initial;
   --activity-stack-fill-3: initial;
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: row;
   --action-gap: 0px;
@@ -9333,6 +9406,9 @@
   /* element: chat */
   --chat-bg: #ffffff;
   --chat-fade: var(--side-fade);
+  --chat-message-glow: #ffffff;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -9376,6 +9452,7 @@
   --composer-pad-x: 0px;
   --composer-area-bg: #ffffff;
   --composer-area-edge: 0 0 0 1px #e4e4e8;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: #b6b6be;
@@ -9559,6 +9636,9 @@
   --canvas-pattern-position: 0 0;
   --canvas-pattern-ink: rgba(236, 230, 222, 0.14);
   --canvas-pattern-dot: 0.9px;
+  --canvas-pattern-fade: 20%;
+  --canvas-pattern-spacing: 1;
+  --canvas-pattern-weight: 1;
   --grad-page: #1b1c1d;
   --sb-w: 8px;
   --sb-thumb: rgba(236, 230, 222, 0.18);
@@ -10579,6 +10659,8 @@
   --activity-row-bg: #383134;
   --activity-row-hover-bg: #41343a;
   --activity-row-edge: #4f3a42;
+  --activity-row-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge));
+  --activity-row-frame: var(--activity-row-edge);
   --activity-row-chip-bg: #2a2b2c;
   --activity-row-chip-ink: #d0cac2;
   --activity-row-ink: #ece6de;
@@ -10623,6 +10705,8 @@
   --activity-stack-fill-1: color-mix(in srgb, black 9%, var(--activity-row-bg));
   --activity-stack-fill-2: color-mix(in srgb, black 16%, var(--activity-row-bg));
   --activity-stack-fill-3: color-mix(in srgb, black 23%, var(--activity-row-bg));
+  --activity-stack-tint: initial;
+  --activity-stack-deep-tint: initial;
   /* element: action */
   --action-flow: row;
   --action-gap: 0px;
@@ -10675,6 +10759,9 @@
   /* element: chat */
   --chat-bg: #2e2f30;
   --chat-fade: var(--side-fade);
+  --chat-message-glow: #2a2b2c;
+  --chat-message-glow-mid: color-mix(in srgb, var(--chat-message-glow), var(--chat-message-glow-edge));
+  --chat-message-glow-edge: var(--side-bg);
   --chat-edge-color: transparent;
   --chat-edge-shadow-color: transparent;
   /* element: chat-head */
@@ -10718,6 +10805,7 @@
   --composer-pad-x: 0px;
   --composer-area-bg: #353537;
   --composer-area-edge: none;
+  --composer-area-rim: transparent;
   --composer-area-radius: calc(20px * var(--r-scale));
   --composer-top-border: 0;
   --composer-focus-ring: #5a5c60;

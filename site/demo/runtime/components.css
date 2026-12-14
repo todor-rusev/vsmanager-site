@@ -23,7 +23,7 @@
 [data-ui="hub-row"] { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; max-width: 80%; padding: 2px 10px; border: 0; background: none; color: var(--hub-row-ink); font: inherit; font-family: var(--font-aside); font-style: var(--aside-style); font-synthesis: none; font-size: calc(var(--fs-xs) * var(--aside-scale)); font-weight: var(--aside-weight); text-align: left; }
 /* The face of Hush (Todor #7068): a picture, not the 🤫 each OS draws its own way. It is as big as the font around it, so
    every rule that sized the emoji by its font sizes the picture: the button 22 px, the room's row, the home page's tile. */
-.hush-face { display: inline-block; flex: none; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: url("/hush-face.svg") center / contain no-repeat; mask: url("/hush-face.svg") center / contain no-repeat; }
+.hush-face { display: inline-block; flex: none; width: 1em; height: 1em; background-color: currentColor; -webkit-mask: url("/hush-face.png") center / contain no-repeat; mask: url("/hush-face.png") center / contain no-repeat; }
 [data-ui="hub-row"] .hush-face { font-size: var(--hub-row-face-size); line-height: 1; }
 [data-ui="hub-row"][data-tone="attention"], [data-ui="hub-row"][data-tone="hush"] { color: var(--hub-row-attention-ink); font-weight: var(--w-bold); }
 [data-ui="hub-row"][data-tone="error"] { color: var(--hub-row-error-ink); font-weight: var(--w-bold); }
@@ -1222,7 +1222,7 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"]::-webkit-color-swatch { border: 0; border-radius: calc(6px * var(--r-scale)); }
 /* a choice: a button with a cell of the chosen pattern on the look's paper and its name; a press opens the choices. The
    cell is wide enough to show the pattern itself, several of its repeats, not one dot of it (Todor #2649) */
-[data-ui="adjust-row"][data-kind="choice"] .ctl > .pick { display: inline-flex; align-items: center; gap: 10px; width: 210px; min-width: 0; height: 52px; padding: 2px 10px 2px 2px; border: 0; border-radius: calc(9px * var(--r-scale)); background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: var(--w-strong); text-align: left; cursor: pointer; }
+[data-ui="adjust-row"][data-kind="choice"] .ctl > .pick { display: inline-flex; align-items: center; gap: 10px; width: 210px; min-width: 0; height: 52px; padding: 2px 0 2px 10px; border: 0; border-radius: calc(9px * var(--r-scale)); background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: var(--w-strong); text-align: right; cursor: pointer; }
 [data-ui="adjust-row"][data-kind="choice"] .ctl > .pick:hover { background: var(--adjust-row-back-hover-bg); }
 [data-ui="adjust-row"][data-kind="choice"] .ctl > .pick .paper { flex: none; box-sizing: border-box; width: 96px; height: 48px; border: 2px solid var(--adjust-row-swatch-border); border-radius: calc(9px * var(--r-scale)); background: var(--canvas-pattern-layers), var(--grad-canvas); box-shadow: var(--input-shadow); }
 [data-ui="adjust-row"][data-kind="choice"] .ctl > .pick .words { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1236,8 +1236,8 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 
 /* ---------- pattern-tile: one pattern the chat's paper may wear, a square of the look's paper, its name under it ----------
    The square is 128 px, twice what it was, so the pattern reads as it will on the chat (Todor #2649). A press on the
-   square picks the pattern; the round swatch in its top corner sets the pattern colour, one for every pattern
-   (TASK-VYSY-121), and lies over the square, outside the button that picks. */
+   square picks the pattern; the colour and the fade, one for every pattern, are set once under the squares (Todor,
+   14.12.2026), not in each square. */
 [data-ui="pattern-tile"] { position: relative; display: inline-flex; width: 128px; }
 [data-ui="pattern-tile"] > .choose { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; width: 128px; margin: 0; padding: 0; border: 0; background: none; color: var(--pattern-tile-name-ink); font: inherit; font-size: var(--fs-xs); font-weight: var(--w-text); line-height: 1.25; text-align: center; cursor: pointer; }
 [data-ui="pattern-tile"] .paper { box-sizing: border-box; width: 128px; height: 128px; border: 1px solid var(--pattern-tile-edge); border-radius: var(--pattern-tile-radius); background: var(--canvas-pattern-layers), var(--grad-canvas); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
@@ -1246,11 +1246,6 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="pattern-tile"][data-state="on"] .name { color: var(--pattern-tile-on-name-ink); font-weight: var(--w-bold); }
 [data-ui="pattern-tile"] > .choose:focus-visible { outline: none; }
 [data-ui="pattern-tile"] > .choose:focus-visible .paper { outline: 2px solid var(--pattern-tile-on-ring); outline-offset: 3px; }
-[data-ui="pattern-tile"] > .ink { position: absolute; top: 8px; right: 8px; appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; min-width: 0; margin: 0; padding: 0; border: 2px solid var(--adjust-row-swatch-border); border-radius: 50%; background: none; box-shadow: var(--input-shadow); cursor: pointer; }
-[data-ui="pattern-tile"] > .ink::-webkit-color-swatch-wrapper { padding: 0; }
-[data-ui="pattern-tile"] > .ink::-webkit-color-swatch { border: 0; border-radius: 50%; }
-[data-ui="pattern-tile"] > .ink::-moz-color-swatch { border: 0; border-radius: 50%; }
-[data-ui="pattern-tile"] > .ink:focus-visible { outline: 2px solid var(--pattern-tile-on-ring); outline-offset: 2px; }
 
 
 /* ---------- look-card: a look, shown as a small picture of itself ---------- */
@@ -1771,8 +1766,8 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 /* A product event (DECISION-47): a row on its own paper that opens into the same row grown down, on the same paper. Its
    objects stand on it as paper, the face's badge wears the tone, and the row's words wrap only once it is open. */
 [data-ui="activity-row"] { display: block; width: min(100%, 760px); max-width: 100%; box-sizing: border-box; border: 1px solid transparent; border-radius: var(--activity-row-radius); background: var(--activity-row-bg); box-shadow: var(--activity-row-paper); color: var(--activity-row-ink); font: inherit; font-size: calc(var(--fs-sm) * var(--aside-scale)); line-height: 1.45; text-align: left; transition: background var(--t-fast), border-color var(--t-fast); }
-[data-ui="activity-row"]:not([data-open], [data-still]):is(:hover, [data-state="hover"]) { background: var(--activity-row-hover-bg); border-color: var(--activity-row-edge); }
-[data-ui="activity-row"][data-open] { border-color: var(--activity-row-edge); }
+[data-ui="activity-row"]:not([data-open], [data-still]):is(:hover, [data-state="hover"]) { background: var(--activity-row-hover-bg); border-color: var(--activity-row-frame); }
+[data-ui="activity-row"][data-open] { border-color: var(--activity-row-frame); }
 [data-ui="activity-row"] > .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--activity-row-gap); padding: var(--activity-row-row-padding); cursor: pointer; }
 /* each part keeps its own column, so a row without a total or a toggle has its time where every other row has it */
 [data-ui="activity-row"] > .row > .total { grid-column: 3; }
@@ -1900,12 +1895,12 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
    group's earlier changes are copies of the card behind it (Todor's prototype "22b", 09.12): each 4px lower, as wide
    and as tall, edged with the same line, and filled a step darker than the card, so the one at the back is the darkest:
    toward that line in a light look, toward black in a dark one (prototype "22c"), which sets the fills itself. Four at most, the card included. */
-[data-ui="activity-row"] { --activity-stack-step: var(--activity-row-stack-step); --activity-stack-line: color-mix(in srgb, var(--activity-row-ink) 4%, var(--activity-row-edge)); position: relative; border-color: var(--activity-stack-line); }
+[data-ui="activity-row"] { --activity-stack-step: var(--activity-row-stack-step); --activity-stack-line: var(--activity-row-line); --activity-stack-toward: var(--activity-stack-tint, var(--activity-stack-line)); --activity-stack-deep-toward: var(--activity-stack-deep-tint, var(--activity-stack-toward)); position: relative; border-color: var(--activity-stack-line); }
 [data-ui="activity-row"] > .stack > i { --depth: 1; position: absolute; z-index: -1; box-sizing: border-box; inset: -1px; pointer-events: none;
   transform: translateY(calc(var(--depth) * var(--activity-stack-step))); border: 1px solid var(--activity-stack-line); border-radius: var(--activity-row-radius);
-  background: var(--activity-stack-fill-1, color-mix(in srgb, var(--activity-stack-line) 30%, var(--activity-row-bg))); }
-[data-ui="activity-row"] > .stack > i[data-depth="2"] { --depth: 2; z-index: -2; background: var(--activity-stack-fill-2, color-mix(in srgb, var(--activity-stack-line) 58%, var(--activity-row-bg))); }
-[data-ui="activity-row"] > .stack > i[data-depth="3"] { --depth: 3; z-index: -3; background: var(--activity-stack-fill-3, color-mix(in srgb, var(--activity-stack-line) 86%, var(--activity-row-bg))); }
+  background: var(--activity-stack-fill-1, color-mix(in srgb, var(--activity-stack-toward) 30%, var(--activity-row-bg))); }
+[data-ui="activity-row"] > .stack > i[data-depth="2"] { --depth: 2; z-index: -2; background: var(--activity-stack-fill-2, color-mix(in srgb, var(--activity-stack-toward) 58%, var(--activity-row-bg))); }
+[data-ui="activity-row"] > .stack > i[data-depth="3"] { --depth: 3; z-index: -3; background: var(--activity-stack-fill-3, color-mix(in srgb, var(--activity-stack-deep-toward) 86%, var(--activity-row-bg))); }
 /* Only the backmost casts the lift (Todor, 10.12): the deepest strip, drawn first; the card itself only when it stands
    alone. Lifted too, the card and every strip laid their shadows over the strips below. */
 [data-ui="activity-row"]:has(> .stack > i) { box-shadow: none; }

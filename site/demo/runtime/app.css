@@ -85,12 +85,12 @@
    three mates rise under it, without words: the mark is enough
    (Todor, 07.10: "the loading's text is unnecessary, the icon is enough"). The faces speak through their eyes alone,
    the main one without a mouth too (TASK-566). The window takes it away the moment the window is drawn, never before
-   the scene has arrived (app.js, splashReady), and opens out of it as the site does, a breath larger and gone; a start
+   the scene has arrived (app.js, splashReady), and fades the drawing out at its painted size; a start
    that takes longer keeps the robots waiting together, glancing at each other (ui/arrival-scene.js). Each part rests where it ends and its animation brings it there, every time a multiple of the look's own (--t-enter, about a second for the scene in VibeClassic): a look
    without motion and reduced motion show the scene at rest. The drawing moves stroke-dashoffset (probe 440: no long task
    on the main thread while the window opens), the rest transform and opacity. */
 .splash { --splash-u: var(--t-enter); position: fixed; inset: 0; z-index: 1000; display: grid; justify-items: center; align-content: center; background: var(--grad-canvas); }
-.splash.gone { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.splash.gone { opacity: 0; pointer-events: none; }
 .splash-art { width: min(200px, 42vw); height: auto; overflow: visible; }
 /* each stroke measures itself (pathLength 1 in index.html), so it is drawn from its first frame whatever its shape
    (Steward's review: the site's lengths were guesses, 420 for a head of 271, and a third of its time drew nothing) */
@@ -107,11 +107,11 @@
 .splash-art .mates > g { opacity: 0.9; transform-origin: center bottom; }
 .splash-art .mates rect { fill: var(--violet); }
 @media (prefers-reduced-motion: no-preference) {
-  .splash { transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); }
+  .splash { transition: opacity var(--t-base) var(--ease-out); }
   .splash-art :is(.head, .wireless) { animation: splash-draw var(--d) cubic-bezier(0.4, 0, 0.2, 1) var(--at) both; }
   .splash-art .head { --at: 0s; --d: calc(var(--splash-u) * 1.3); }
   .splash-art .wireless { --at: calc(var(--splash-u) * 1.05); --d: calc(var(--splash-u) * 0.5); }
-  .splash-art :is(.bot > .face, .knob) { animation: splash-pop calc(var(--splash-u) * 0.6) cubic-bezier(0.2, 0.9, 0.3, 1.6) var(--at) both; }
+  .splash-art :is(.bot > .face, .knob) { animation: splash-reveal calc(var(--splash-u) * 0.6) var(--ease-out) var(--at) both; }
   .splash-art .bot > .face { --at: var(--splash-u); }
   .splash-art .knob { --at: calc(var(--splash-u) * 1.4); }
   /* the waves: three rings in turn, each going out and fading, without end; a wave is not there before its time */
@@ -130,9 +130,12 @@
   .splash-dots i:nth-child(1) { --at: 0s; }
   .splash-dots i:nth-child(2) { --at: calc(var(--splash-u) * 0.5); }
   .splash-dots i:nth-child(3) { --at: var(--splash-u); }
+  :root[data-shell-arrival] #splash .splash-art * { animation: none; }
 }
+/* The desktop shell has already shown its loading robot. Wait here at rest while the first view is drawn. */
+:root[data-shell-arrival] #splash { --splash-u: 0ms; }
 @keyframes splash-draw { from { stroke-dashoffset: 1; } }
-@keyframes splash-pop { from { opacity: 0; transform: scale(0.2); } }
+@keyframes splash-reveal { from { opacity: 0; } }
 /* a wave grows by its radius and its line, not by a scale: a scaled shape is painted once small and stretched, and its
    edge goes jagged (Todor, 02.12.2026); 70 is the rings' radius in index.html, 1.8 their line */
 @keyframes splash-wave { 0% { opacity: 0; r: 43.4px; stroke-width: 1.12px; } 12% { opacity: 0.6; } 100% { opacity: 0; r: 98px; stroke-width: 2.52px; } }
@@ -887,14 +890,9 @@
 }
 /* the room's words follow the human's size with no ceiling; the window's own words stop at UI_SCALE_CAP (app.js) */
 .messages, .composer { --fs-scale: var(--chat-fs, 1); }
-.messages { --message-gap: 14px; position: relative; flex: 1; overflow-y: auto; scrollbar-width: none; padding: 12px 22px; display: flex; flex-direction: column; gap: var(--message-gap); background: var(--canvas-pattern-layers), var(--grad-canvas); }
-:root:not([data-look]) { --chat-field-rim: rgba(80, 78, 72, 0.13); }
-:root:not([data-look]) .messages {
-  background: var(--canvas-pattern-layers),
-    radial-gradient(ellipse closest-side at center, #f4f3f1 0%, var(--side-bg) 100%);
-}
-:root:not([data-look]) .msg:not(.mine) .bubble {
-  --bubble-border: var(--chat-field-rim);
+.messages { --message-gap: 14px; position: relative; flex: 1; overflow-y: auto; scrollbar-width: none; padding: 12px 22px; display: flex; flex-direction: column; gap: var(--message-gap); }
+:root:not([data-look]) .chat-conversation {
+  background: radial-gradient(ellipse closest-side at center, var(--chat-message-glow) 0%, var(--chat-message-glow-mid) 50%, var(--chat-message-glow-edge) 100%);
 }
 /* the chat has no scrollbar of the browser's: the strips are its scrollbar (Todor #7957, #7969; createTimeline) */
 .messages::-webkit-scrollbar { display: none; }
@@ -925,6 +923,26 @@
 .msg:is(.activity-tree-source, .activity-tree-row).landing { animation: none; }
 .msg.mine.landing { transform-origin: var(--message-mine-origin); }
 @keyframes msg-land { from { transform: translateY(12px) scale(0.97); } to { transform: none; } }
+/* How a reply's words come in while it is written (Settings > Appearance > Text; Todor, 14.12.2026, in the visual lab:
+   "a more attractive appearance of the text… it must not weigh at all"). Each is opacity or a mask the browser draws on
+   its own, never a script per frame, and none under reduced motion. "surface": the words of the latest chunk
+   (.fresh-words, marked by the renderer) rise from a faint 20%, never from nothing, so words a skipped page never animates
+   still read; the final render drops the marks. "rise" (Todor: "words rise… fluid"): each new word (.words-rise) comes up
+   from half a line below into its place on a long soft ease, a few dozen milliseconds after the word before it; a word
+   the renderer marks again after a redraw carries a negative delay, so it goes on and never starts over; a long token or
+   code only surfaces, as an inline-block could not break it. "soft-edge": the line being written stays faint and firms up as the next
+   one begins. "fade-in": the reply also fades in as it lands; landing() takes the class off on a timer, so a frozen frame
+   cannot keep it hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-text-reveal="surface"] .msg[data-streaming="1"] .fresh-words { animation: words-surface 220ms var(--ease-out) backwards; }
+  :root[data-text-reveal="rise"] .msg[data-streaming="1"] .words-rise { display: inline-block; animation: words-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  :root[data-text-reveal="rise"] .msg[data-streaming="1"] .fresh-words { animation: words-surface 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  :root[data-text-reveal="soft-edge"] .msg[data-streaming="1"] .words-tail { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), color-mix(in srgb, #000 38%, transparent)); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5em), color-mix(in srgb, #000 38%, transparent)); }
+  :root[data-text-reveal="fade-in"] .msg.agent.landing:not(.activity-tree-source, .activity-tree-row) { animation: msg-land var(--t-enter) var(--ease-spring), msg-fade 320ms var(--ease-out); }
+}
+@keyframes words-surface { from { opacity: 0.2; } }
+@keyframes words-rise { from { opacity: 0.12; transform: translateY(0.55em); } }
+@keyframes msg-fade { from { opacity: 0; } }
 /* messages off screen are skipped by layout (U67 / BUG-031): a long room costs what is visible, not what it holds;
    the remembered size keeps the scrollbar steady */
 .messages .msg { content-visibility: auto; contain-intrinsic-size: auto 120px; flex-shrink: 0; padding: 0 var(--shadow-room) var(--shadow-room); margin: 0 calc(-1 * var(--shadow-room)) calc(-1 * var(--shadow-room)); max-width: calc(100% + 2 * var(--shadow-room)); }
@@ -1264,6 +1282,19 @@
 .chat-conversation { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; border-bottom: var(--composer-top-border); }
 /* The frame owns the viewport size. Its scroller can bound reply layout once it is outside flex item sizing. */
 .chat-conversation > .messages { position: absolute; inset: 0; contain: size layout style; }
+/* The talk's paper lies on the frame that holds the scrolling list, and its pattern on a layer of its own over that paper,
+   under the messages, fading out towards the talk's edges: two crossing fades, so the dots vanish over the last
+   --canvas-pattern-fade of each edge and the corners fade softly (Todor, 14.12.2026, in the visual lab). The
+   layer does not scroll; the mask is drawn again only when the talk's size changes. */
+.chat-conversation { background: var(--grad-canvas); }
+.chat-conversation::before, .look-preview::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--canvas-pattern-layers);
+  --fade-x: linear-gradient(to right, transparent, #000 var(--canvas-pattern-fade), #000 calc(100% - var(--canvas-pattern-fade)), transparent);
+  --fade-y: linear-gradient(to bottom, transparent, #000 var(--canvas-pattern-fade), #000 calc(100% - var(--canvas-pattern-fade)), transparent);
+  -webkit-mask-image: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y); mask-composite: intersect;
+}
 /* the talk's edges (chat.edgeColor): under the head and over the band you write in, a line of two screen pixels with a
    soft shadow into the talk, as a reply's balloon stands on the paper; above the talk's own rows, never in a click's way */
 .chat-head::after, .chat-conversation::after { content: ""; position: absolute; left: 0; right: 0; height: calc(var(--screen-px) * 2); background: var(--chat-edge-color); pointer-events: none; z-index: 3; }
@@ -1452,7 +1483,9 @@
 /* Settings → Appearance (U125): the sample of the room first, the looks as a grid of cards, then what the
    human may fine-tune, by group (Paper, Bubbles, Ink, Marks, Shape), and the text; the rows are the
    adjust-row type, the sample is drawn from the types, so a look shows itself before it is saved */
-.look-preview { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; padding: 14px; background: var(--canvas-pattern-layers), var(--grad-canvas); border: 2px solid var(--lav-2); border-radius: var(--r-md); }
+/* the sample wears the talk's pattern as the talk does, on a layer of its own that fades towards its edges */
+.look-preview { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; padding: 14px; background: var(--grad-canvas); border: 2px solid var(--lav-2); border-radius: var(--r-md); }
+.look-preview::before { z-index: -1; border-radius: inherit; }
 .look-preview .msg { animation: none; }
 .look-preview .sample-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .look-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1462,6 +1495,9 @@
 /* five squares of 128 px to a row where the window has room for them, fewer where it has not (Todor #2649). The grid
    asks for the width of five, which the dialog (as wide as its content) takes; a narrower window takes it back */
 #pattern-dialog[data-ui="dialog"] { --dialog-box: calc(var(--dialog-wide) + 60px); }
+/* under the squares, the colour and the fade every pattern is drawn with: the page's own rows, as wide as the squares */
+#pattern-dialog .actions { display: block; padding-inline: 28px; }
+#pattern-dialog .actions > [data-ui="adjust-row"] { width: 688px; max-width: 100%; margin: 0 auto; box-sizing: border-box; padding-inline: 4px; }
 #pattern-dialog .pattern-tiles { display: grid; grid-template-columns: repeat(auto-fill, 128px); width: 688px; max-width: 100%; justify-content: center; gap: 16px 12px; padding: 4px 0 10px; }
 .look-own { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 2px; }
 .look-own .own-only { display: inline-flex; gap: 6px; }
@@ -2094,11 +2130,7 @@ html[data-calm] .bubble .text.streamed { padding-bottom: 30px; }
 .hidden-body ul { margin: 2px 0 0; padding-left: 18px; }
 .side-foot [data-ui="button"].hush .hush-face { font-size: 25px; line-height: 1; }
 @container style(--ui-scale: 0.72) {
-  .side-foot [data-ui="button"].hush .hush-face {
-    font-size: 30px;
-    -webkit-mask-image: url("/hush-face-2x.png");
-    mask-image: url("/hush-face-2x.png");
-  }
+  .side-foot [data-ui="button"].hush .hush-face { font-size: calc(24px / 0.72); }
 }
 .meta .sep { color: var(--faint); margin: 0 4px; }
 .meta.seen { color: var(--link-ink); font-weight: var(--w-bold); }
@@ -2115,7 +2147,7 @@ html[data-calm] .bubble .text.streamed { padding-bottom: 30px; }
 .composer:focus-within { box-shadow: var(--composer-focus-edge); }
 :root:not([data-look]) .composer {
   --composer-paper-shadow: 0 5px 16px -5px color-mix(in srgb, var(--ink) 20%, transparent);
-  --composer-area-edge: 0 0 0 1px var(--chat-field-rim), var(--composer-paper-shadow);
+  --composer-area-edge: 0 0 0 1px var(--composer-area-rim), var(--composer-paper-shadow);
   --composer-focus-edge: 0 0 0 var(--device-px) var(--composer-focus-ring), var(--composer-paper-shadow);
 }
 .composer .smile-btn { border: 0; background: transparent; color: var(--placeholder); padding: 0; display: grid; place-content: center; width: 28px; height: 28px; border-radius: calc(8px * var(--r-scale)); flex: none; }
