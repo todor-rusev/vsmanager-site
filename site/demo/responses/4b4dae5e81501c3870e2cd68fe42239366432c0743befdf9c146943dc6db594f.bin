@@ -1,1 +1,0 @@
-{"roomUuid":"b2b8a388-7a2c-47a9-9872-8e91b68e95cb","agents":[{"author":"demo-june","authorName":"Otto","replies":3,"measured":0,"inputTokens":null,"outputTokens":null,"cachedReadTokens":null,"cachedWriteTokens":null,"timed":0,"averageMs":null,"failedReplies":0,"toolCalls":0,"repliesWithTools":0}],"activity":[{"period":"2026-12","replies":3}],"since":0,"until":1797281870202}

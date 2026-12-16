@@ -301,6 +301,7 @@
 .rail-more-menu { position: absolute; z-index: 30; left: calc(100% + 6px); min-width: 200px; }
 .rail-toggle { position: relative; width: 44px; height: 24px; margin-top: 8px; border-radius: calc(8px * var(--r-scale)); border: 0; background: transparent; color: var(--faint); display: grid; place-content: center; padding: 0; align-self: center; }
 .rail-toggle .i { width: 16px; height: 16px; }
+:root:not([data-look]) .rail-toggle { --faint: var(--rail-ink); }
 .rail-toggle:hover { color: var(--primary); }
 .rail-foot { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 0; align-items: center; }
 /* "a newer viberoom is out" (U88): a small speech bubble over your avatar, with a tail, like the chat bubbles */
@@ -826,6 +827,8 @@
 .chat-bar { container: chat-bar / inline-size; flex: 1; min-width: 0; }
 /* One row at every width. Labels yield first; extreme widths can scroll the tools
    without clipping the working avatars or adding another row above the conversation. */
+:root:not([data-look]) .chat-toolbar { --focus-ring: var(--primary); }
+:root:not([data-look]) .chat-actions [data-ui="search-field"]:focus-within { outline-color: var(--primary); }
 .chat-toolbar { --toolbar-ink: var(--muted); --focus-ring: var(--muted); display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 3px; overflow-x: auto; scrollbar-width: thin; }
 /* the room's name before its folder, where the look shows it there (chatHead.roomName); a slash sets the folder off */
 .chat-room-name { display: var(--chat-head-room-name); flex: none; min-width: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(18px * var(--fs-scale) * var(--display-scale)); line-height: 1.2; }
@@ -1099,15 +1102,16 @@
 .product-activity[data-acp-kind="subagent"] { --vibemate-strip: 40px; }
 .product-activity[data-acp-kind="subagent"]:has(> .vibemate-card[data-open]) { --vibemate-strip: 48px; }
 .msg .vibemate-card[data-ui] {
-  --vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --vibemate-edge: var(--activity-row-vibemate-edge);
+  --activity-row-paper: var(--activity-row-vibemate-shadow);
   --vibemate-ink: color-mix(in srgb, var(--ink) 65%, var(--mint-ink));
   /* plain mint paper, no dots (Todor 30.11.2026) */
   border: 1px solid var(--vibemate-edge); border-radius: var(--bubble-corners, var(--r-md));
-  background: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  background: var(--activity-row-vibemate-bg);
   color: var(--bubble-ink); overflow: hidden; text-align: start;
 }
 .vibemate-strip { box-sizing: border-box; display: flex; align-items: center; gap: 7px; min-height: var(--vibemate-strip); padding: var(--activity-row-row-padding, 6px 12px); padding-inline-start: 8px;
-  background: color-mix(in srgb, var(--mint-ink) 10%, var(--panel)); font-size: calc(13px * var(--fs-scale)); cursor: pointer; }
+  background: var(--activity-row-vibemate-strip); font-size: calc(13px * var(--fs-scale)); cursor: pointer; }
 /* folded the card is the strip alone, a row's height (Todor, 11.12.2026); open, the strip grows and a line divides it from the work */
 .vibemate-card[data-open] > .vibemate-strip { padding-block: 8px; border-bottom: 1px solid var(--vibemate-edge); font-size: calc(14px * var(--fs-scale)); }
 .vibemate-strip > .vibemate-fold { flex: none; margin-inline-start: 2px; }
@@ -1507,6 +1511,7 @@
 .prop-look { display: flex; align-items: center; gap: 10px; }
 .prop-look [data-ui="look-card"] { width: 150px; cursor: default; }
 .adjust-group { padding: 2px 0; }
+:root:not([data-look]) .adjust-group h5 { color: var(--muted); }
 .adjust-group h5 { margin: 10px 0 2px; font-size: calc(10.5px * var(--fs-scale)); font-weight: var(--w-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 /* Settings → Presets per vibemate: a vibemate's three fields side by side under its name, each with its word above; one
    under another where the card is narrow (the card is the container the settings ask, components.css) */
@@ -2145,11 +2150,6 @@ html[data-calm] .bubble .text.streamed { padding-bottom: 30px; }
 .composer-grip:hover::after, .composer.resizing .composer-grip::after { opacity: 1; background: var(--composer-focus-ring); }
 .composer.resizing { user-select: none; }
 .composer:focus-within { box-shadow: var(--composer-focus-edge); }
-:root:not([data-look]) .composer {
-  --composer-paper-shadow: 0 5px 16px -5px color-mix(in srgb, var(--ink) 20%, transparent);
-  --composer-area-edge: 0 0 0 1px var(--composer-area-rim), var(--composer-paper-shadow);
-  --composer-focus-edge: 0 0 0 var(--device-px) var(--composer-focus-ring), var(--composer-paper-shadow);
-}
 .composer .smile-btn { border: 0; background: transparent; color: var(--placeholder); padding: 0; display: grid; place-content: center; width: 28px; height: 28px; border-radius: calc(8px * var(--r-scale)); flex: none; }
 .composer .smile-btn .i { width: 20px; height: 20px; }
 .composer .smile-btn:hover { color: var(--primary); }
@@ -3068,7 +3068,6 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 }
 #inv-agents .agent-tile { display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 6px;
   justify-items: center; padding: 10px 8px 8px; border: 1px solid var(--border); border-radius: var(--r-lg, var(--r-md)); background: var(--panel); cursor: default; }
-#inv-agents .agent-tile.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 /* A vibemate's Coding agent tiles (Todor #154): the vendor's name on up to two lines, broken between words, and under it
    the way the tile starts it, CLI or Desktop. The tiles of a row share its rows (a subgrid), so their marks stand level, a
    name stands just over its way and every way on one line; a one-line name leaves the space above it. A word longer
@@ -3092,6 +3091,13 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
    in the card. The rule stands after the ground of a card that is not installed, which it replaces (Todor, 01.12) */
 #inv-agents .agent-tile:hover { background: var(--side-menu-hover-bg); border-color: var(--lav-2); --btn-soft-bg: var(--panel); }
 #inv-agents .agent-tile:hover .at-row.on { background: var(--lav-2); }
+/* The tile names the chosen agent. The radio inside it only chooses how to run that agent. */
+#inv-agents .agent-tile.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, var(--panel));
+}
+#inv-agents .agent-tile.selected .at-row.on { background: color-mix(in srgb, var(--primary) 13%, var(--panel)); }
 /* the status: one pill, its dot in its colour (shared with the table of Agent tools) */
 :is(.agent-tile .at-status, .agent-tools .agt-status) { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
   font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-bold); background: var(--soft); color: var(--muted); align-self: center; }
@@ -3100,6 +3106,10 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 :is(.agent-tile .at-status, .agent-tools .agt-status)[data-tone="update"] { background: var(--warm); color: var(--warm-ink); }
 :is(.agent-tile .at-status, .agent-tools .agt-status)[data-tone="missing"] { background: var(--rose, var(--soft)); color: var(--rose-ink); }
 :is(.agent-tile .at-status, .agent-tools .agt-status)[data-tone="checking"] { opacity: 0.75; }
+/* Keep the warning fill for missing access. Routine states use a coloured dot and text. */
+#inv-agents .at-status:is([data-tone="ok"], [data-tone="update"]) { background: transparent; font-weight: var(--w-strong); }
+#inv-agents .at-note { color: var(--muted); font-weight: var(--w-text); }
+#inv-agents .at-in-use { font-weight: var(--w-strong); }
 /* the two ways: a row each, its radio and its name at the left, what it needs at the right; the picked one tinted */
 .agent-tile .at-rows { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 4px; width: 100%; }
 .agent-tile .at-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0;
@@ -3227,7 +3237,15 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .cn-schema-table { overflow-x: auto; }
 .cn-schema-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .cn-schema-table :is(th, td) { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--setting-control-border); }
-.cn-changes { margin: 4px 0 0; padding-left: 18px; }
+.cn-changes { display: grid; gap: 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+.cn-changes li + li { padding-top: 14px; border-top: 1px solid var(--setting-control-border); }
+.cn-changes .hint { margin: 2px 0 0; }
+.cn-changes code { overflow-wrap: anywhere; }
+.cn-changes summary { cursor: pointer; font-weight: var(--w-strong); }
+.cn-changes details, .cn-change-part { margin-top: 10px; }
+.cn-change-text { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: baseline; margin-top: 4px; }
+.cn-change-text > span { font-size: var(--fs-sm); color: var(--setting-hint-ink); }
+.cn-change-text pre { margin: 0; max-height: 260px; overflow: auto; padding: 8px 10px; border-radius: calc(8px * var(--r-scale)); background-color: var(--setting-geek-bg); color: var(--ink); font-size: var(--fs-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
 /* a server of your own: its name and address, folded out under the row that adds it */
 .cn-add { display: flex; flex-direction: column; gap: 10px; }
 .cn-add label { display: flex; flex-direction: column; gap: 4px; font-weight: var(--w-strong); font-size: calc(12.5px * var(--fs-scale)); }
@@ -3236,6 +3254,9 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .cn-add-kind { display: flex; gap: 6px; flex-wrap: wrap; }
 .cn-add .input.mono, #sd-body .cn-command { font-family: var(--mono); }
 #sd-body .cn-command { overflow-wrap: anywhere; }
+/* the project a connect card may enable: the checkbox on a line of its own, its note under it */
+#sd-body [data-ui="check-field"] { display: flex; margin-top: 14px; }
+#sd-body [data-ui="check-field"] + .field-note { margin-top: 6px; }
 .cn-about { margin-top: 14px; }
 .skill-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .skill-list li { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: var(--soft); border-radius: var(--r-md); padding: 12px 14px; min-width: 0; }

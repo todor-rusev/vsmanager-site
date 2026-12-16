@@ -144,7 +144,7 @@
   --shadow-tile: 0 4px 12px -4px rgba(28, 27, 51, 0.15);
   --shadow-pop: 0 10px 24px -10px rgba(28, 27, 51, 0.25);
   --shadow-primary: 0 8px 18px -8px rgba(93, 101, 199, 0.8);
-  --shadow-dialog: 0 30px 60px -30px rgba(50, 40, 120, 0.4);
+  --shadow-dialog: 0 3px 12px -4px rgba(50, 40, 120, 0.09), 0 18px 56px -20px rgba(50, 40, 120, 0.26);
   --shadow-1: 0 2px 0 rgba(28, 27, 51, 0.04);
   --shadow-2: 0 30px 60px -30px rgba(50, 40, 120, 0.4);
   --shadow-card: 0 2px 0 rgba(28, 27, 51, 0.04);
@@ -696,14 +696,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(28, 27, 51, 0.4);
+  --dialog-backdrop: rgba(28, 27, 51, 0.25);
   --dialog-bg: var(--card);
   --dialog-ink: #1c1b33;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #e4e6fb;
+  --dialog-border: rgba(28, 27, 51, 0.09);
   --dialog-divider: #eef0fb;
   --dialog-picture-bg: #eef0fb;
   --dialog-picture-ink: #4d53a2;
@@ -1181,6 +1181,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: 0 8px 10px -10px rgba(106, 88, 102, 0.45);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #f1f1f2;
   --activity-row-background-hover-bg: #e8e8ea;
   --activity-row-background-shadow: 0 2px 3px rgba(50, 40, 120, 0.1), 0 7px 15px -5px rgba(50, 40, 120, 0.18);
@@ -1497,7 +1501,7 @@
   --shadow-tile: 0 4px 12px -4px rgba(236, 230, 222, 0.15);
   --shadow-pop: 0 10px 24px -10px rgba(236, 230, 222, 0.25);
   --shadow-primary: 0 2px 0 rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.2);
-  --shadow-dialog: 0 30px 60px -30px rgba(0, 0, 0, 0.4);
+  --shadow-dialog: 0 3px 12px -4px rgba(0, 0, 0, 0.09), 0 18px 56px -20px rgba(0, 0, 0, 0.26);
   --shadow-1: 0 2px 0 rgba(236, 230, 222, 0.04);
   --shadow-2: 0 30px 60px -30px rgba(0, 0, 0, 0.4);
   --shadow-card: 0 2px 0 rgba(236, 230, 222, 0.04);
@@ -2049,14 +2053,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(236, 230, 222, 0.4);
+  --dialog-backdrop: rgba(7, 7, 7, 0.48);
   --dialog-bg: var(--card);
   --dialog-ink: #ece6de;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #434548;
+  --dialog-border: rgba(236, 230, 222, 0.16);
   --dialog-divider: #36383a;
   --dialog-picture-bg: #36383a;
   --dialog-picture-ink: #76c0c7;
@@ -2534,6 +2538,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #343435;
   --activity-row-background-hover-bg: #3b3c3c;
   --activity-row-background-shadow: 0 2px 3px rgba(0, 0, 0, 0.1), 0 7px 15px -5px rgba(0, 0, 0, 0.18);
@@ -2850,7 +2858,7 @@
   --shadow-tile: 0 4px 12px -4px rgba(58, 42, 36, 0.15);
   --shadow-pop: 0 10px 24px -10px rgba(58, 42, 36, 0.25);
   --shadow-primary: 0 8px 18px -8px rgba(74, 58, 51, 0.8);
-  --shadow-dialog: 0 30px 60px -30px rgba(74, 63, 42, 0.4);
+  --shadow-dialog: 0 3px 12px -4px rgba(74, 63, 42, 0.09), 0 18px 56px -20px rgba(74, 63, 42, 0.26);
   --shadow-1: 0 2px 0 rgba(58, 42, 36, 0.04);
   --shadow-2: 0 30px 60px -30px rgba(74, 63, 42, 0.4);
   --shadow-card: 0 2px 0 rgba(58, 42, 36, 0.04);
@@ -3402,14 +3410,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(58, 42, 36, 0.4);
+  --dialog-backdrop: rgba(58, 42, 36, 0.25);
   --dialog-bg: var(--card);
   --dialog-ink: #3a2a24;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #dfd5c7;
+  --dialog-border: rgba(58, 42, 36, 0.09);
   --dialog-divider: #e9e1d6;
   --dialog-picture-bg: #e9e1d6;
   --dialog-picture-ink: #46362f;
@@ -3887,6 +3895,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #f5f4f4;
   --activity-row-background-hover-bg: #edeceb;
   --activity-row-background-shadow: 0 2px 3px rgba(74, 63, 42, 0.1), 0 7px 15px -5px rgba(74, 63, 42, 0.18);
@@ -4203,7 +4215,7 @@
   --shadow-tile: 0 0 0 1px #e2e7dd;
   --shadow-pop: 0 8px 24px -12px rgba(70, 85, 75, 0.35);
   --shadow-primary: none;
-  --shadow-dialog: 0 24px 60px -28px rgba(70, 85, 75, 0.45);
+  --shadow-dialog: 0 3px 12px -4px rgba(70, 85, 75, 0.09), 0 18px 56px -20px rgba(70, 85, 75, 0.26);
   --shadow-1: 0 0 0 1px #e2e7dd;
   --shadow-2: 0 24px 60px -28px rgba(70, 85, 75, 0.45);
   --shadow-card: 0 0 0 1px #e2e7dd;
@@ -4755,14 +4767,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(43, 42, 39, 0.4);
+  --dialog-backdrop: rgba(43, 42, 39, 0.25);
   --dialog-bg: var(--card);
   --dialog-ink: #2b2a27;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #e2e7dd;
+  --dialog-border: rgba(43, 42, 39, 0.09);
   --dialog-divider: #e9ece5;
   --dialog-picture-bg: #e9ece5;
   --dialog-picture-ink: #366256;
@@ -5240,6 +5252,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #f4f4f4;
   --activity-row-background-hover-bg: #ececec;
   --activity-row-background-shadow: 0 2px 3px rgba(70, 85, 75, 0.1), 0 7px 15px -5px rgba(70, 85, 75, 0.18);
@@ -6108,14 +6124,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(80, 66, 53, 0.4);
+  --dialog-backdrop: rgba(80, 66, 53, 0.25);
   --dialog-bg: var(--card);
   --dialog-ink: #504235;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #ecdac6;
+  --dialog-border: rgba(80, 66, 53, 0.09);
   --dialog-divider: #f6e6d6;
   --dialog-picture-bg: #f6e6d6;
   --dialog-picture-ink: #b75c45;
@@ -6593,6 +6609,10 @@
   /* element: activity-row */
   --activity-row-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #f2eadf;
   --activity-row-background-hover-bg: #ece3d8;
   --activity-row-background-shadow: 0 2px 3px rgba(122, 85, 64, 0.1), 0 7px 15px -5px rgba(122, 85, 64, 0.18);
@@ -7461,14 +7481,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(215, 227, 217, 0.4);
+  --dialog-backdrop: rgba(2, 3, 3, 0.48);
   --dialog-bg: var(--card);
   --dialog-ink: #d7e3d9;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #1f2b22;
+  --dialog-border: rgba(215, 227, 217, 0.16);
   --dialog-divider: #172019;
   --dialog-picture-bg: #172019;
   --dialog-picture-ink: #64de99;
@@ -7946,6 +7966,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #191e1b;
   --activity-row-background-hover-bg: #212723;
   --activity-row-background-shadow: 0 2px 3px rgba(0, 0, 0, 0.1), 0 7px 15px -5px rgba(0, 0, 0, 0.18);
@@ -8262,7 +8286,7 @@
   --shadow-tile: none;
   --shadow-pop: 0 8px 24px -12px rgba(20, 20, 22, 0.35);
   --shadow-primary: none;
-  --shadow-dialog: 0 24px 60px -28px rgba(20, 20, 22, 0.45);
+  --shadow-dialog: 0 3px 12px -4px rgba(20, 20, 22, 0.09), 0 18px 56px -20px rgba(20, 20, 22, 0.26);
   --shadow-1: 0 0 0 1px #e4e4e8;
   --shadow-2: 0 24px 60px -28px rgba(20, 20, 22, 0.45);
   --shadow-card: 0 0 0 1px #e4e4e8;
@@ -8814,14 +8838,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(20, 20, 22, 0.4);
+  --dialog-backdrop: rgba(20, 20, 22, 0.25);
   --dialog-bg: var(--card);
   --dialog-ink: #141416;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #e4e4e8;
+  --dialog-border: rgba(20, 20, 22, 0.09);
   --dialog-divider: #f0f0f3;
   --dialog-picture-bg: #f0f0f3;
   --dialog-picture-ink: #141416;
@@ -9299,6 +9323,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #f3f3f3;
   --activity-row-background-hover-bg: #eaeaea;
   --activity-row-background-shadow: 0 2px 3px rgba(20, 20, 22, 0.1), 0 7px 15px -5px rgba(20, 20, 22, 0.18);
@@ -9615,7 +9643,7 @@
   --shadow-tile: none;
   --shadow-pop: 0 8px 24px -12px rgba(0, 0, 0, 0.35);
   --shadow-primary: none;
-  --shadow-dialog: 0 24px 60px -28px rgba(0, 0, 0, 0.45);
+  --shadow-dialog: 0 3px 12px -4px rgba(0, 0, 0, 0.09), 0 18px 56px -20px rgba(0, 0, 0, 0.26);
   --shadow-1: 0 0 0 1px #46484b;
   --shadow-2: 0 24px 60px -28px rgba(0, 0, 0, 0.45);
   --shadow-card: 0 0 0 1px #46484b;
@@ -10167,14 +10195,14 @@
   --resize-grip-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 11px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 7px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px), radial-gradient(circle at calc(100% - 11px) calc(100% - 3px), var(--resize-grip-ink) 1.3px, transparent 1.5px);
   --resize-grip-small-image: radial-gradient(circle at calc(100% - 3px) calc(100% - 9px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px), radial-gradient(circle at calc(100% - 9px) calc(100% - 3px), var(--resize-grip-ink) 1.8px, transparent 2px);
   /* element: dialog */
-  --dialog-backdrop: rgba(236, 230, 222, 0.4);
+  --dialog-backdrop: rgba(7, 7, 7, 0.48);
   --dialog-bg: var(--card);
   --dialog-ink: #ece6de;
   --dialog-radius: calc(22px * var(--r-scale));
   --dialog-pad-y: 24px;
   --dialog-pad-x: 26px;
   --dialog-shadow: var(--shadow-dialog);
-  --dialog-border: #46484b;
+  --dialog-border: rgba(236, 230, 222, 0.16);
   --dialog-divider: #3f4043;
   --dialog-picture-bg: #3f4043;
   --dialog-picture-ink: #ece6de;
@@ -10652,6 +10680,10 @@
   /* element: activity-row */
   --activity-row-shadow: var(--edge);
   --activity-row-paper: var(--bubble-shadow, none);
+  --activity-row-vibemate-bg: color-mix(in srgb, var(--mint-ink) 7%, var(--panel));
+  --activity-row-vibemate-strip: color-mix(in srgb, var(--mint-ink) 10%, var(--panel));
+  --activity-row-vibemate-edge: color-mix(in srgb, var(--mint-ink) 32%, var(--panel));
+  --activity-row-vibemate-shadow: var(--activity-row-paper);
   --activity-row-background-bg: #343435;
   --activity-row-background-hover-bg: #3b3c3c;
   --activity-row-background-shadow: 0 2px 3px rgba(0, 0, 0, 0.1), 0 7px 15px -5px rgba(0, 0, 0, 0.18);

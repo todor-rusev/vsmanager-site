@@ -698,6 +698,7 @@
 [data-ui="skeleton"][data-shape="bubble"] .face { flex: none; width: 32px; height: 32px; border-radius: calc(50% * var(--r-round)); background-color: var(--skeleton-bone); }
 [data-ui="skeleton"][data-still]::after, [data-ui="skeleton"][data-still] .card::after { content: none; }
 [data-ui="skeleton"][data-shape="bubble"] .card { position: relative; display: flex; flex-direction: column; gap: var(--skeleton-gap); flex: 1; max-width: 420px; padding: 14px 16px; overflow: hidden; border-radius: calc(6px * var(--r-scale)) calc(18px * var(--r-scale)) calc(18px * var(--r-scale)) calc(18px * var(--r-scale)); background-color: var(--bubble-bg); box-shadow: inset 0 0 0 1px var(--bubble-border); }
+:root:not([data-look]) [data-ui="skeleton"][data-shape="bubble"] .card { box-shadow: var(--bubble-shadow); }
 
 /* ---------- unseen-line: a vibemate's starting context ---------- */
 [data-ui="unseen-line"] { display: flex; align-items: var(--unseen-line-align); gap: 10px; margin: 4px 0; }
@@ -1006,6 +1007,10 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
   [data-ui="dialog-frame"] > .body { padding: 16px; }
   [data-ui="dialog-frame"] > .actions { padding: 12px 32px 12px 16px; }
 }
+@media (max-height: 680px) {
+  [data-ui="dialog-frame"] > .head { padding-block: 12px; }
+  [data-ui="dialog-frame"] > .head .lead { margin-top: 3px; }
+}
 
 /* ---------- tabs: one choice among a few, side by side on one pill (ui/tabs.js) ----------
    The strip in the look's soft paper; the chosen tab stands on the card's paper in the accent, the others rest in the
@@ -1218,7 +1223,13 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="adjust-row"] .ctl { display: inline-flex; align-items: center; gap: 8px; flex: none; }
 /* the swatch and the slider: written with the row's kind too, so they outweigh a page's rule for inputs in a form */
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"] { appearance: none; -webkit-appearance: none; width: 30px; height: 30px; min-width: 0; padding: 0; border: 2px solid var(--adjust-row-swatch-border); border-radius: calc(9px * var(--r-scale)); background: none; box-shadow: var(--input-shadow); cursor: pointer; }
+:root:not([data-look]) [data-ui="adjust-row"][data-kind="colour"] { padding-block: 5px; }
+:root:not([data-look]) [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"] {
+  width: 34px; height: 34px; border-width: var(--screen-px); border-radius: calc(8px * var(--r-scale));
+}
+:root:not([data-look]) [data-ui="adjust-row"][data-kind="colour"] .ctl .value { font-size: calc(12px * var(--fs-scale)); min-width: 7ch; }
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+:root:not([data-look]) [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"]::-moz-color-swatch { border: 0; border-radius: calc(6px * var(--r-scale)); }
 [data-ui="adjust-row"][data-kind="colour"] .ctl > input[type="color"]::-webkit-color-swatch { border: 0; border-radius: calc(6px * var(--r-scale)); }
 /* a choice: a button with a cell of the chosen pattern on the look's paper and its name; a press opens the choices. The
    cell is wide enough to show the pattern itself, several of its repeats, not one dot of it (Todor #2649) */
@@ -1532,7 +1543,7 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="side-menu-item"] .words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 [data-ui="side-menu-item"] .title { font-weight: var(--w-bold); font-size: calc(14px * var(--fs-scale)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-ui="side-menu-item"][data-state="on"] .title { color: var(--side-menu-selected-ink); }
-[data-ui="side-menu-item"] .note { color: var(--muted); font-size: calc(12px * var(--fs-scale)); font-weight: var(--w-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-ui="side-menu-item"] .note { color: var(--muted); font-size: calc(12px * var(--fs-scale)); font-weight: var(--w-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-ui="side-menu-item"] .tail { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; font-size: calc(11px * var(--fs-scale)); font-weight: var(--w-strong); color: var(--faint); }
 [data-ui="side-menu-item"] .count { background: var(--side-menu-count-bg); color: var(--side-menu-count-ink); border-radius: var(--r-pill); font-size: calc(10px * var(--fs-scale)); padding: 1px 7px; font-weight: var(--w-bold); line-height: calc(15px * var(--fs-scale)); }
 [data-ui="side-menu-item"] .live { width: 4.8px; height: 4.8px; margin: 3px; border-radius: calc(50% * var(--r-round)); background: var(--st-thinking-dot); box-shadow: 0 0 0 1.8px var(--st-thinking); animation: pulse 1.2s ease-in-out infinite; display: inline-block; flex: none; }
@@ -1553,7 +1564,7 @@ textarea[data-ui="text-area"].checklist-text, [data-ui="question-card"] .questio
 [data-ui="side-menu-item"] > .under { flex: 1 0 100%; min-width: 0; box-sizing: border-box; padding: 0 10px 8px; margin-top: -4px; }
 /* a section: a group's heading (Explore, for geeks) set in a line across the menu, a short piece before the words and
    the rest after them (Todor, 24.10: "a dividing line before Explore; let it be as for geeks"); words only, never a choice */
-[data-ui="side-menu-item"][data-kind="section"] { cursor: default; margin-top: 8px; padding: 4px 8px 2px; gap: 8px; border-radius: 0; color: var(--side-menu-section-ink); font-size: var(--fs-xs); font-weight: var(--w-bold); white-space: nowrap; }
+[data-ui="side-menu-item"][data-kind="section"] { cursor: default; margin-top: 8px; padding: 4px 8px 2px; gap: 8px; border-radius: 0; color: var(--side-menu-section-ink); font-size: var(--fs-xs); font-weight: var(--w-strong); white-space: nowrap; }
 [data-ui="side-menu-item"][data-kind="section"] > svg { width: 16px; height: 16px; flex: none; }
 /* A section's line is drawn as the rail's rules are (.rail-hr, app.css): one pixel of the screen at any scale, as a border,
    which the browser lays on whole pixels, fading out at its far ends. Two CSS pixels at the window's scale fell between the
