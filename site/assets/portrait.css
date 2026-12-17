@@ -464,3 +464,101 @@ main .eyebrow {
 }
 
 .site-arriving .turn { animation-play-state: paused }
+
+/* Homepage conversation. The portrait comparison also uses .ensemble with three fixed turns. */
+.ensemble[data-chat] {
+  display: grid;
+  aspect-ratio: auto;
+  gap: clamp(16px, 2.45vw, 36px);
+  padding-bottom: 8%;
+}
+[data-chat] .turn {
+  position: relative;
+  inset: auto;
+  max-width: 100%;
+  animation: none;
+  gap: 2.3cqw;
+}
+[data-chat] .turn:nth-child(odd) { justify-self: start; margin-left: 3cqw }
+[data-chat] .turn:nth-child(even) { justify-self: end; flex-direction: row-reverse }
+[data-chat] .t2 { --chip: #f0ebff; --chip-text: #59419a }
+@container (min-width: 421px) {
+  [data-chat] .turn.t2 { margin-left: 7cqw }
+}
+[data-chat] .t3 { --chip: #dcf6f1; --chip-text: #0c584e; margin-right: 4cqw }
+[data-chat] .t3 .portrait { transform: scaleX(-1) }
+[data-chat] .portrait { width: 15cqw; height: 15cqw; flex-shrink: 0 }
+[data-chat] .quote { display: grid; padding: 2.1cqw 3.5cqw 2.4cqw }
+[data-chat] .turn[data-phase="waiting"], [data-chat] [data-phase] .task-update,
+[data-chat] [data-phase] p { opacity: 0; pointer-events: none }
+[data-chat] .draft {
+  position: absolute;
+  left: 3.5cqw;
+  right: 3.5cqw;
+  bottom: 2.4cqw;
+  text-align: left;
+  font-size: 3.32cqw;
+  font-weight: 515;
+  line-height: 1.25;
+  letter-spacing: -.026em;
+}
+[data-chat] .draft.status { color: #5655b5; font-weight: 590 }
+[data-chat] .draft.writing::after { content: ""; border-right: 2px solid #6d68d6; margin-left: 1px }
+.task-update {
+  position: absolute;
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: .45em;
+  top: calc(100% + 1.65cqw);
+  left: 3.7cqw;
+  font-size: max(11px, 2.2cqw);
+  font-weight: 510;
+  color: #424e68;
+}
+.task-update::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + .26em);
+  bottom: 50%;
+  width: 1.5cqw;
+  height: calc(50% + 1.65cqw);
+  border: solid #969fc2;
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 1.1cqw;
+}
+.task-update svg { width: 1.14em; height: 1.14em; color: #17806c }
+.task-update strong { font-weight: 700; color: #4847ac }
+.task-update span { border-radius: .55em; padding: .15em .5em; color: #0b6554; font-weight: 660; background: #d3f5eb }
+.chat-control:not([hidden]) {
+  position: absolute;
+  bottom: .7cqw;
+  left: 1.6%;
+  padding: .55em .75em;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: max(12px, 2.12cqw);
+  color: #494c99;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chat-control:hover { background: #ffffff9e }
+@media (prefers-reduced-motion: no-preference) {
+  [data-chat] [data-phase="active"] { animation: enter-reply .27s ease-out both }
+  [data-chat] .t3:not([data-phase]) .task-update { animation: enter-reply .32s ease-out both }
+}
+@container (max-width: 420px) {
+  [data-chat] .turn:nth-child(odd), [data-chat] .t3 { margin: 0 }
+  .chat-control:not([hidden]) { left: 0 }
+  [data-chat] .portrait { width: 16.8cqw; height: 16.8cqw }
+  [data-chat] .quote p, [data-chat] .draft { font-size: max(13px, 3.95cqw) }
+  [data-chat] .by { font-size: max(10px, 3.05cqw) }
+  [data-chat] .by strong { font-size: max(12px, 3.6cqw) }
+  .task-update { left: 2.7cqw }
+}
+@media (max-width: 530px) {
+  .ensemble[data-chat] { padding-bottom: 10%; gap: 12px }
+  .scene:has([data-chat]) { padding-top: 26px; gap: 25px }
+}
