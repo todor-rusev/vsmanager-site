@@ -33,6 +33,9 @@ window.VSM_SITE_CONFIG = Object.freeze({
     // Public GitHub v1.0.15 x64 EXE, Authenticode NotSigned, checked 2026-12-15.
     // SHA-256 207dfe8a7d35b42ff8ba335f90c5a41204e729f8264a18855bea415d83ee4267.
     "1.0.15/x64": "unsigned",
+    // VS Manager v1.0.16 x64 EXE, Authenticode NotSigned, verified by the release owner.
+    // SHA-256 0af2927c016abc9f85967bbe1a1764d0a3d5024d1085c6d40e4a172f5e7c2381.
+    "1.0.16/x64": "unsigned",
   }),
   // Our Cloudflare Worker (website/worker) with public GitHub Discussions and
   // open problems; called only from the production host names.
