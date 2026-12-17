@@ -1,8 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Privacy information for the VS Manager desktop app and website."><title>Privacy | Vibe Staff Manager</title><link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/icon.png"><script src="../assets/config.js" defer></script><script type="module" src="../assets/site.js"></script></head>
-<body><header class="site-header wrap"><a class="brand" href="../"><img src="../assets/icon.png" width="42" height="42" alt=""><span>Vibe Staff Manager</span></a><nav><a class="nav-download" href="../#download">Downloads</a></nav></header><main class="wrap privacy-page"><h1>VS Manager privacy</h1>
-<nav aria-label="Privacy sections"><a href="#desktop-app">Desktop app</a> &middot; <a href="#website">Website</a></nav>
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Privacy information for the VS Manager desktop app and website.">
+  <title>Privacy · Vibe Staff Manager</title>
+  <link rel="canonical" href="https://vibestaffmanager.com/privacy/">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="preload" href="../demo/runtime/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <link rel="stylesheet" href="../assets/portrait.css">
+  <script src="../assets/config.js" defer=""></script>
+  <script src="../assets/portrait.js" defer=""></script>
+  <script type="module" src="../assets/site.js"></script>
+
+</head>
+<body>
+<a class="skip-site" href="#content">Skip to content</a>
+<header class="mast"><div class="frame bar-inner">
+  <a class="wordmark" href="../"><img width="40" height="40" alt="" src="../assets/icon.png">Vibe Staff Manager</a>
+  <nav id="nav" aria-label="Main"><a href="../">Overview</a><a href="../features/">Features</a><a href="../community/">Community</a><a href="../demo/" target="_blank" rel="noopener" data-event="demo_launch_click">Live demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></nav>
+  <a class="action compact" href="../#download" data-event="download_section">Download <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></a>
+  <button class="toggle" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main class="privacy-page frame" id="content"><p class="eyebrow">Privacy</p><h1>VS Manager privacy</h1>
+<nav aria-label="Privacy sections"><a href="#desktop-app">Desktop app</a> · <a href="#website">Website</a></nav>
 <h2 id="desktop-app">VS Manager desktop app privacy</h2>
 <p>VS Manager is a desktop application published by Todor Rusev. You can organize projects and chat with AI coding assistants on your computer. The services that receive information depend on the assistants, connections and sharing features you use.</p>
 <h3>What the app keeps on your computer</h3>
@@ -22,5 +45,10 @@
 <p>For general privacy questions, contact Todor Rusev through the <a href="https://github.com/todor-rusev/vsmanager/issues/new/choose">VS Manager support page</a>. The issue tracker is public. Keep personal information, conversation contents and credentials out of public issues.</p>
 <h2 id="website">Website privacy</h2>
 <h3>What we measure</h3><p>When website analytics is enabled, we count page visits and estimate visitors, referral origins, general device and operating-system categories, and clicks to installer links and the workflow section or interactive example. The read-only example itself does not load website analytics. We measure opening the unsigned Windows notice separately from choosing a download. A download-click event includes the chosen channel and platform, and for GitHub installers, architecture and version. We do not identify individual visitors or send project files, conversations, credentials or application data to the website analytics provider.</p><h3>Privacy controls</h3><p>The analytics integration does not set our own visitor cookies or persistent visitor identifiers. It is disabled on local previews, and is not loaded when an enabled Do Not Track or Global Privacy Control signal is exposed by the browser. General-purpose content blockers may also prevent measurement. The site's links and downloads work without analytics. Microsoft Store and the GitHub release listing remain available without JavaScript; direct installer choices use JavaScript.</p><h3>Downloads are measured separately</h3><p>Public release download totals come from GitHub's release asset counters. They can include direct links, repeated downloads and updates, and do not establish the number of people who installed or use the application. The download links take you to GitHub or Microsoft Store, which handle requests under their own privacy statements: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> and <a href="https://privacy.microsoft.com/privacystatement">Microsoft</a>.</p><h3>Community discussions</h3><p>The home page shows recent public discussions and open problem reports from the VS Manager repository on GitHub. Your browser loads them from our own service at api.vibestaffmanager.com, which reads the public data from GitHub and keeps a short-lived copy. That service does not set cookies, does not receive your GitHub account, and keeps no record of who viewed the list beyond the hosting provider's standard request handling (Cloudflare). Profile pictures of the people who wrote a topic load directly from GitHub. When you open a topic, vote or write, you do it on GitHub under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. Local and temporary review copies do not load the list.</p><h3>Posting from the site</h3><p>You can report a problem, start an idea or a question, reply to a discussion or vote for one on this website after you sign in with GitHub. Your post or vote is made on GitHub under your own account and is public. Signing in asks GitHub for permission to post to public repositories on your behalf. Our service keeps the resulting GitHub access key only inside an encrypted cookie that pages cannot read; it does not store it anywhere else and does not show it to the page. The sign-in lasts up to 30 days. Sign out from the same section at any time, and you can revoke the permission completely at <a href="https://github.com/settings/applications">github.com/settings/applications</a>. We limit how often an account can post, to keep spam out.</p><h3>Analytics provider</h3><p>Our production website is configured to use Umami Cloud, operated by Umami Software, Inc., to understand visits and download interest. The account uses the EU analytics storage region and the Hobby plan, with six months of analytics retention. Infrastructure and operational processing may occur outside the selected region. Umami uses request information, including IP addresses and browser characteristics, to estimate visitors and approximate geographic location; visitor IP addresses are not stored as fields in standard analytics records, but may be processed for infrastructure or security logs. We do not assign our own persistent visitor IDs. See <a href="https://umami.is/privacy">Umami's privacy policy</a>, <a href="https://docs.umami.is/docs/metric-definitions">metric definitions</a> and <a href="https://docs.umami.is/docs/cloud/faq">Cloud data region and retention information</a>. Local and temporary review copies do not load the tracker. </p><h3>Contact</h3><p>For general website questions, use the <a href="https://github.com/todor-rusev/vsmanager/issues/new/choose">public VS Manager issue tracker</a>. Do not include personal or confidential information in a public issue.</p>
-<a class="button primary" href="../">Back to the website</a></main></body>
-</html>
+<a class="button primary" href="../">Back to the website</a></main>
+<footer class="frame end"><div><a class="wordmark" href="../"><img width="40" height="40" alt="" src="../assets/icon.png">Vibe Staff Manager</a><p>Brilliant on their own. Exceptional together.</p></div>
+<nav aria-label="Footer"><a href="../features/">Features</a><a href="../community/">Community</a><a href="../privacy/">Privacy</a><a href="../#download" data-event="download_section">Download</a></nav>
+</footer>
+
+
+</body></html>

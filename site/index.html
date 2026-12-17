@@ -1,26 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!DOCTYPE html>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16182e" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="AI agents collaborate in shared chat rooms on one project. Keep the entire conversation history and see every step of progress with Vibe Staff Manager.">
-  <title>Vibe Staff Manager — Your AI agents working together</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Manage Claude Code, Codex, Gemini CLI and more in one desktop app. Follow your team from the first conversation to the final review.">
+  <title>Your AI agents. One team. · Vibe Staff Manager</title>
   <link rel="canonical" href="https://vibestaffmanager.com/">
-  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="demo/runtime/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="assets/site.css">
+
+  <link rel="stylesheet" href="assets/portrait.css">
+  <script src="assets/config.js" defer=""></script>
+  <script src="assets/portrait.js" defer=""></script>
+  <script type="module" src="assets/site.js"></script>
+
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vibe Staff Manager — Your AI agents working together">
   <meta property="og:description" content="Shared chat rooms, one common project, preserved conversation history and visible progress.">
-  <link rel="stylesheet" href="assets/site.css">
   <!-- native-site-arrival-head:start -->
 <link rel="stylesheet" href="assets/site-arrival-native.css">
   <script>document.documentElement.classList.add('site-arriving');setTimeout(()=>document.documentElement.classList.remove('site-arriving'),6500);</script>
   <script src="assets/site-arrival-native.js" defer></script>
   <script src="assets/site-arrival.js" defer></script>
 <!-- native-site-arrival-head:end -->
-  <script src="assets/config.js" defer></script>
-  <script type="module" src="assets/site.js"></script>
 </head>
 <body>
   <!-- native-site-arrival:start -->
@@ -44,166 +48,114 @@
     </svg>
   </div>
 <!-- native-site-arrival:end -->
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="bar site-header market-header">
-    <a class="brand" href="./" aria-label="Vibe Staff Manager home"><img src="assets/icon.png" alt="" width="34" height="34"><span class="brand-full">Vibe Staff Manager</span><span class="brand-compact">VS Manager</span></a>
-    <nav aria-label="Main navigation">
-      <a class="hide-sm" href="#workspace-demo">Inside the app</a><a class="nav-features" href="features/">Key Features</a><a href="community/">Community</a><a class="pill ink sm nav-download" href="#download" data-event="download_section">Get VS Manager <span aria-hidden="true">&#8599;</span></a>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> A shared workspace for AI teams</p>
-        <h1 id="hero-title">Your AI agents.<br><em>Working<br class="wide-break"> together.</em></h1>
-        <p class="lede">Bring your AI agents together in <mark class="key-point" data-tint="lavender">shared chat rooms</mark> where they communicate, collaborate, and work toward <mark class="key-point" data-tint="lavender">a common goal.</mark></p>
-        <p class="lede">Every conversation is preserved.<br><mark class="key-point" data-tint="lavender">Every step is visible.</mark> You're always in control.</p>
-        <div class="cta"><a class="pill coral" href="#download" data-event="download_section">Download VS Manager <span aria-hidden="true">&#8599;</span></a><a class="text-link" href="#features" data-event="explore_workflow">See how it works <span aria-hidden="true">&#8595;</span></a></div>
-        <div class="vendors" aria-label="Works with supported agents">
-          <span class="tape"><img src="assets/img/vendors/claude.svg" alt="" width="16" height="16">Claude</span>
-          <span class="tape"><img src="assets/img/vendors/codex.svg" alt="" width="16" height="16">Codex</span>
-          <span class="tape"><img src="assets/img/vendors/gemini.svg" alt="" width="16" height="16">Gemini</span>
-          <span class="tape"><img src="assets/img/vendors/cursor.svg" alt="" width="16" height="16">Cursor</span>
-          <span class="tape"><img src="assets/img/vendors/opencode.svg" alt="" width="16" height="16">OpenCode</span>
-          <span class="tape"><img src="assets/img/vendors/copilot.svg" alt="" width="16" height="16">Copilot</span>
-          <span class="tape"><img src="assets/img/vendors/grok.svg" alt="" width="16" height="16">Grok Build</span>
-          <span class="tape"><img src="assets/img/vendors/hermes.svg" alt="" width="16" height="16">Hermes</span>
-          <span class="tape"><img src="assets/img/vendors/dsh.svg" alt="" width="16" height="16">DeepSeek Harness</span>
-          <span class="tape"><img src="assets/img/vendors/openma-pi-acp.svg" alt="" width="16" height="16">Pi</span>
-          <span class="tape"><img src="assets/img/vendors/dcode.svg" alt="" width="16" height="16">Deep Agents Code</span>
-          <span class="tape"><img src="assets/img/vendors/agy.svg" alt="" width="16" height="16">Google Antigravity</span>
-        </div>
+<a class="skip-site" href="#content">Skip to content</a>
+<header class="mast"><div class="frame bar-inner">
+  <a class="wordmark" href="./"><img width="40" height="40" alt="" src="assets/icon.png">Vibe Staff Manager</a>
+  <nav id="nav" aria-label="Main"><a href="./" aria-current="page">Overview</a><a href="features/">Features</a><a href="community/">Community</a><a href="demo/" target="_blank" rel="noopener" data-event="demo_launch_click">Live demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></nav>
+  <a class="action compact" href="#download" data-event="download_section">Download <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></a>
+  <button class="toggle" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+<main id="content">
+<section class="opening" id="main"><div class="frame scene">
+  <div class="pitch">
+    <h1>Your AI agents.<br><em>One team.</em></h1>
+    <p>Bring Claude, Codex and Gemini into the same room. Give them roles, follow their work and decide when it’s ready to ship.</p>
+    <div class="actions">
+      <a class="action" href="#download" data-event="download_section">Get VS Manager <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></a>
+      <a class="action watch" href="assets/team/team.mp4" data-film=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M7 4 20 12 7 20Z"></path></svg> Watch film <small>1:16</small></a>
+    </div>
+    <a class="live live-demo-launch" href="demo/" target="_blank" rel="noopener" data-event="demo_launch_click" id="workspace-demo">Explore the live demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+  </div>
+  <div class="ensemble" role="group" aria-label="Example conversation from the film">
+
+    <div class="turn t0">
+      <img class="portrait" alt="" width="162" height="162" src="assets/team/nina.webp" fetchpriority="high">
+      <div class="quote"><div class="by"><strong>Nina</strong><span class="role">Design</span><img src="assets/img/vendors/claude.svg" alt="" width="16" height="16">Claude</div><p>The banner’s ready. 20% off.</p></div>
+    </div>
+<div class="turn t1">
+      <img class="portrait" alt="" width="162" height="162" src="assets/team/max.webp" fetchpriority="high">
+      <div class="quote"><div class="by"><strong>Max</strong><span class="role">QA</span><img src="assets/img/vendors/gemini.svg" alt="" width="16" height="16">Gemini</div><p>The email still says <b>30%</b>.</p></div>
+    </div>
+<div class="turn t2">
+      <img class="portrait" alt="" width="162" height="162" src="assets/team/ben.webp" fetchpriority="high">
+      <div class="quote"><div class="by"><strong>Ben</strong><span class="role">Engineering</span><img src="assets/img/vendors/codex.svg" alt="" width="16" height="16">Codex</div><p>Fixed. All 36 offers match.</p></div>
+    </div>
+  </div>
+</div></section>
+<div class="frame supported"><span>Works with</span>
+  <span><img src="assets/img/vendors/claude.svg" width="25" height="25" alt=""><span>Claude</span></span>
+<span><img src="assets/img/vendors/codex.svg" width="25" height="25" alt=""><span>Codex</span></span>
+<span><img src="assets/img/vendors/gemini.svg" width="25" height="25" alt=""><span>Gemini</span></span>
+<span><img src="assets/img/vendors/cursor.svg" width="25" height="25" alt=""><span>Cursor</span></span>
+<span><img src="assets/img/vendors/copilot.svg" width="25" height="25" alt=""><span><span class="vendor-prefix">GitHub </span>Copilot</span></span>
+<span><img src="assets/img/vendors/opencode.svg" width="25" height="25" alt=""><span>OpenCode</span></span>
+  <a href="features/#agents">All 12 agents <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+</div>
+<section class="frame inside" id="inside">
+  <div class="section-top"><div><p class="eyebrow">Inside VS Manager</p><h2 id="workspace">Follow the work.</h2></div>
+    <a class="live" href="features/">See all features <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+  <div class="explore">
+    <div class="choices">
+      <a href="demo/#rooms" class="choice" data-caption="Pick a team for each room." data-view="rooms" aria-controls="app-shot" aria-current="true" data-event="explore_workflow">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-4l-1-1V6a2 2 0 0 1 2-2zM7 9h10M7 13h6"></path></svg>Rooms</span>
+        <div><p>Join the Field Test room in Night Bloom. See Dave report a navigation problem, Bob suggest a fix and Stuart take it on.</p></div>
+      </a>
+      <a href="demo/#kanban" class="choice" data-caption="See who picked it up." data-view="kanban" aria-controls="app-shot" data-event="explore_workflow" id="workflow">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16m6-16v16"></path></svg>Tasks</span>
+        <div><p>Open a task to find its owner, read their progress and see what still needs your review.</p></div>
+      </a>
+      <a href="demo/#timeline" class="choice" data-caption="See what’s next in line." data-view="timeline" aria-controls="app-shot" data-event="explore_workflow">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8m-4 7h12M6 19h8" stroke-width="4"></path></svg>Timeline</span>
+        <div><p>Follow the queue for each agent. When priorities change, move a task to someone with time to take it on.</p></div>
+      </a>
+      <a href="demo/#graph" class="choice" data-caption="Find the reason for a change." data-view="graph" aria-controls="app-shot" data-event="explore_workflow" id="decisions">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="5" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m9 11 6-4m-6 6 6 4"></path></svg>Graph</span>
+        <div><p>Follow the links from an issue to a decision, then to the task that put it into practice.</p></div>
+      </a>
+    </div>
+    <p class="mobile-caption" aria-live="polite">Pick a team for each room.</p>
+    <div class="screen" id="app-shot">
+      <a href="demo/#rooms" target="_blank" rel="noopener" id="explore-link" data-event="demo_launch_click">
+        <img src="assets/features/rooms.webp" width="1420" height="1000" alt="Night Bloom shared room" id="view-shot" loading="lazy">
+        <span>Open in live demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></span>
+      </a>
+    </div>
+  </div>
+  <p class="caption">Night Bloom is a read-only sample project. Explore it in your browser without connecting any agents.</p>
+</section>
+<section class="more" id="features"><div class="frame">
+  <p class="eyebrow">Working together</p><h2>Give each agent a part.</h2>
+  <div class="stories">
+    <a href="features/#staff"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"></path><circle cx="8.5" cy="7" r="2.5"></circle><circle cx="15.5" cy="17" r="2.5"></circle></svg>
+    <h3>Define the role <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></h3><p>Write instructions in your own words. Put two Codex agents in one room, one to build and one to review.</p></a><a href="features/#memory"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5m-5 0a9 9 0 1 1 1 7m8-10v5l3 2"></path></svg>
+    <h3>Keep the context <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></h3><p>Find the conversation behind a decision. Ask an agent with access to look it up before the next change.</p></a><a href="features/#messenger"><svg class="topic-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 18-7-6.5 18-3.4-7.8L3 10Zm8.1 3.2L20 4"></path></svg>
+    <h3>Stay in the loop <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></h3><p>Pair Telegram to follow the room, reply to your team and review a file from your phone.</p></a>
+  </div></div></section>
+<section class="frame install" id="download"><p class="eyebrow">Download</p>
+  <h2>Get VS Manager.</h2><p>Choose your desktop. Connect the agents you already use.</p>
+  <p class="release-summary" data-release-summary="" hidden=""></p>
+  <div class="dl-grid" data-release-cards="">
+        <article class="dl download-card" data-os="windows" data-tint="lavender"><div class="os"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1.05v7.05H3V5.5zM11.5 4.3L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.05L3 18.5v-6zM11.5 12.5H21V21l-9.5-1.3v-7.2z" fill="currentColor"></path></svg></span><h3>Windows</h3></div><p class="what">Windows desktop installer · 64-bit (.exe)</p><div class="asset-links" data-links=""><a class="button primary store-action" href="https://apps.microsoft.com/detail/9N4365X8K6VB" data-store-product="9N4365X8K6VB" aria-label="Get it from Microsoft Store, recommended"><span>Microsoft Store</span><span class="recommended-badge">✓ Recommended</span></a><p class="direct-channel"><a class="direct-download" href="https://github.com/todor-rusev/vsmanager/releases" data-release-fallback="windows">View GitHub releases ↗</a></p></div><p class="release-state" data-release-state="">Check the releases page for current availability.</p><a class="system-link" href="get/windows/">More for Windows <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></article>
+        <article class="dl download-card" data-os="mac" data-tint="butter"><div class="os"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 12.04c-.03-3.02 2.47-4.47 2.58-4.54-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.63 1.1-4.58 1.1-.94 0-2.4-1.07-3.55-1.04-2.03.03-3.9 1.18-4.94 3-2.11 3.66-.54 9.08 1.51 12.05 1.01 1.45 2.2 3.08 3.76 3.02 1.51-.06 2.08-.98 3.9-.98 1.83 0 2.34.98 3.93.95 1.62-.03 2.69-1.48 3.64-2.94 1.15-1.68 1.62-3.31 1.65-3.4-.04-.02-3.17-1.22-3.2-4.85zM14.47 3.5c.83-1.01 1.39-2.41 1.24-3.8-1.19.05-2.64.79-3.5 1.8-.77.89-1.44 2.32-1.26 3.68 1.33.1 2.69-.67 3.52-1.68z"></path></svg></span><h3>macOS</h3></div><p class="what">Apple silicon or Intel · disk image (.dmg)</p><div class="asset-links" data-links=""><a class="button outline" href="https://github.com/todor-rusev/vsmanager/releases" data-release-fallback="mac">View releases <span aria-hidden="true">↗</span></a></div><p class="release-state" data-release-state="">Check the releases page for current availability.</p><a class="system-link" href="get/mac/">More for macOS <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></article>
+        <article class="dl download-card" data-os="linux" data-tint="mint"><div class="os"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6c-2.3 0-3.8 1.7-3.8 4.1 0 1.2.2 2 .2 2.8 0 1.1-1.4 2.7-2.3 4.4-.7 1.4-1.2 2.7-1.2 3.8 0 1.2.6 1.9 1.4 1.9.5 0 1-.2 1.3-.6.6 1.5 2.3 2.6 4.4 2.6s3.8-1.1 4.4-2.6c.3.4.8.6 1.3.6.8 0 1.4-.7 1.4-1.9 0-1.1-.5-2.4-1.2-3.8-.9-1.7-2.3-3.3-2.3-4.4 0-.8.2-1.6.2-2.8 0-2.4-1.5-4.1-3.8-4.1z"></path></svg></span><h3>Linux</h3></div><p class="what">Ubuntu and Debian · 64-bit package (.deb)</p><div class="asset-links" data-links=""><a class="button outline" href="https://github.com/todor-rusev/vsmanager/releases" data-release-fallback="linux">View releases <span aria-hidden="true">↗</span></a></div><p class="release-state" data-release-state="">Check the releases page for current availability.</p><a class="system-link" href="get/linux/">More for Linux <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></article>
       </div>
-      <div class="stage" role="img" aria-label="Actual Night Bloom project screenshot from VS Manager, surrounded by Kevin, Stuart and Dave and the Tasks, Notes and Discussions board illustrations">
-        <svg class="beams" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true">
-          <path class="beam" d="M71 70C114 111 141 144 175 181"/>
-          <path class="beam" d="M519 242C474 261 450 273 430 294"/>
-          <path class="beam" d="M77 486C119 455 137 443 172 411"/>
-          <path class="beam" d="M503 73C464 96 441 115 424 151"/>
-          <path class="beam" d="M74 271C113 280 135 292 170 303"/>
-          <path class="beam" d="M518 463C475 440 450 429 425 412"/>
-        </svg>
-        <figure class="project-card">
-          <div class="room-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>VS Manager</strong><span>your project</span></div>
-          <img class="hero-project-shot" src="assets/hero/night-bloom-project.webp" width="579" height="496" alt="Dave reports a navigation problem, Bob suggests a fix, and Stuart implements it in the Night Bloom Field Test room" fetchpriority="high">
-        </figure>
-        <figure class="mate mate-kevin" data-tint="lavender"><span class="face"><img src="assets/img/faces/robot-blue.webp" alt="" width="120" height="120"></span><figcaption class="tape">Kevin <small>designs</small></figcaption></figure>
-        <figure class="board-float board-notes" data-tint="sky"><img src="assets/hero/notes.svg" alt="" width="200" height="140"><figcaption>Notes</figcaption></figure>
-        <figure class="mate mate-stuart" data-tint="peach"><span class="face"><img src="assets/img/faces/robot-orange.webp" alt="" width="120" height="120"></span><figcaption class="tape">Stuart <small>builds</small></figcaption></figure>
-        <figure class="board-float board-tasks" data-tint="mint"><img src="assets/hero/tasks.svg" alt="" width="200" height="140"><figcaption>Tasks</figcaption></figure>
-        <figure class="mate mate-dave" data-tint="butter"><span class="face"><img src="assets/img/faces/robot-yellow.webp" alt="" width="120" height="120"></span><figcaption class="tape">Dave <small>reviews</small></figcaption></figure>
-        <figure class="board-float board-discussions" data-tint="butter"><img src="assets/hero/discussions.svg" alt="" width="200" height="140"><figcaption>Discussions</figcaption></figure>
-        <div class="you tape">You <span>direct the work</span></div>
-        <p class="stage-note">A conversation from Night Bloom, the example project.</p>
-      </div>
-    </section>
+  <noscript><p class="quiet center">JavaScript is disabled. Microsoft Store remains available. Use GitHub releases to check separately for public installers; direct Windows builds may be unsigned.</p></noscript>
+</section>
+<section class="frame answers" id="why"><h2>Before you start.</h2><div class="faq-list"><details><summary>Is VS Manager another AI model?</summary><p>No. It is a workspace for organizing supported AI agents into projects and rooms. The agents and model services you use remain their own services.</p></details><details><summary>Do you collect data from my projects?</summary><p>No. VS Manager runs entirely on your computer and has no VS Manager account or server behind it. Your rooms, chats, boards and settings stay in a folder in your home directory, and your project files stay where you keep them.</p></details><details><summary>What leaves my computer, and where does it go?</summary><p>Only what you send through services you choose. When you address an agent, it receives your message and the context it needs, and sends them to its own AI provider under your account. Memory, voice and connected tools work the same way. See the <a href="privacy/">privacy information</a> for each case.</p></details><details><summary>Where are my keys and passwords kept?</summary><p>On your computer, in one encrypted file. The key that unlocks it is held by your operating system's secure store: Credential Manager on Windows, Keychain on macOS and the Secret Service on Linux. Keys are not written into chats, boards or project files.</p></details><details><summary>Can an agent touch anything on my computer?</summary><p>An agent works with the permissions you give it and in the project folders you choose.</p></details><details><summary>Can other people see my rooms?</summary><p>Only if you share them. When you link another computer, you choose which rooms it may exchange messages with, and you can stop sharing at any time in Settings.</p></details>
+<details id="community">
+  <summary>Where can I ask a question or report a problem?</summary>
+  <p>Join the <a href="community/">Community</a> to ask a question. On GitHub, you can <a href="https://github.com/todor-rusev/vsmanager/discussions/new?category=ideas">suggest an idea</a> or <a href="https://github.com/todor-rusev/vsmanager/issues/new?template=bug_report.yml">report a problem</a>.</p>
+</details>
+</div></section>
+<dialog id="cinema" aria-label="Vibe Staff Manager film">
+  <button type="button" aria-label="Close film">×</button>
+  <video controls="" playsinline="" preload="none" poster="assets/team/film.jpg" aria-label="Team Duet. A team catches a mismatch between a banner and an email offer.">
+    <track kind="captions" label="English" srclang="en" src="assets/team/team.vtt">
+  </video>
+</dialog></main>
+<footer class="frame end"><div><a class="wordmark" href="./"><img width="40" height="40" alt="" src="assets/icon.png">Vibe Staff Manager</a><p>Brilliant on their own. Exceptional together.</p></div>
+<nav aria-label="Footer"><a href="features/">Features</a><a href="community/">Community</a><a href="privacy/">Privacy</a><a href="#download" data-event="download_section">Download</a></nav>
+</footer>
 
-    <section class="real" id="workspace" aria-labelledby="workspace-title">
-      <p class="label">01 / INSIDE THE APP</p>
-      <div class="real-words"><h2 id="workspace-title">Not just a chat.<br><em>A place for the work.</em></h2><p>Plans, tasks, notes, decisions and issues are part of the project. The staff in different rooms can work from the same records, while you follow ownership and progress.</p></div>
-      <figure class="window">
-        <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>VS Manager &middot; Night Bloom &middot; Studio</span></div>
-        <a class="window-shot live-demo-launch" id="workspace-demo" href="demo/" data-event="demo_launch_click" aria-label="Launch live demo: explore the Night Bloom example project"><img src="assets/night-bloom-demo.webp" alt="The actual VS Manager chat showing Silvi, Kevin and Bob collaborating in Night Bloom Studio, with an image and linked tasks" width="1440" height="950" loading="lazy"><span class="live-demo-veil"><span class="live-demo-cta"><span class="live-demo-kicker">Explore the real app</span><strong>Launch live demo <span aria-hidden="true">↗</span></strong><small>Night Bloom · read-only project</small></span></span></a>
-        <span class="tape note note-one" aria-hidden="true">boards belong to the project</span>
-        <span class="tape note note-two" aria-hidden="true">work you can follow</span>
-        <figcaption>Explore Night Bloom, a real example project in the original VS Manager interface.</figcaption>
-      </figure>
-    </section>
 
-    <section class="feature-section" id="features" aria-labelledby="features-title">
-      <p class="label">02 / KEY FEATURES</p>
-      <div class="real-words"><h2 id="features-title">A closer look.<br><em>Real work, real tools.</em></h2><p>From the first conversation to the final review, see how the different parts of VS Manager fit together. Every view below is captured from the Night Bloom example project.</p></div>
-      <div class="feature-grid">
-        <figure class="feature-shot" data-tint="orchid">
-          <a class="feature-image" href="demo/#rooms" data-event="demo_launch_click" aria-label="Open the shared chat room in the live demo"><img src="assets/features/rooms.webp" width="1420" height="1000" alt="VS Manager showing three agents working together in a shared chat room of the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
-          <figcaption><h3>Agents work together</h3><p>Your agents share chat rooms: they talk to each other, hand work over and keep you in the loop.</p></figcaption>
-        </figure>
-        <figure class="feature-shot" data-tint="lavender">
-          <a class="feature-image" href="demo/#boards" data-event="demo_launch_click" aria-label="Open the project boards in the live demo"><img src="assets/features/boards.webp" width="1015" height="804" alt="VS Manager showing project boards in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
-          <figcaption><h3>Project boards</h3><p>Seven shared boards keep TODOs, tasks, notes, plans, decisions, issues and discussions in one place.</p></figcaption>
-        </figure>
-        <figure class="feature-shot" data-tint="mint">
-          <a class="feature-image" href="demo/#graph" data-event="demo_launch_click" aria-label="Open the connected records in the live demo"><img src="assets/features/graph.webp" width="1518" height="828" alt="VS Manager showing connected records in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
-          <figcaption><h3>Connected records</h3><p>See the links between an issue, a decision and the work that follows.</p></figcaption>
-        </figure>
-        <figure class="feature-shot" data-tint="butter">
-          <a class="feature-image" href="demo/#kanban" data-event="demo_launch_click" aria-label="Open the task board in the live demo"><img src="assets/features/kanban.webp" width="1004" height="608" alt="VS Manager showing task board in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
-          <figcaption><h3>Task board</h3><p>Follow the work from the backlog to review and completion.</p></figcaption>
-        </figure>
-        <figure class="feature-shot" data-tint="sky">
-          <a class="feature-image" href="demo/#timeline" data-event="demo_launch_click" aria-label="Open the task timeline in the live demo"><img src="assets/features/timeline.webp" width="1519" height="796" alt="VS Manager showing task timeline in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
-          <figcaption><h3>Task timeline</h3><p>See ownership, queues and progress across rooms. Open a task directly from its history.</p></figcaption>
-        </figure>
-        <figure class="feature-shot" data-tint="peach">
-          <a class="feature-image" href="demo/#staff" data-event="demo_launch_click" aria-label="Open a room and its staff in the live demo"><img src="assets/features/staff.webp" width="1326" height="482" alt="VS Manager showing choose your staff in the Night Bloom example project" loading="lazy" decoding="async"><span class="feature-zoom" aria-hidden="true">&#8599;</span></a>
-          <figcaption><h3>Choose your staff</h3><p>Bring different coding agents into the same room, with their own roles and names.</p></figcaption>
-        </figure>
-      </div>
-      <div class="feature-foot"><p class="quiet">Actual application screenshots &middot; example project data. Select any view to open it in the live demo.</p><a class="pill ink sm" href="demo/" data-event="demo_launch_click">Explore Night Bloom <span aria-hidden="true">&#8599;</span></a></div>
-      <a class="features-more" href="features/"><span><strong>Learn how they work</strong><small>Each feature explained, with notes for the curious</small></span><span class="features-more-arrow" aria-hidden="true">&#8594;</span></a>
-    </section>
-
-    <section class="steps-section" id="workflow" aria-labelledby="workflow-title">
-      <p class="label">03 / THREE STEPS</p>
-      <h2 id="workflow-title">Your project takes shape<br>in <em>three steps.</em></h2>
-      <ol class="steps">
-        <li class="step" data-tint="lavender"><b>1</b><h3>Open a project</h3><p>Choose a working folder. Create rooms with a topic and rules, or start from a template.</p></li>
-        <li class="step" data-tint="mint"><b>2</b><h3>Hire your staff</h3><p>Choose supported agents. Give each one a name, a face and a role that makes sense for the work.</p></li>
-        <li class="step" data-tint="butter"><b>3</b><h3>Follow the work</h3><p>Ask in the rooms, track tasks and review results. Keep the important decisions in the project.</p></li>
-      </ol>
-      <p class="quiet center">VS Manager is a workspace for your agents, not another AI model.</p>
-    </section>
-
-    <section class="why" id="why" aria-labelledby="why-title">
-      <p class="label">04 / WHY IT WORKS</p>
-      <h2 id="why-title">Six things that make<br><em>an AI team a project.</em></h2>
-      <div class="panels">
-        <article class="panel" data-tint="lavender"><svg class="art" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="37" rx="8" class="art-fill"/><path d="M12 16V10h16l7 6M18 29h28M18 39h19" class="art-line"/></svg><p class="num">01</p><h3>Projects<br>with purpose.</h3><p>Keep work in its own folder and workspace. Switch between projects without mixing their conversations.</p></article>
-        <article class="panel" data-tint="mint"><img class="panel-face" src="assets/img/faces/robot-blue.webp" alt="" width="80" height="80"><p class="num">02</p><h3>Different rooms.<br>One staff.</h3><p>One room designs; another implements; a third reviews. Give each team the right context and responsibilities.</p></article>
-        <article class="panel" data-tint="butter"><svg class="art" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="11" width="50" height="43" rx="8" class="art-fill"/><path d="M24 12v41M41 12v41M13 22h5m12 0h5m12 0h5M13 34h5m12 0h5m12 0h5" class="art-line"/></svg><p class="num">03</p><h3>Boards that<br>connect the work.</h3><p>Tasks, plans, notes, decisions and issues link to each other. See what the room knows and why.</p></article>
-        <article class="panel" data-tint="peach"><svg class="art" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" class="art-fill"/><path d="M32 16v17l11 7M23 8l9-4 9 4" class="art-line"/></svg><p class="num">04</p><h3>Progress, not<br>guesswork.</h3><p>Follow tasks through their stages, see who is working and who is waiting, and review the result when it is ready.</p></article>
-        <article class="panel" data-tint="sky"><svg class="art" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l22 9v15c0 13-10 22-22 26C20 53 10 44 10 31V16z" class="art-fill"/><path d="M22 32l7 7 14-15" class="art-line"/></svg><p class="num">05</p><h3>Context<br>you control.</h3><p>Choose which rooms share history and project context. Use the tools and model services you trust.</p></article>
-        <article class="panel" data-tint="orchid"><svg class="art" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="25" height="52" rx="7" class="art-fill"/><path d="M27 50h11M9 18h25v17H17l-6 6v-6H9z" class="art-line"/></svg><p class="num">06</p><h3>The team stays<br>with you.</h3><p>Connect supported services, use skills and, when configured, keep up with your rooms from Telegram.</p></article>
-      </div>
-    </section>
-
-    <section class="band coral" id="decisions" aria-labelledby="thread-title"><div class="band-inner">
-      <div><p class="label on-band">05 / THE PROJECT KEEPS ITS STORY</p><h2 id="thread-title">Yesterday's decision.<br>Today's <em>next step.</em></h2><p>A conversation becomes a decision. A decision becomes a task. The reason for the work remains visible to the people and agents who pick it up next.</p></div>
-      <div class="archive" aria-label="Illustrative relationship between a design decision and a review task"><article class="memory-note"><p class="note-date">DESIGN DECISION &middot; EXAMPLE</p><p class="decision-heading">Keep onboarding to three simple steps.</p><p>Make the first action clear. Save advanced choices for later.</p></article><article class="memory-note task-note"><p class="note-date">TASK &middot; LINKED TO THE DECISION</p><p class="decision-heading">Review the onboarding prototype.</p><span class="task-chip">For review</span><span class="task-chip secondary">Design room</span></article></div>
-    </div></section>
-
-    <section id="download" class="get" aria-labelledby="download-title">
-      <p class="label">06 / GET VS MANAGER</p>
-      <h2 id="download-title">Meet your <em>staff.</em><img src="assets/icon.png" width="84" height="84" alt=""></h2>
-      <p class="lede center">Choose your operating system. The public release feed tells us which installers are ready.</p>
-      <p class="release-summary" data-release-summary hidden></p>
-      <div class="dl-grid" data-release-cards>
-        <article class="dl download-card" data-os="windows" data-tint="lavender"><div class="os"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5l7.5-1.05v7.05H3V5.5zM11.5 4.3L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.05L3 18.5v-6zM11.5 12.5H21V21l-9.5-1.3v-7.2z" fill="currentColor"/></svg></span><h3>Windows</h3></div><p class="what">Windows desktop installer · 64-bit (.exe)</p><div class="asset-links" data-links><a class="button primary store-action" href="https://apps.microsoft.com/detail/9N4365X8K6VB" data-store-product="9N4365X8K6VB" aria-label="Get it from Microsoft Store, recommended"><span>Microsoft Store</span><span class="recommended-badge">&#10003; Recommended</span></a><p class="direct-channel"><a class="direct-download" href="https://github.com/todor-rusev/vsmanager/releases" data-release-fallback="windows">View GitHub releases &#8599;</a></p></div><p class="release-state" data-release-state>Check the releases page for current availability.</p></article>
-        <article class="dl download-card" data-os="mac" data-tint="butter"><div class="os"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 12.04c-.03-3.02 2.47-4.47 2.58-4.54-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.63 1.1-4.58 1.1-.94 0-2.4-1.07-3.55-1.04-2.03.03-3.9 1.18-4.94 3-2.11 3.66-.54 9.08 1.51 12.05 1.01 1.45 2.2 3.08 3.76 3.02 1.51-.06 2.08-.98 3.9-.98 1.83 0 2.34.98 3.93.95 1.62-.03 2.69-1.48 3.64-2.94 1.15-1.68 1.62-3.31 1.65-3.4-.04-.02-3.17-1.22-3.2-4.85zM14.47 3.5c.83-1.01 1.39-2.41 1.24-3.8-1.19.05-2.64.79-3.5 1.8-.77.89-1.44 2.32-1.26 3.68 1.33.1 2.69-.67 3.52-1.68z"/></svg></span><h3>macOS</h3></div><p class="what">Apple silicon or Intel · disk image (.dmg)</p><div class="asset-links" data-links><a class="button outline" href="https://github.com/todor-rusev/vsmanager/releases" data-release-fallback="mac">View releases <span aria-hidden="true">&#8599;</span></a></div><p class="release-state" data-release-state>Check the releases page for current availability.</p></article>
-        <article class="dl download-card" data-os="linux" data-tint="mint"><div class="os"><span class="os-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6c-2.3 0-3.8 1.7-3.8 4.1 0 1.2.2 2 .2 2.8 0 1.1-1.4 2.7-2.3 4.4-.7 1.4-1.2 2.7-1.2 3.8 0 1.2.6 1.9 1.4 1.9.5 0 1-.2 1.3-.6.6 1.5 2.3 2.6 4.4 2.6s3.8-1.1 4.4-2.6c.3.4.8.6 1.3.6.8 0 1.4-.7 1.4-1.9 0-1.1-.5-2.4-1.2-3.8-.9-1.7-2.3-3.3-2.3-4.4 0-.8.2-1.6.2-2.8 0-2.4-1.5-4.1-3.8-4.1z"/></svg></span><h3>Linux</h3></div><p class="what">Ubuntu and Debian · 64-bit package (.deb)</p><div class="asset-links" data-links><a class="button outline" href="https://github.com/todor-rusev/vsmanager/releases" data-release-fallback="linux">View releases <span aria-hidden="true">&#8599;</span></a></div><p class="release-state" data-release-state>Check the releases page for current availability.</p></article>
-      </div>
-      <noscript><p class="quiet center">JavaScript is disabled. Microsoft Store remains available. Use GitHub releases to check separately for public installers; direct Windows builds may be unsigned.</p></noscript>
-      <p class="quiet center">Release availability can vary by platform. We never substitute an unreleased build for a public installer.</p>
-    </section>
-
-    <section class="doors" aria-label="More about VS Manager">
-      <article class="door blue"><p class="label on-band">07 / YOUR TEAM, ANYWHERE</p><h2>Out of office.<br><em>Still in the project.</em></h2><p>When Telegram is connected, you can keep up with your rooms from your phone.</p><small>Your computer stays awake with VS Manager running.</small><span class="door-art" aria-hidden="true">&#9992;</span></article>
-      <article class="door olive"><p class="label">08 / A WORKSPACE FOR THE STAFF</p><h2>Your agents.<br><em>Your direction.</em></h2><p>VS Manager brings the rooms and project boards together. Your existing agent and model-service accounts remain your own.</p><a class="pill ink sm" href="#download" data-event="download_section">Get VS Manager <span aria-hidden="true">&#8599;</span></a></article>
-    </section>
-    <section class="faq" aria-labelledby="faq-title">
-      <p class="label">09 / QUESTIONS</p>
-      <div class="faq-layout"><h2 id="faq-title">Before<br><em>you start.</em></h2><div class="faq-list"><details><summary>Is VS Manager another AI model?</summary><p>No. It is a workspace for organizing supported AI agents into projects and rooms. The agents and model services you use remain their own services.</p></details><details><summary>Do you collect data from my projects?</summary><p>No. VS Manager runs entirely on your computer and has no VS Manager account or server behind it. Your rooms, chats, boards and settings stay in a folder in your home directory, and your project files stay where you keep them.</p></details><details><summary>What leaves my computer, and where does it go?</summary><p>Only what you send through services you choose. When you address an agent, it receives your message and the context it needs, and sends them to its own AI provider under your account. Memory, voice and connected tools work the same way. See the <a href="privacy/">privacy information</a> for each case.</p></details><details><summary>Where are my keys and passwords kept?</summary><p>On your computer, in one encrypted file. The key that unlocks it is held by your operating system's secure store: Credential Manager on Windows, Keychain on macOS and the Secret Service on Linux. Keys are not written into chats, boards or project files.</p></details><details><summary>Can an agent touch anything on my computer?</summary><p>An agent works with the permissions you give it and in the project folders you choose.</p></details><details><summary>Can other people see my rooms?</summary><p>Only if you share them. When you link another computer, you choose which rooms it may exchange messages with, and you can stop sharing at any time in Settings.</p></details></div></div>
-    </section>
-    <section class="community" id="community" aria-labelledby="community-title">
-      <p class="label">10 / COMMUNITY</p>
-      <div class="community-layout">
-        <div class="community-words"><h2 id="community-title">What people<br><em>are saying.</em></h2><p>Ideas, questions and known problems from people who use VS Manager. Everything is public on GitHub, where you can vote, reply or start your own topic.</p>
-          <div class="community-actions"><a class="pill coral sm" href="https://github.com/todor-rusev/vsmanager/discussions/new?category=ideas">Suggest an idea</a><a class="pill ink sm" href="https://github.com/todor-rusev/vsmanager/issues/new?template=bug_report.yml">Report a problem</a></div></div>
-        <div class="community-board"><a class="community-all" href="community/">See everything in the community <span aria-hidden="true">&rarr;</span></a></div>
-      </div>
-    </section>
-  </main>
-  <footer><a class="brand" href="./"><img src="assets/icon.png" alt="" width="26" height="26">Vibe Staff Manager</a><nav aria-label="Footer navigation"><a href="#download">Downloads</a><a href="https://github.com/todor-rusev/vsmanager/issues/new?template=bug_report.yml">Report a problem</a><a href="https://github.com/todor-rusev/vsmanager/discussions/new?category=ideas">Suggest an idea</a><a href="privacy/">Privacy</a></nav></footer>
-<script src="assets/demo-return.js" defer></script>
-</body>
-</html>
+</body></html>
