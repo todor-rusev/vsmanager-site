@@ -1,0 +1,22 @@
+{
+  "client_id": "https://vibestaffmanager.com/mcp/client.json",
+  "client_name": "VS Manager",
+  "client_uri": "https://vibestaffmanager.com/",
+  "application_type": "native",
+  "redirect_uris": [
+    "http://127.0.0.1:47881/callback",
+    "http://127.0.0.1:47882/callback",
+    "http://127.0.0.1:47883/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "token_endpoint_auth_methods_supported": [
+    "none"
+  ]
+}
