@@ -1,21 +1,25 @@
-// Website lifecycle only. The cast and the motion are the native VSM scene.
+// Play the shell entrance once. Its looping gestures can continue while the
+// page loads, but a slow network or a stalled animation cannot hold the page.
 (() => {
-  const root=document.documentElement,splash=document.getElementById('site-arrival');
-  if(!splash||!root.classList.contains('site-arriving'))return;
-  let finished=false,scene=null,timeout;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function finish(){
-    if(finished)return;finished=true;clearTimeout(timeout);scene?.dispose();
-    splash.classList.add('gone');
-    const remove=()=>{root.classList.remove('site-arriving');splash.remove();};
-    if(reduced)remove();else setTimeout(remove,220);
+  const root = document.documentElement;
+  const host = document.getElementById('site-arrival');
+  const scene = host?.shadowRoot;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const release = () => {
+    root.classList.remove('site-arriving');
+    host?.remove();
+  };
+  if (!scene || !root.classList.contains('site-arriving')) return release();
+  let finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(deadline);
+    if (reduced) return release();
+    host.classList.add('gone');
+    setTimeout(release, 220);
   }
-  // A fault or a slow resource never holds the marketing page indefinitely.
-  timeout=setTimeout(finish,5500);
-  try {
-    scene=window.VIBEROOM_ARRIVAL.create(splash);
-    // The native scene plays once, as in VSM; when the first paint's fonts
-    // are ready, do not wait for release API, analytics or below-fold images.
-    Promise.all([scene.arrived,document.fonts?.ready??Promise.resolve()]).then(finish,finish);
-  }catch{finish();}
+  const deadline = setTimeout(finish, 4200);
+  const finite = scene.getAnimations().filter(a => a.effect.getTiming().iterations !== Infinity);
+  Promise.allSettled([document.fonts.ready, ...finite.map(a => a.finished)]).then(finish);
 })();

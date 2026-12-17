@@ -33,10 +33,16 @@
   const decorate=()=>{
     for(const b of document.querySelectorAll('button,[role=button]'))if(blockedAction(b)&&!b.classList.contains('demo-disabled')){b.classList.add('demo-disabled');b.setAttribute('aria-disabled','true');}
     for(const p of document.querySelectorAll('.boards-meta[role=status]'))if(/^(?:Connecting to shared changes|Live updates are unavailable)/.test(p.textContent))p.textContent='Recorded project snapshot · live changes disabled.';
-    for(const input of document.querySelectorAll('[placeholder]'))if((input.getAttribute('placeholder')||'').startsWith('Read-only until'))input.setAttribute('placeholder','Read-only demo · messages cannot be sent');
+    for(const input of document.querySelectorAll('[placeholder],#input[data-placeholder]')){
+      for(const attr of ['placeholder','data-placeholder','aria-placeholder']){
+        if(input.getAttribute(attr)?.startsWith('Read-only until') ||
+           (input.id==='input' && input.hasAttribute(attr) && input.getAttribute(attr)!=='Read-only demo · messages cannot be sent'))
+          input.setAttribute(attr,'Read-only demo · messages cannot be sent');
+      }
+    }
   };
   let scheduled=false;const observer=new MutationObserver(()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;decorate();});});
-  observer.observe(document.documentElement,{subtree:true,childList:true});
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributeFilter:['data-placeholder','aria-placeholder']});
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('button,[role=button]');if(b&&blockedAction(b)){e.preventDefault();e.stopImmediatePropagation();note();return;}
     const a=e.target.closest?.('a[href]');if(!a)return;

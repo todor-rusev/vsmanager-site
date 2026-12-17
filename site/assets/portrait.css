@@ -351,7 +351,40 @@ main .eyebrow {
 .quote::before { display: none }
 .by { font-size: 2.24cqw; font-weight: 500; color: #53617b }
 .by strong { margin: 0; font-size: 2.8cqw; font-weight: 680 }
-.role { border-right: 1px solid #d5dbe6; padding-right: 1.6cqw; margin: 0 .55cqw 0 .3cqw }
+.t0 { --chip: #ffede3; --chip-text: #953f20 }
+.t1 { --chip: #e9efff; --chip-text: #2a4ba8 }
+.t2 { --chip: #dcf6f1; --chip-text: #0c584e }
+.by .vendor {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.21em;
+  font-weight: 735;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  background: var(--chip);
+  color: var(--chip-text);
+  padding: .23em .49em;
+  gap: .32em;
+  border-radius: .53em;
+  margin-left: -.25em;
+  margin-right: .18em;
+}
+.by .vendor img { width: 1.06em; height: 1.06em }
+.by time {
+  padding-left: 1.35cqw;
+  margin-left: auto;
+  font-size: .88em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: #64708a;
+}
+.by .role { color: #53617b }
+.ensemble .quote { padding-block: 2.45cqw 2.85cqw }
+.ensemble .quote p { margin-top: 1.16cqw }
+@container (max-width: 325px) {
+  .by .role { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .by .vendor { margin-right: .3em }
+}
 .quote p { margin-top: 1.5cqw; font-size: 3.32cqw; letter-spacing: -.026em; font-weight: 515; color: var(--ink) }
 .quote b { font-weight: 650; color: #a63328; background: #ffede6 }
 .screen, .features-stage .feature-story-shot {
