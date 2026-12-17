@@ -18,7 +18,11 @@ document.addEventListener('keydown',e=>{
 
 const film=document.querySelector('[data-film]');
 const chat=document.querySelector('[data-chat]');
-if(chat) playConversation(chat);
+if(chat){
+  const finish=playConversation(chat);
+  const panel=document.getElementById('team-film');
+  if(film&&panel) setupFilm(panel,finish);
+}
 
 // Each reply already occupies its final space. Only one temporary visual line changes.
 // The original message, including the highlighted discount, stays available to screen readers.
@@ -81,23 +85,86 @@ function playConversation(stage){
   control.addEventListener('click',()=>stage.querySelector('[data-phase]')?finish():start());
   reduced.addEventListener('change',finish);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
-  film?.addEventListener('click',finish);
   start();
+  return finish;
 }
 
-const dialog=document.getElementById('cinema');
-if(dialog?.showModal){
-  const player=dialog.querySelector('video');
-  film.addEventListener('click',e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    dialog.showModal();
-    if(!player.hasAttribute('src'))player.src=film.href;
-    player.play().catch(()=>{ /* The browser may require its native play control. */ });
+function setupFilm(panel,finishConversation){
+  const play=chat.querySelector('.chat-play');
+  const video=panel.querySelector('video');
+  const back=panel.querySelector('.film-back');
+  const full=panel.querySelector('.film-full');
+  let opener;
+  let expanded=false;
+  play.hidden=false;
+
+  function open(event){
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(!panel.open){
+      opener=event.currentTarget;
+      finishConversation();
+      chat.setAttribute('inert','');
+      panel.open=true;
+      const compact=matchMedia('(max-width: 820px)').matches||navigator.connection?.saveData;
+      video.poster=video.dataset.poster;
+      video.src=compact?film.href:video.dataset.hd;
+    }
+    // Keep playback within the user gesture, including on mobile Safari.
+    video.play().catch(()=>{ /* Native controls remain usable if playback is blocked. */ });
+    video.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest'});
+  }
+  function close(){
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+    if(expanded)shrink();
+    panel.open=false;
+    chat.removeAttribute('inert');
+    opener.focus();
+  }
+  play.addEventListener('click',open);
+  chat.addEventListener('click',event=>{
+    // Leave Replay, text selection and incidental touch gestures alone.
+    if(event.target.closest('button')||!window.getSelection()?.isCollapsed)return;
+    if(matchMedia('(hover: hover) and (pointer: fine)').matches)play.click();
   });
-  dialog.addEventListener('close',()=>player.pause());
-  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  film.addEventListener('click',open);
+  back.addEventListener('click',close);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&panel.open&&!expanded&&!document.fullscreenElement&&!video.webkitDisplayingFullscreen)close();
+  });
+
+  // Some browsers advertise fullscreen but refuse it at request time.
+  // Keep the same video and playback position when filling the window instead.
+  function shrink(){
+    panel.close();
+    panel.open=true;
+    expanded=false;
+    full.querySelector('span').textContent='Full screen';
+    full.focus({preventScroll:true});
+  }
+  panel.addEventListener('cancel',event=>{
+    if(expanded){event.preventDefault();shrink()}
+  });
+  full.hidden=!(document.fullscreenEnabled||video.webkitEnterFullscreen||panel.showModal);
+  full.addEventListener('click',async()=>{
+    if(expanded)return shrink();
+    try{
+      if(document.fullscreenEnabled&&video.requestFullscreen){
+        await video.requestFullscreen();
+        return;
+      }
+      if(video.webkitEnterFullscreen)return video.webkitEnterFullscreen();
+    }catch{ /* Use the window when the native request is denied. */ }
+    if(!panel.open||!panel.showModal)return;
+    panel.open=false;
+    panel.showModal();
+    expanded=true;
+    full.querySelector('span').textContent='Exit full screen';
+  });
 }
 const choices=[...document.querySelectorAll('.choice')];
 const image=document.getElementById('view-shot');

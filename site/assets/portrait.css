@@ -114,11 +114,6 @@ a,button{touch-action:manipulation}
 .end p{margin-top:12px;font-size:14px}
 .end nav{font-weight:520;font-size:14px}
 .end nav a:hover{color:var(--accent)}
-#cinema{padding:0;border:0;background:#111123;border-radius:18px;width:min(1080px,94vw);max-width:100%;max-height:96dvh;box-shadow:0 24px 70px #100f2355}
-#cinema::backdrop{background:#100f23c9;backdrop-filter:blur(8px)}
-#cinema video{width:100%;max-height:96dvh;aspect-ratio:16/9;display:block}
-#cinema button{position:absolute;z-index:1;right:12px;top:12px;border:0;background:#24203fbd;font:24px/1 system-ui;color:white;border-radius:50%;width:36px;height:36px}
-body:has(#cinema[open]){overflow:hidden}
 /* Continue the same type and spacing through the other pages. */
 .features-page,.community-page,.setup,.privacy-page{padding:clamp(43px,5vw,82px) 0}
 .features-intro,.community-words{padding:0 0 42px}
@@ -189,7 +184,7 @@ body:has(#cinema[open]){overflow:hidden}
   .actions{justify-content:center;gap:12px}
   .action:not(.compact){font-size:15px;gap:8px;padding-inline:19px}
   .pitch .live{margin:18px auto 0;font-size:14px}
-  .ensemble{width:min(100%,520px);justify-self:center;text-align:left}
+  .ensemble,.showcase{width:min(100%,520px);justify-self:center;text-align:left}
   .opening{background:radial-gradient(ellipse 52% 32% at 87% 81%,#ffdbedbc,transparent),radial-gradient(ellipse 56% 40% at 21% 89%,#cfefff,transparent),linear-gradient(180deg,#fff 2%,#f7f6ff 49%,#e0dbff 87%,#f4f3ff)}
   .opening:before{mask-image:linear-gradient(transparent 46%,#000 98%)}
   .supported{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-evenly;gap:23px 10px;padding-block:28px}
@@ -257,7 +252,6 @@ body:has(#cinema[open]){overflow:hidden}
   .supported a{font-size:12px}
   .supported img{width:17px;height:17px}
   .more{padding-bottom:31px}
-  #cinema button{width:30px;height:30px;top:6px;right:6px}
 }
 @media(max-width:400px){
   :root{--gutter:15px}
@@ -467,6 +461,104 @@ main .eyebrow {
 .site-arriving .turn { animation-play-state: paused }
 
 /* Homepage conversation. The portrait comparison also uses .ensemble with three fixed turns. */
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.showcase > * { grid-area: 1 / 1 }
+/* The conversation keeps its footprint while the video is playing. */
+[data-chat][inert] { visibility: hidden }
+.film-player {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  scroll-margin-block: 16px;
+}
+.film-player:not([open]) { display: none }
+.film-player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #17172e;
+  box-shadow: var(--shadow-lift);
+  border-radius: 16px;
+}
+.film-player video:fullscreen { border-radius: 0 }
+.film-actions { display: flex; justify-content: space-between; margin-top: 6px }
+.film-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 8px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #494c99;
+  font-size: 14px;
+  font-weight: 600;
+}
+.film-actions button:hover { color: var(--ink) }
+.film-player:modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  max-height: none;
+  background: #101021;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.film-player:modal video { height: 100%; border-radius: 0; object-fit: contain; background: transparent }
+.film-player:modal button { color: white; margin-inline: 8px }
+body:has(.film-player:modal) { overflow: hidden }
+.film-actions svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chat-play {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 5px 18px #37379633, 0 0 0 4px #ffffffda;
+}
+.chat-play svg { width: 48% }
+@container (max-width: 320px) {
+  .chat-play { right: -7px; box-shadow: 0 4px 12px #37379626 }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-chat]:has(.chat-play:not([hidden])) { cursor: pointer }
+  .chat-play {
+    top: 2cqw;
+    right: 2cqw;
+    width: clamp(48px, 11cqw, 68px);
+    height: clamp(48px, 11cqw, 68px);
+    opacity: 0;
+  }
+  [data-chat]:hover .chat-play, .chat-play:focus-visible { opacity: 1 }
+  .chat-play:hover { background: #383ea8 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-play { transition: opacity .16s ease, background-color .16s ease }
+}
 .ensemble[data-chat] {
   display: grid;
   aspect-ratio: auto;

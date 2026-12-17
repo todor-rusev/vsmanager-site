@@ -10,9 +10,9 @@
   <link rel="preload" href="demo/runtime/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="assets/site.css">
 
-  <link rel="stylesheet" href="assets/portrait.css">
+  <link rel="stylesheet" href="assets/portrait.css?v=16">
   <script src="assets/config.js" defer=""></script>
-  <script src="assets/portrait.js" defer=""></script>
+  <script src="assets/portrait.js?v=16" defer=""></script>
   <script type="module" src="assets/site.js"></script>
 
   <meta name="theme-color" content="#ffffff">
@@ -44,10 +44,11 @@
     <p>Bring Claude, Codex, Gemini and Grok into one room. Give them roles, follow their work and decide when it’s ready to ship.</p>
     <div class="actions">
       <a class="action" href="#download" data-event="download_section">Get VS Manager <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></a>
-      <a class="action watch" href="assets/team/team.mp4" data-film=""><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M7 4 20 12 7 20Z"></path></svg> Watch film <small>1:16</small></a>
+      <a class="action watch" href="assets/team/vsm-16-mobile.mp4" data-film aria-controls="team-film"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M7 4 20 12 7 20Z"></path></svg> Play video <small>1:24</small></a>
     </div>
     <a class="live live-demo-launch" href="demo/" target="_blank" rel="noopener" data-event="demo_launch_click" id="workspace-demo">Explore the live demo <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
   </div>
+  <div class="showcase">
   <div class="ensemble" role="group" aria-label="Example team conversation" data-chat>
 
     <div class="turn t0">
@@ -69,6 +70,23 @@
       </div>
     </div>
     <button class="chat-control" type="button" hidden>Replay</button>
+    <button class="chat-play" type="button" aria-label="Play video, 1 minute 24 seconds" aria-controls="team-film" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4 20 12 7 20Z"/></svg>
+    </button>
+  </div>
+  <dialog class="film-player" id="team-film" aria-label="Vibe Staff Manager video">
+    <video controls playsinline preload="none" data-hd="assets/team/vsm-16.mp4" data-poster="assets/team/vsm-16.jpg" aria-label="Meet your vibestaff. Silvi and her team check a sale across their website and emails.">
+      <track kind="captions" label="English" srclang="en" src="assets/team/vsm-16.vtt">
+    </video>
+    <div class="film-actions">
+      <button class="film-back" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to chat
+      </button>
+      <button class="film-full" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Full screen</span>
+      </button>
+    </div>
+  </dialog>
   </div>
 </div></section>
 <div class="frame supported"><span>Works with</span>
@@ -136,12 +154,7 @@
   <p>Join the <a href="community/">Community</a> to ask a question. On GitHub, you can <a href="https://github.com/todor-rusev/vsmanager/discussions/new?category=ideas">suggest an idea</a> or <a href="https://github.com/todor-rusev/vsmanager/issues/new?template=bug_report.yml">report a problem</a>.</p>
 </details>
 </div></section>
-<dialog id="cinema" aria-label="Vibe Staff Manager film">
-  <button type="button" aria-label="Close film">×</button>
-  <video controls="" playsinline="" preload="none" poster="assets/team/film.jpg" aria-label="Team Duet. A team catches a mismatch between a banner and an email offer.">
-    <track kind="captions" label="English" srclang="en" src="assets/team/team.vtt">
-  </video>
-</dialog></main>
+</main>
 <footer class="frame end"><div><a class="wordmark" href="./"><img width="40" height="40" alt="" src="assets/icon.png">Vibe Staff Manager</a><p>Brilliant on their own. Exceptional together.</p></div>
 <nav aria-label="Footer"><a href="features/">Features</a><a href="community/">Community</a><a href="privacy/">Privacy</a><a href="#download" data-event="download_section">Download</a></nav>
 </footer>
