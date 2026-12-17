@@ -633,8 +633,8 @@
 [data-ui="face"] .status:is([data-status="starting"], [data-status="queued"]) { background: var(--st-waiting-dot); }
 [data-ui="face"] .status[data-status="unstaffed"] { background: var(--attention); }
 [data-ui="face"] .tile .glyph { display: block; transition: transform var(--t-base) var(--ease-pop); }
-/* a picture (Todor #7350) fills the tile to its edge, drawn over the tint of the face's colour; it is the artist's
-   own round portrait on a transparent ground, so it needs no clip */
+/* Portraits move inside the tinted tile. The ring, status dot and vendor badge stay outside its clip. */
+[data-ui="face"] .tile[data-picture] { overflow: clip; }
 [data-ui="face"] .tile .pic { width: 94%; height: 94%; object-fit: contain; pointer-events: none; }
 [data-ui="face"][data-me] .tile { box-shadow: 0 0 0 2px var(--face-ring), 0 0 0 4px var(--face-me-ring), var(--face-shadow); }
 [data-ui="face"][data-ring] .tile { box-shadow: 0 0 0 2px var(--face-ring), var(--face-shadow); }

@@ -1,4 +1,4 @@
-// Native demo revision: 951f824c7bfed7f7d4cfc1b0608b23e3388967455da8a9e3adce4c7d69d592f8
+// Native demo revision: e4654c614d7949e91e98114425589319beef9b25065df171fde432c63696b1c4
 /* Scope is only /demo/. Unknown requests and every mutation are refused.
  * No request is forwarded to a hub, an external host or the visitor's machine. */
 const root=new URL('./',self.location.href);
@@ -24,7 +24,10 @@ async function replay(event){const request=event.request,url=new URL(request.url
     return fetch(request);
   }
   const data=await index(),path=canonical(url),method=request.method;
-  const reply=async item=>{const r=await fetch(new URL(item.file,root));if(!r.ok)return json({error:'Demo resource missing.'},404);const h=new Headers({'Content-Type':item.mime,'Cache-Control':'no-store'});if(item.download)h.set('Content-Disposition','attachment; filename="'+item.download.replace(/[^A-Za-z0-9_.-]/g,'_')+'"');return new Response(await r.arrayBuffer(),{status:item.status,headers:h});};
+  const reply=async item=>{
+    const url=new URL(item.file,root);
+    if(item.revision)url.searchParams.set('v',item.revision);
+    const r=await fetch(url);if(!r.ok)return json({error:'Demo resource missing.'},404);const h=new Headers({'Content-Type':item.mime,'Cache-Control':'no-store'});if(item.download)h.set('Content-Disposition','attachment; filename="'+item.download.replace(/[^A-Za-z0-9_.-]/g,'_')+'"');return new Response(await r.arrayBuffer(),{status:item.status,headers:h});};
   if(url.pathname.startsWith('/api/')){
     // POST task-timeline-opening is a *read* in the native API. It can only
     // replay a previously captured immutable response, regardless of input.

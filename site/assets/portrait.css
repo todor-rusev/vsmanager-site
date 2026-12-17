@@ -338,6 +338,7 @@ main .eyebrow {
 .portrait {
   width: 16.4cqw;
   height: 16.4cqw;
+  background-color: var(--chip);
   border-radius: 50%;
   border: .48cqw solid white;
   box-shadow: 0 1px 2px #20284b12, 0 1.4cqw 3.2cqw -1.3cqw #2635633d;

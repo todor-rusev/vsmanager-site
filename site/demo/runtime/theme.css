@@ -48,7 +48,7 @@
   --indigo: #1f1d3a;
   --muted: #606a80;
   --faint: #adadc6;
-  --placeholder: #767b91;
+  --placeholder: #6c7084;
   --grey: #9ca3af;
   --white: #fefefe;
   --black: #000000;
@@ -880,7 +880,7 @@
   --message-indent: 16px;
   --message-agent-space-end: calc(40px + var(--shadow-room));
   --message-mine-space-start: calc(40px + var(--shadow-room));
-  --message-mine-space-end: 0px;
+  --message-mine-space-end: var(--shadow-room);
   --message-mine-indent-start: 0px;
   --message-mine-indent-end: 16px;
   --message-mine-origin: 100% 100%;
@@ -954,6 +954,7 @@
   --code-find-hit-ink: #26244a;
   /* element: file-viewer */
   --file-viewer-paper: #ffffff;
+  --file-viewer-html-paper: #ffffff;
   --file-viewer-edge: #c5d3eb;
   --file-viewer-rule: #eff1fa;
   --file-viewer-control-bg: #f6f7fc;
@@ -993,7 +994,7 @@
   --search-field-hover-bg: #fefefe;
   --search-field-edge: inset 0 0 0 1px rgba(28, 27, 51, 0.12);
   --search-field-ring: #5d65c7;
-  --search-field-glyph-ink: #767b91;
+  --search-field-glyph-ink: #6c7084;
   --search-field-glyph: 16px;
   --search-field-h: 38px;
   --search-field-pad: 14px;
@@ -1094,7 +1095,7 @@
   --date-field-day-on-ink: #fefefe;
   --date-field-today-ring: #5d65c7;
   --date-field-weekday-ink: #606a80;
-  --date-field-outside-ink: #767b91;
+  --date-field-outside-ink: #6c7084;
   /* element: profile */
   --profile-bg: linear-gradient(160deg, #eff2f6, #e4f7ee);
   --profile-badge-bg: #fefefe;

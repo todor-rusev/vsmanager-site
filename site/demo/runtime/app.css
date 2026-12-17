@@ -337,6 +337,9 @@
 .rail-item[data-attention="info"] .ico::after { background: var(--notice-info-glyph); opacity: .6; }
 .rail-item[data-attention] .ico[data-attention-count]::after { content: attr(data-attention-count); top: 4px; right: 4px; width: auto; min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box;
   border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 14px; text-align: center; color: var(--settings-nav-dot-ink); }
+.rail-item[data-nav="connections"][data-attention="attention"] .ico::after {
+  background: var(--spark); color: var(--black); box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 25%, transparent);
+}
 .rail-item:hover { color: var(--rail-hover-ink); }
 .rail-item.active { background: var(--rail-active-bg); color: var(--rail-active-ink); box-shadow: var(--rail-active-shadow); }
 .rail-item.me { background: var(--rail-active-bg); box-shadow: var(--shadow-tile); }
@@ -2407,6 +2410,20 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .fv-head-actions [data-ui="icon-button"] .i { width: 16px; height: 16px; }
 .fv-head-actions .fv-sep { height: 22px; margin: 0 4px; }
 .fv-bar { flex: 0 0 auto; display: flex; align-items: end; gap: 10px; min-width: 0; padding: 0 20px 14px var(--fv-inset); }
+#fv-modes:not([hidden]) { display: flex; flex: none; gap: 2px; padding: 2px; border-radius: calc(10px * var(--r-scale)); background: var(--file-viewer-control-bg); border: var(--screen-px) solid var(--file-viewer-control-edge); }
+#fv-modes button { border: 0; padding: 5px 12px; border-radius: calc(8px * var(--r-scale)); font: inherit; font-size: 13px; font-weight: 700; background: transparent; color: var(--file-viewer-meta-ink); cursor: pointer; }
+#fv-modes button:hover, #fv-modes button[aria-pressed="true"] { color: var(--file-viewer-match-ink); background: var(--file-viewer-soft-accent); }
+#fv-modes button[aria-pressed="true"] { box-shadow: inset 0 0 0 var(--screen-px) var(--file-viewer-edge); }
+.fv-html { flex: 1 1 auto; min-height: 0; width: 100%; height: calc(76 * var(--layout-vh)); border: 0; background: var(--file-viewer-html-paper); }
+#fv-default[hidden], #fv-copy-all[hidden], #fv-open[hidden], #fv-body[hidden], .fv-html[hidden] { display: none; }
+#fv-default { flex: none; white-space: nowrap; }
+.file-dialog:has(#fv-default:not([hidden])) .fv-foot { flex-wrap: wrap; }
+.file-dialog:has(#fv-default:not([hidden])) .fv-count { flex: 1 1 100px; }
+@media (max-width: 720px) {
+  .fv-bar:has(#fv-modes:not([hidden])) { flex-wrap: wrap; }
+  .fv-bar:has(#fv-modes:not([hidden])) .fv-path { flex-basis: 100%; order: -1; }
+  .file-dialog:has(#fv-default:not([hidden])) .fv-count { flex-basis: 100%; }
+}
 .fv-path, .fv-tools {
   display: flex; align-items: center; border: var(--screen-px) solid var(--file-viewer-control-edge);
   background: var(--file-viewer-control-bg); color: var(--file-viewer-meta-ink);
@@ -2562,7 +2579,7 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
    rich (plans/rich-composer.md): a block that grows with its content between the bounds autosize() sets, pre-wrap so
    the model's newlines and spaces are the view's, and nothing but text, tokens and coloured names inside. */
 .composer .composer-input { position: relative; flex: 1; display: block; box-sizing: border-box; padding: 8px 0; margin: 0; border: 0; border-radius: 0; background: transparent; min-height: 36px; line-height: calc(20px * var(--fs-scale)); font-size: calc(14px * var(--fs-scale)); font-weight: var(--w-text); outline: none; color: var(--ink); overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
-.composer .composer-input.is-empty::before { content: attr(data-placeholder); color: var(--placeholder); font-weight: var(--w-text); pointer-events: none; position: absolute; }
+.composer .composer-input.is-empty::before { content: attr(data-placeholder); color: var(--placeholder); font-weight: var(--w-text); pointer-events: none; position: absolute; inset-inline: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .composer .composer-input.is-disabled { cursor: default; }
 .composer .composer-input.is-disabled.is-empty::before { opacity: 0.8; }
 /* a quote or a picture where its marker stands: one atomic token, its icon and its number, in the tray's colours */
