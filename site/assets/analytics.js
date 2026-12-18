@@ -36,7 +36,7 @@ export function sanitizeAnalytics(type, payload) {
   if (typeof result.url === "string") result.url = result.url.split(/[?#]/, 1)[0];
   if (typeof result.referrer === "string") result.referrer = originOnly(result.referrer);
   if (!result.name) return result;
-  if (buttonEvents.has(result.name)) return result;
+  if (buttonEvents.has(result.name) || result.name === "team_video_start") return result;
   const data = payload.data || {};
   if (result.name === "release_listing_click" && osValues.has(data.os)) return { ...result, data: { os: data.os } };
   if (result.name === "installer_download_click" && data.channel === "microsoft_store" && data.os === "windows")
@@ -58,6 +58,12 @@ export function setupAnalytics(win, doc, config) {
   script.dataset.excludeHash = "true";
   script.dataset.doNotTrack = "true";
   script.dataset.beforeSend = "vsmAnalyticsBeforeSend";
+  const video = doc.querySelector("#team-film video");
+  video?.addEventListener("playing", () => {
+    const trackStart = () => win.umami?.track?.("team_video_start");
+    if (win.umami?.track) trackStart();
+    else script.addEventListener("load", trackStart, { once: true });
+  }, { once: true });
   doc.head.append(script);
   doc.addEventListener("click", event => {
     const link = event.target.closest?.("a,button[data-event]");
