@@ -42,6 +42,9 @@ window.VSM_SITE_CONFIG = Object.freeze({
       // VS Manager v1.0.18 x64 EXE, Authenticode NotSigned, verified by the release owner.
       // SHA-256 091b8a4084e7da0d817d8fa09d99da45e059adff29e6248e94bb25c087b0554b.
       "1.0.18/x64": "unsigned",
+      // VS Manager v1.0.19 x64 EXE, Authenticode NotSigned, verified by the release owner.
+      // SHA-256 67c4cb0bbdb88c120e58e157fda858c996bab1276b33553ca53030ca770d72ff.
+      "1.0.19/x64": "unsigned",
   }),
   // Our Cloudflare Worker (website/worker) with public GitHub Discussions and
   // open problems; called only from the production host names.
