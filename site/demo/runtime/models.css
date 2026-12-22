@@ -2,6 +2,9 @@
    comes from the catalogue's controls and the wizard's cards, so the page follows each look like the rest of Settings. */
 
 .model-services-page { display: grid; gap: 22px; min-inline-size: 0; }
+.model-purpose { display: block; margin-block-end: 4px; color: var(--ink-2); }
+.model-destinations { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 9px; }
+.model-destinations [data-ui="button"] { padding-inline: 9px; }
 .model-services-intro { display: grid; gap: 14px; min-inline-size: 0; }
 /* the two ways to a model side by side, over the model cards; each in its own grid, as a settings section of cards lays them */
 .model-services-ways, .model-services-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; min-inline-size: 0; }

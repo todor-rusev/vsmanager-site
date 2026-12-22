@@ -130,10 +130,12 @@
   .splash-dots i:nth-child(1) { --at: 0s; }
   .splash-dots i:nth-child(2) { --at: calc(var(--splash-u) * 0.5); }
   .splash-dots i:nth-child(3) { --at: var(--splash-u); }
-  :root[data-shell-arrival] #splash .splash-art * { animation: none; }
+  :root[data-shell-arrival] #splash .splash-art *,
+  #splash:is(:target, [data-startup-handoff]) .splash-art * { animation: none; }
 }
 /* The desktop shell has already shown its loading robot. Wait here at rest while the first view is drawn. */
-:root[data-shell-arrival] #splash { --splash-u: 0ms; }
+:root[data-shell-arrival] #splash,
+#splash:is(:target, [data-startup-handoff]) { --splash-u: 0ms; }
 @keyframes splash-draw { from { stroke-dashoffset: 1; } }
 @keyframes splash-reveal { from { opacity: 0; } }
 /* a wave grows by its radius and its line, not by a scale: a scaled shape is painted once small and stretched, and its
@@ -184,13 +186,12 @@
    a circle from 1.5 (Settings → Appearance → Corners), so the frame and the window are always of one hand. */
 .rail-logo .mark { box-sizing: border-box; width: 44px; height: 44px; flex: none; display: grid; place-items: center; color: var(--rail-logo-ink); background: var(--rail-logo-bg); border: var(--rail-logo-frame-width) solid var(--rail-logo-frame); border-radius: min(50%, calc(var(--r-scale) * 33.4%)); }
 .rail-logo .mark-glyph {
-  width: 70%;
-  height: 70%;
+  /* Match the small mark's 32-unit grid independently of the look's frame thickness. */
+  width: 32px;
+  height: 32px;
   background: currentColor;
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
-  -webkit-mask-image: var(--rail-mark-image, var(--icon));
-  mask-image: var(--rail-mark-image, var(--icon));
 }
 .rail-logo .word, .rail-item .label, .rail .conn-label { opacity: 0; width: 0; overflow: hidden; transition: opacity var(--t-base) var(--ease-out), width var(--t-base) var(--ease-out); white-space: nowrap; }
 .rail[data-open] .rail-logo .word, .rail[data-open] .rail-item .label, .rail[data-open] .conn-label { opacity: 1; width: auto; }
@@ -337,9 +338,6 @@
 .rail-item[data-attention="info"] .ico::after { background: var(--notice-info-glyph); opacity: .6; }
 .rail-item[data-attention] .ico[data-attention-count]::after { content: attr(data-attention-count); top: 4px; right: 4px; width: auto; min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box;
   border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 14px; text-align: center; color: var(--settings-nav-dot-ink); }
-.rail-item[data-nav="connections"][data-attention="attention"] .ico::after {
-  background: var(--spark); color: var(--black); box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 25%, transparent);
-}
 .rail-item:hover { color: var(--rail-hover-ink); }
 .rail-item.active { background: var(--rail-active-bg); color: var(--rail-active-ink); box-shadow: var(--rail-active-shadow); }
 .rail-item.me { background: var(--rail-active-bg); box-shadow: var(--shadow-tile); }
@@ -904,10 +902,12 @@
 .messages::-webkit-scrollbar { display: none; }
 .messages .history-placeholder { box-sizing: border-box; display: flex; align-items: stretch; justify-content: center; flex-direction: column; gap: 8px; color: var(--muted); padding: 8px; }
 .messages .history-placeholder .placeholder-label { align-self: center; font-size: var(--fs-xs); font-weight: var(--w-strong); }
-/* a row standing in for its message (Todor #7935): an empty bubble on its writer's side, as tall as the row and about as
-   wide as its words; a vibemate's has an empty face. Still: the list taken far and fast is dozens of these at once. */
+/* a row standing in for its message (Todor #7935, #6251): a bubble on its writer's side, as tall as the row and about as
+   wide as its words, with faint lines where the words will be; a vibemate's has an empty face. Its band of light moves
+   only while the list rests (motion.css). The lines never make the row taller than its message: the skeleton may be
+   shorter than they are, and the card cuts what does not fit. */
 .messages .history-placeholder { --dummy-w: 60%; } /* the row sets its own from the message's length */
-.messages .history-placeholder > [data-ui="skeleton"] { flex: 1; align-items: stretch; }
+.messages .history-placeholder > [data-ui="skeleton"] { flex: 1; align-items: stretch; min-height: 0; }
 .messages .history-placeholder > [data-ui="skeleton"] .face { align-self: flex-start; }
 .messages .history-placeholder > [data-ui="skeleton"] .card { flex: 0 1 var(--dummy-w, 60%); max-width: none; }
 .messages .history-placeholder.mine > [data-ui="skeleton"] { flex-direction: row-reverse; }
@@ -2508,8 +2508,9 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
    The pins' wrapper does not establish an offset parent; their existing pages keep the scroll math. */
 .history-load { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: 0 1 auto; max-width: 76%; padding: 10px 0; }
 .history-rule { display: block; flex: 1; min-width: 18px; border-top: 2px dotted var(--muted); opacity: 0.65; }
-.conversation-start { display: flex; align-items: center; gap: 16px; color: var(--ink-3); padding: 16px 0; font-size: calc(.85em * var(--aside-scale)); font-family: var(--font-aside); font-style: var(--aside-style); font-synthesis: none; }
-.conversation-start::before, .conversation-start::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
+/* the first line of a conversation: where it starts, or that its earlier messages are on their way (.history-waiting) */
+.conversation-start, .history-waiting { display: flex; align-items: center; gap: 16px; color: var(--ink-3); padding: 16px 0; font-size: calc(.85em * var(--aside-scale)); font-family: var(--font-aside); font-style: var(--aside-style); font-synthesis: none; }
+.conversation-start::before, .conversation-start::after, .history-waiting::before, .history-waiting::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
 .conversation-loading { display: flex; flex-direction: column; gap: 18px; color: var(--ink-3); padding: 16px 0; }
 .chat-conversation[data-page-opening] > .messages > * { visibility: hidden; }
 [data-page-opening] { position: relative; }
@@ -2587,7 +2588,7 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
 .composer .cmp-token .i { width: calc(14px * var(--fs-scale)); height: calc(14px * var(--fs-scale)); }
 .composer .cmp-token[data-kind="img"] { background: var(--mint-tint); color: var(--mint-ink); }
 @keyframes token-in { from { transform: scale(0.6); opacity: 0; } }
-/* a vibemate named in the draft wears its colour, as its name does in a bubble; @All the accent */
+/* a vibemate named in the draft wears its colour, as its name does in a bubble; @Team the accent */
 /* the colour is drawn a little toward the look's ink, so a dark vibemate colour still reads on dark paper and a pale one on white */
 .composer .cmp-mention { color: color-mix(in oklab, var(--mention, var(--primary)) 72%, var(--ink)); font-weight: var(--w-bold); }
 /* the skill a message runs (TASK-275, Todor's choice A): a pill with a spark, the same in the draft and in the bubble,
@@ -3090,6 +3091,38 @@ pre code, .msg.mine .bubble pre code { background: transparent; padding: 0; bord
    name stands just over its way and every way on one line; a one-line name leaves the space above it. A word longer
    than the tile is cut with an ellipsis, and the tile's hint says the whole name. */
 #pp-recipe .agent-tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; justify-items: center; }
+#pp-recipe .agent-tile.is-target { border-color: var(--primary); background: var(--lav); box-shadow: inset 0 0 0 1px var(--primary); }
+#pp-recipe:has(.is-target) .agent-tile.selected { border-color: var(--border); background: var(--soft); }
+#pp-switch { padding: 12px; margin-block: 4px 10px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--r-lg, var(--r-md)); scroll-margin-block: 12px; overflow-wrap: anywhere; }
+#pp-switch [hidden], .launch-options [hidden] { display: none; }
+.launch-options { min-width: 0; }
+.launch-status:empty { display: none; }
+.launch-status { line-height: 1.45; overflow-wrap: anywhere; margin-bottom: 8px; }
+.launch-options[aria-busy="true"] .launch-status {
+  display: flex; align-items: center; padding: 12px; border-radius: 10px; background: var(--soft);
+}
+.launch-options[aria-busy="true"] [data-ui="awaiting"] { gap: 9px; color: var(--ink); }
+.launch-options .awaiting-mark { color: var(--primary); }
+.launch-options .launch-retry { margin-bottom: 10px; }
+#pp-switch .launch-field {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px; align-items: center;
+  font-size: calc(12px * var(--fs-scale)); margin-bottom: 8px;
+}
+#pp-switch .launch-field > :last-child { min-width: 0; width: 100%; }
+#pp-switch .launch-field:last-child { margin-bottom: 14px; }
+#pp-switch .switch-timing { margin: 4px 0 10px; line-height: 1.45; }
+#pp-switch fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#pp-switch legend { font-weight: 600; font-size: calc(12px * var(--fs-scale)); padding: 0; }
+#pp-switch fieldset > label { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin-top: 6px;
+  cursor: pointer; border: 1px solid var(--border); border-radius: var(--r-md); font-weight: 600; }
+#pp-switch fieldset > label:hover { background: var(--soft); }
+#pp-switch fieldset > label:has(:checked) { border-color: var(--primary); background: var(--lav); }
+#pp-switch input[type=radio] { margin: 0; flex: none; accent-color: var(--primary); }
+#pp-switch small { display: block; font-size: calc(12px * var(--fs-scale)); font-weight: 400; color: var(--muted); line-height: 1.4; }
+#pp-switch .switch-count, #pp-switch .row-btns { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+#pp-switch .switch-count { justify-content: space-between; font-size: calc(12px * var(--fs-scale)); }
+#pp-switch .switch-count [data-ui="number-field"] { width: 82px; }
 #pp-recipe .agent-tile > [data-ui="logo-tile"] { margin-bottom: 4px; }
 #pp-recipe .at-words { display: contents; }
 #pp-recipe .at-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; align-self: end;
@@ -3221,7 +3254,7 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .rc-table .rc-note { color: var(--muted); font-size: calc(11px * var(--fs-scale)); }
 /* the Connections page (DEC 2026-09-25): the connected systems first, each a card with its rooms; then the catalogue */
 .cn-head { font-size: 15px; font-weight: var(--w-bold); margin: 18px 0 8px; }
-.page-head .cn-search { width: min(320px, 100%); }
+.cn-search { width: min(320px, 100%); }
 .cn-search-status:empty { margin: 0; }
 .cn-cards { display: flex; flex-direction: column; gap: var(--settings-category-gap); }
 /* the connected systems as tiles (Todor #7489): two to a row where there is room, each opening the system's own page */
@@ -3242,6 +3275,9 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .cn-detail-words h2 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--w-bold); overflow-wrap: anywhere; }
 .cn-detail-words .hint { overflow-wrap: anywhere; }
 .cn-detail-acts { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* one project's view (an application that grants by project): what the switches do, the connected systems, the way to more */
+.cn-project { display: flex; flex-direction: column; gap: var(--settings-category-gap); max-width: var(--settings-category-max-w); }
+.cn-project-lead, .cn-project-more { margin: 0; font-size: var(--fs-sm); font-weight: var(--w-text); line-height: 1.45; color: var(--setting-hint-ink); }
 .cn-tools { display: grid; gap: 4px; padding: 10px 12px; border-radius: calc(10px * var(--r-scale)); background-color: var(--setting-geek-bg); max-height: 420px; overflow-y: auto; }
 .cn-tool { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
 .cn-tool-name { min-width: 0; overflow-wrap: anywhere; font-weight: var(--w-strong); }
@@ -3404,8 +3440,8 @@ table.agent-tools { width: 100%; border-collapse: collapse; font-size: calc(13px
 .tpl-vm-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .tpl-vm-role { color: var(--muted); font-size: calc(12.5px * var(--fs-scale)); font-weight: var(--w-text); line-height: 1.45; }
 
-/* "@All" (U72): a mention of every vibemate, in the menu and in the text */
-.mention.all { color: var(--primary); }
+/* "@Team" (U72): a mention of every vibemate, in the menu and in the text */
+.mention.team { color: var(--primary); }
 
 /* a vibemate awaiting its coding agent (U73): dimmed in the roster, a cast card in the empty chat, a gated composer */
 #roster [data-ui="side-menu-item"] > .body[data-mate="unstaffed"] .title { color: var(--muted); }

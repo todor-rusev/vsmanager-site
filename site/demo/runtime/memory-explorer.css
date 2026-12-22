@@ -7,21 +7,26 @@
 .memory-explorer [hidden] { display: none !important; }
 .memory-explorer :is(h1,h2,h3,p) { margin: 0; }
 .memory-explorer-header, .memory-explorer-heading, .memory-explorer-search, .memory-explorer-canvas-header, .memory-explorer-section-heading { display: flex; align-items: center; }
-.memory-explorer-header { flex: none; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 76px; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+.memory-explorer-header { flex: none; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 64px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: linear-gradient(110deg,color-mix(in srgb,var(--primary) 8%,var(--panel)),var(--panel) 64%); }
+.memory-explorer-emblem { color: var(--primary); fill: currentColor; flex: none; }
+.memory-explorer-emblem circle:nth-of-type(even) { fill: var(--orchid-ink,var(--primary)); }
 .memory-explorer-heading { flex-wrap: wrap; gap: 12px; min-width: 0; }
 .memory-explorer-heading h1 { font-size: var(--fs-lg); font-weight: var(--w-strong); line-height: 1.25; }
 .memory-explorer-eyebrow { display: block; font-size: var(--fs-xs); color: var(--ink-3); }
 .memory-explorer-header-divider { width: 1px; height: 20px; background: var(--border); }
 .memory-explorer-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); grid-template-rows: minmax(0,1fr); flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
 .memory-explorer-navigation { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--border); padding: 22px 14px; }
-.memory-explorer-toolbar { display: grid; gap: 20px; min-width: 0; }
+.memory-explorer-navigation { background: color-mix(in srgb,var(--primary) 3%,var(--panel)); }
+.memory-explorer-toolbar { display: grid; gap: 14px; min-width: 0; }
+.memory-explorer-scope > [data-explorer-connection] { display:flex; align-items:center; gap:8px; color:var(--ink-2); font-weight:var(--w-strong); }
+.memory-explorer-scope > [data-explorer-connection]::before { content:""; width:8px; height:8px; flex:none; border-radius:50%; background:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 10%,transparent); }
 .memory-explorer-scope { min-width: 0; }
 .memory-explorer-scope > p { font-size: var(--fs-xs); color: var(--ink-3); overflow-wrap: anywhere; margin-bottom: 12px; }
 .memory-explorer-room-label { display: grid; gap: 6px; min-width: 0; }
 .memory-explorer-room-label > span { font-size: var(--fs-xs); color: var(--ink-3); }
 .memory-explorer-search { gap: 8px; min-width: 0; }
 .memory-explorer-search > [data-ui="search-field"] { flex: 1; min-width: 0; }
-.memory-explorer-results { min-width: 0; margin-top: 28px; }
+.memory-explorer-results { min-width: 0; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .memory-explorer h2 { font-size: var(--fs-lg); line-height: 1.4; font-weight: var(--w-strong); }
 .memory-explorer h3 { font-size: var(--fs-sm); font-weight: var(--w-strong); }
 .memory-explorer-results > h2 { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 7px 12px; }
@@ -30,7 +35,7 @@
 .memory-explorer-content { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .memory-explorer-workspace { display: grid; grid-template-columns: minmax(0,1fr) 292px; grid-template-rows: minmax(0,1fr); height: 100%; min-width: 0; min-height: 0; align-items: stretch; overflow: hidden; }
 .memory-explorer-connections { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-.memory-explorer-canvas-header { flex: none; justify-content: space-between; gap: 12px; padding: 22px 26px 0; flex-wrap: wrap; }
+.memory-explorer-canvas-header { flex: none; justify-content: space-between; gap: 12px; padding: 16px 20px 12px; flex-wrap: wrap; }
 .memory-explorer-canvas-header > div { min-width: 0; }
 .memory-explorer-canvas-header .memory-explorer-eyebrow { margin-bottom: 3px; }
 .memory-explorer-canvas-header h2 { overflow-wrap: anywhere; }
@@ -43,13 +48,27 @@
 .memory-explorer-trail li > button .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .memory-explorer-trail li[aria-current] { flex: 0 1 auto; }
 .memory-explorer-canvas-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.memory-explorer-canvas { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+.memory-explorer-canvas {
+  position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; margin-inline: 16px;
+  border: 1px solid color-mix(in srgb,var(--primary) 14%,var(--border)); border-radius: var(--r-lg,16px);
+  background:
+    radial-gradient(ellipse 75% 100% at 0 0,color-mix(in srgb,#ea8fa7 14%,transparent),transparent),
+    radial-gradient(ellipse 80% 95% at 100% 100%,color-mix(in srgb,#8a77de 18%,transparent),transparent),
+    radial-gradient(circle,color-mix(in srgb,var(--ink) 10%,transparent) .8px,transparent 1px) 0 0/22px 22px,
+    color-mix(in srgb,var(--primary) 3%,var(--panel));
+}
+.memory-explorer-graph .memory-graph-root > svg { background: transparent !important; }
+.memory-explorer-graph .memory-graph-node:focus-visible { outline: none; }
+.memory-explorer-graph .memory-graph-node:focus-visible .memory-graph-node-ring { opacity:1; stroke-width:3px; }
+.memory-explorer-graph .memory-graph-link-line { stroke-linecap:round; }
+.memory-explorer-graph .memory-graph-node text { font-variant-numeric:tabular-nums; }
 .memory-explorer-graph { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 /* A small floating card over the picture's corner, as map controls are. */
-.memory-explorer-graph-controls { --icon-button-ink: var(--ink-2); position: absolute; bottom: 16px; right: 16px; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-tile); }
-.memory-explorer-graph-controls-divider { width: 60%; height: 1px; margin: 2px 0; background: var(--border); }
+.memory-explorer-graph-controls { --icon-button-ink: var(--ink-2); position: absolute; bottom: 12px; right: 12px; display: inline-flex; align-items: center; max-width:calc(100% - 24px); gap: 2px; padding: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-tile); }
+.memory-explorer-graph-controls-divider { width: 1px; height: 18px; margin: 0 3px; background: var(--border); }
+.memory-explorer-graph-controls [data-explorer-action="expand-graph"] { color:var(--primary); font-weight:var(--w-strong); }
 .memory-explorer-graph:focus-within svg:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
-.memory-explorer-graph-note { flex: none; min-height: 29px; color: var(--ink-3); font-size: var(--fs-xs); padding: 0 25px 12px; }
+.memory-explorer-graph-note { flex: none; min-height: 29px; color: var(--ink-2); font-size: var(--fs-xs); padding: 10px 20px 12px; }
 .memory-explorer-relations { flex: 0 1 auto; max-height: 28%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--border); min-width: 0; }
 .memory-explorer-section-heading { justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 13px 24px; cursor: pointer; }
 .memory-explorer-section-heading > span { font-size: var(--fs-xs); color: var(--ink-3); }
@@ -61,7 +80,12 @@
 .memory-explorer-inspector .detail-body > h2 { margin: 10px 0; overflow-wrap: anywhere; }
 .memory-explorer-inference { font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.6; }
 .memory-explorer-summary-heading { margin: 22px 0 10px !important; }
-.memory-explorer-top { gap: 2px; margin-bottom: 16px; }
+.memory-explorer-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:14px; }
+.memory-explorer-stats span { display:grid; gap:3px; font-size:var(--fs-xs); color:var(--ink-2); padding:10px 12px; border-radius:var(--r-md,10px); background:color-mix(in srgb,var(--panel) 76%,transparent); overflow-wrap:anywhere; }
+.memory-explorer-stats strong { font-size:1.55rem; line-height:1.2; color:var(--primary); font-variant-numeric:tabular-nums; }
+.memory-explorer-top { gap: 5px; margin-bottom: 16px; }
+.memory-explorer-strength { display:block; height:3px; background:color-mix(in srgb,var(--ink) 7%,transparent); border-radius:4px; margin:0 12px 3px 24px; pointer-events:none; }
+.memory-explorer-strength i { display:block; height:100%; border-radius:inherit; opacity:.72; }
 .memory-explorer-inspector dl { display: grid; gap: 15px; margin: 23px 0; padding: 20px 0; border-block: 1px solid var(--border); }
 .memory-explorer-inspector dt { color: var(--ink-3); font-size: var(--fs-xs); margin: 0 0 3px; }
 .memory-explorer-inspector dd { font-size: var(--fs-sm); margin: 0; overflow-wrap: anywhere; }
@@ -107,18 +131,25 @@
   .memory-explorer-workspace { min-height: 0; }
   .memory-explorer-notice { height: auto; min-height: 300px; }
   .memory-explorer-toolbar { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; align-items: end; }
-  .memory-explorer-results { margin-top: 16px; }
+  .memory-explorer-results { margin-top: 12px; max-height: 26vh; overflow-y:auto; padding-top:10px; }
   .memory-explorer-canvas-header { padding: 20px 18px 0; }
 }
 @container memory-explorer (max-width:500px) {
   .memory-explorer-toolbar { grid-template-columns: minmax(0,1fr); gap: 13px; }
-  .memory-explorer-canvas, .memory-explorer-graph-note { display: none; }
+  .memory-explorer-canvas { margin-inline:10px; height:clamp(300px,52vh,480px); }
+  .memory-explorer-graph-controls { right:6px; bottom:6px; gap:0; max-width:calc(100% - 12px); flex-wrap:wrap; }
+  .memory-explorer-heading { gap:6px; }
   .memory-explorer-canvas-header { padding: 18px; }
   .memory-explorer-inspector dl { grid-template-columns: minmax(0,1fr); }
   .memory-explorer-relations-body { max-height: none; overflow: visible; padding-inline: 12px; }
   .memory-explorer-section-heading { padding-inline: 18px; }
   .memory-explorer-notice { min-height: 300px; padding: 30px 18px; }
 }
+.memory-explorer-layout:has(.memory-explorer-canvas[data-expanded]),
+.memory-explorer-workspace:has(.memory-explorer-canvas[data-expanded]) { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); height:100%; }
+.memory-explorer-layout:has(.memory-explorer-canvas[data-expanded]) .memory-explorer-navigation,
+.memory-explorer-workspace:has(.memory-explorer-canvas[data-expanded]) :is(.memory-explorer-inspector,.memory-explorer-relations) { display:none; }
+.memory-explorer-canvas[data-expanded] { flex:1; height:auto; min-height:200px; }
 @media (prefers-reduced-motion:reduce) {
   .memory-explorer *, .memory-explorer *::before, .memory-explorer *::after { scroll-behavior: auto !important; }
 }

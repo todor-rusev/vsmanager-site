@@ -510,6 +510,11 @@
 /* a skeleton's band of light (the band itself is drawn in components.css) */
 [data-ui="skeleton"]:not([data-shape="bubble"])::after, [data-ui="skeleton"][data-shape="bubble"] .card::after { animation: shimmer var(--t-shimmer) var(--ease-soft) infinite; }
 @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+/* A row standing in for its message has its band only while the list rests (data-rest, kept by app.js). A list taken
+   far and fast is dozens of these rows at once, each for a frame or two: a band on every one would be a layer made
+   and thrown away as its row passes. While the list moves the band is not there at all, so a moving row costs what
+   its faint lines cost and nothing more. */
+.messages:not([data-rest]) .history-placeholder [data-ui="skeleton"] .card::after { content: none; }
 
 /* the rows a consent unlocked come clear: the blur lifts at once and they fade up from how faded they were (consent-lock) */
 [data-ui="consent-lock"][data-opened] > .rows { animation: consent-open var(--t-slow) var(--ease-out) both; }
