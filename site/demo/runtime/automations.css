@@ -31,23 +31,37 @@
 .auto-intro-actions { margin-top: 10px; }
 .auto-art { flex: 0 0 116px; color: var(--primary); }
 .auto-art svg { display: block; width: 100%; height: auto; overflow: visible; }
-.auto-paper { fill: var(--panel); stroke: var(--primary); }
-.auto-calendar { stroke: var(--primary); }
-.auto-ticks { stroke: var(--muted); stroke-width: 4; }
-.auto-clock-face { fill: var(--primary); stroke: var(--primary); }
-.auto-hand { stroke: var(--btn-on-primary); stroke-width: 3; }
-.auto-spark { stroke: var(--primary); }
-/* every part turns about its own centre: an SVG element has no box of its own, so without this a rotation is about
-   the corner of the drawing and the parts drift off in one direction (Todor, 2026-09-22) */
-.auto-clock, .auto-clock-face, .auto-spark { transform-box: fill-box; transform-origin: center; }
-.auto-hand { transform-box: view-box; transform-origin: 86px 51px; } /* the clock's centre, in the drawing's own units */
-.auto-clock { animation: auto-hello 650ms var(--ease-out) both; }
-/* the drawing says what the feature does: time passes (the hand sweeps a full turn about the clock's centre), the
-   days get ticked off (the calendar's marks draw themselves in), and something happens (the sparks flash in place) */
-.auto-intro:hover .auto-hand { animation: auto-sweep 900ms cubic-bezier(.4, 0, .2, 1); }
-.auto-intro:hover .auto-clock-face { animation: auto-face 900ms var(--ease-pop); }
-.auto-intro:hover .auto-spark { animation: auto-flash 900ms var(--ease-out); }
-.auto-intro:hover .auto-ticks { stroke-dasharray: 28; animation: auto-tickoff 800ms 150ms var(--ease-out) both; }
+/* One 24-frame gesture in onboarding and in the room. Keep the clock pivot in SVG units. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .auto-hand {
+    transform-box: view-box;
+    transform-origin: 85.5px 51px;
+    animation: auto-sweep 1.6s steps(24, end);
+  }
+  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .auto-check {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auto-checkoff 1.6s steps(4, end);
+  }
+  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .auto-clock {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: auto-chime 1.6s steps(3, end);
+  }
+}
+@keyframes auto-sweep { to { transform: rotate(360deg); } }
+@keyframes auto-checkoff {
+  0%, 96%, 100% { transform: none; clip-path: inset(0); }
+  12%, 64% { transform: translate(-.3px, .2px); clip-path: inset(0 100% 0 0); }
+  80% { transform: scale(1.19) rotate(-5deg); clip-path: inset(0); }
+}
+@keyframes auto-chime {
+  0%, 50%, 95%, 100% { transform: none; }
+  58% { transform: scale(1.06, .9); }
+  69% { transform: translateY(-7px) rotate(9deg); }
+  78% { transform: rotate(-6deg); }
+  86% { transform: rotate(3deg); }
+}
 
 /* ---------- sections ---------- */
 .auto-section-title { display: flex; align-items: center; gap: 8px; margin: 24px 0 12px; font-size: var(--fs-sm); }
@@ -277,11 +291,6 @@
 .auto-screen .auto-card.is-new, .auto-screen .auto-run.is-new { animation: auto-arrive 520ms var(--ease-pop) both; }
 .auto-screen .auto-card.is-saved { animation: rise var(--t-slow) var(--ease-out) both, auto-saved 1.8s 250ms var(--ease-out); }
 .auto-screen .auto-card.is-new.is-saved { animation: auto-arrive 520ms var(--ease-pop) both, auto-saved 1.8s 250ms var(--ease-out); }
-@keyframes auto-hello { 0% { transform: translateY(5px) rotate(-5deg); } 60% { transform: translateY(-3px) rotate(2deg); } 100% { transform: none; } }
-@keyframes auto-sweep { to { transform: rotate(360deg); } }
-@keyframes auto-face { 40% { transform: scale(1.06); } 100% { transform: none; } }
-@keyframes auto-flash { 0%, 100% { opacity: 1; stroke-width: 3; } 30% { opacity: 0.25; stroke-width: 4.5; } 60% { opacity: 1; stroke-width: 5; } }
-@keyframes auto-tickoff { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
 @keyframes auto-swing { 20% { transform: rotate(14deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(5deg); } 100% { transform: none; } }
 /* the "-in" twins move the same way under another name: the one under the hand must be named differently from the one
    the doors arrive with, or it would not play again */

@@ -1787,7 +1787,7 @@
 .ob-card[data-blocked]:hover { transform: none; box-shadow: none; }
 .ob-card[data-blocked] .ob-art { color: var(--muted); filter: saturate(.15); }
 .ob-art { display: grid; place-items: center; height: 104px; border-radius: calc(10px * var(--r-scale)); background: var(--login-dialog-scene-bg); color: var(--primary); }
-.ob-art > :is(.i, svg:not(.scene-photo)) { filter: grayscale(1); }
+.ob-card:not([data-ob-card="automations"]) .ob-art > :is(.i, svg:not(.scene-photo)) { filter: grayscale(1); }
 .ob-art svg { max-height: 96px; width: auto; }
 .ob-art .i { width: 48px; height: 48px; }
 .ob-card h3 { margin: 4px 0 0; font-size: calc(15px * var(--fs-scale)); font-weight: var(--w-bold); color: var(--ink); }
