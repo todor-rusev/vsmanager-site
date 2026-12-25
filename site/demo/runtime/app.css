@@ -1787,8 +1787,9 @@
 .ob-card[data-blocked]:hover { transform: none; box-shadow: none; }
 .ob-card[data-blocked] .ob-art { color: var(--muted); filter: saturate(.15); }
 .ob-art { display: grid; place-items: center; height: 104px; border-radius: calc(10px * var(--r-scale)); background: var(--login-dialog-scene-bg); color: var(--primary); }
-.ob-card:not([data-ob-card="automations"]) .ob-art > :is(.i, svg:not(.scene-photo)) { filter: grayscale(1); }
+.ob-art > :is(.i, svg:not(.scene-photo)) { filter: grayscale(1); }
 .ob-art svg { max-height: 96px; width: auto; }
+.ob-art > svg.scene-photo[data-sheet] { width: auto; }
 .ob-art .i { width: 48px; height: 48px; }
 .ob-card h3 { margin: 4px 0 0; font-size: calc(15px * var(--fs-scale)); font-weight: var(--w-bold); color: var(--ink); }
 .ob-card p { margin: 0; flex: 1; color: var(--ink-2); font-size: calc(13px * var(--fs-scale)); font-weight: var(--w-soft); line-height: 1.5; }
@@ -3639,7 +3640,8 @@ svg.scene-photo {
   overflow: hidden;
   border-radius: var(--r-md);
 }
-.scene-art svg.scene-photo { overflow: hidden; }
+/* a sheet of drawings shows one of them wherever it stands: never the others beside its frame */
+:is(.scene-art, .auto-art, .ob-art) > svg.scene-photo { overflow: hidden; }
 .dialog.welcome { --dialog-width: 640px; }
 .welcome-art { width: min(460px, 100%, 60dvh); margin: 0 auto 10px; }
 .welcome-art img { display: block; width: 100%; height: auto; }
@@ -3734,3 +3736,8 @@ svg.scene-photo {
 .attention-trail b { font-weight: var(--w-bold); opacity: 1; }
 .attention-since { flex: none; font-size: var(--fs-sm, 12px); opacity: .7; }
 .attention-hidden > summary { cursor: pointer; font-weight: var(--w-bold); margin-bottom: 8px; }
+
+/* Keep the fine ink visible on dark surfaces. */
+img[src$="-illustration.png"], svg.scene-photo, .empty-room .product-art {
+  filter: drop-shadow(0 0 .85px rgb(255 246 222 / var(--scheme-dark, 0))) drop-shadow(0 0 .45px rgb(255 246 222 / var(--scheme-dark, 0)));
+}

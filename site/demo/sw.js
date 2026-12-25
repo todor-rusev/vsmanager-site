@@ -1,4 +1,4 @@
-// Native demo revision: 33c2aba636b8bc3103a8b074f95e153c17020f62794c3de457e6f5b37aa62891
+// Native demo revision: 75fdbfd55751d19a242a4ab0cbf81dc948b40ce8fd7f909b6fa0b99b3453a59b
 /* Scope is only /demo/. Unknown requests and every mutation are refused.
  * No request is forwarded to a hub, an external host or the visitor's machine. */
 const root=new URL('./',self.location.href);

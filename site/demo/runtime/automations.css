@@ -30,37 +30,12 @@
 .auto-availability .i { width: 13px; height: 13px; vertical-align: -2px; }
 .auto-intro-actions { margin-top: 10px; }
 .auto-art { flex: 0 0 116px; color: var(--primary); }
-.auto-art svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* One 24-frame gesture in onboarding and in the room. Keep the clock pivot in SVG units. */
+/* the calendar and its clock, a sheet of drawings (icons.js, SCENES.automation): it plays under the pointer or the focus */
+.scene-photo[data-sheet="automation"] { filter: drop-shadow(0 0 1px rgb(255 250 235 / var(--scheme-dark, 0))); }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .auto-hand {
-    transform-box: view-box;
-    transform-origin: 85.5px 51px;
-    animation: auto-sweep 1.6s steps(24, end);
+  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .scene-photo[data-sheet="automation"] > image {
+    animation: scene-automation calc(var(--t-gesture) * 5) step-end;
   }
-  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .auto-check {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: auto-checkoff 1.6s steps(4, end);
-  }
-  :is(.ob-card, .auto-intro):is(:hover, :focus-within) .auto-clock {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: auto-chime 1.6s steps(3, end);
-  }
-}
-@keyframes auto-sweep { to { transform: rotate(360deg); } }
-@keyframes auto-checkoff {
-  0%, 96%, 100% { transform: none; clip-path: inset(0); }
-  12%, 64% { transform: translate(-.3px, .2px); clip-path: inset(0 100% 0 0); }
-  80% { transform: scale(1.19) rotate(-5deg); clip-path: inset(0); }
-}
-@keyframes auto-chime {
-  0%, 50%, 95%, 100% { transform: none; }
-  58% { transform: scale(1.06, .9); }
-  69% { transform: translateY(-7px) rotate(9deg); }
-  78% { transform: rotate(-6deg); }
-  86% { transform: rotate(3deg); }
 }
 
 /* ---------- sections ---------- */
