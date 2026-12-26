@@ -1,0 +1,136 @@
+/* What's new: the newest version as a cover, the earlier ones as a timeline read by scrolling. */
+.whats-new-page { padding: clamp(43px, 5vw, 82px) 0 clamp(60px, 7vw, 100px) }
+.whats-new-page h2, .whats-new-page h3, .whats-new-page h4 { margin: 0; text-wrap: balance }
+.whats-new-page ul, .whats-new-page ol { list-style: none; margin: 0; padding: 0 }
+
+.release-cover { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 72px) }
+.release-cover.is-text { grid-template-columns: minmax(0, 46rem) }
+.release-cover h1 { max-width: none; margin: 0; font-size: clamp(40px, 5.3vw, 70px); font-weight: 730; letter-spacing: -.062em; line-height: 1.05 }
+.release-cover em {
+  font-style: normal;
+  color: var(--accent);
+  background-image: linear-gradient(110deg, #394dcc 6%, #6852d6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 .06em .08em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.release-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 24px 0 30px; font-size: 17px }
+.release-meta strong { color: var(--ink); font-weight: 650 }
+.release-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius) }
+.release-cover .release-shot img { border-radius: 26px; box-shadow: 0 0 0 1px #1f306e0d, 0 26px 60px -34px #2b356f73 }
+
+.release-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(44px, 5.6vw, 80px) }
+.release-highlights[data-count="1"] { grid-template-columns: minmax(0, 1fr) }
+.release-highlights[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.release-highlights[data-count="5"] article:first-child { grid-column: 1 / -1 }
+.release-highlights article { padding: clamp(22px, 2.6vw, 34px); border-radius: 20px; background: var(--paper-2) }
+.release-highlights h2 { font-size: clamp(20px, 1.9vw, 24px); font-weight: 680; letter-spacing: -.038em; line-height: 1.2 }
+.release-highlights p { margin-top: 10px; max-width: 34em; text-wrap: pretty }
+
+/* The two rows share one text edge: the band's padding comes out of its label column. */
+.release-improved, .release-before { --label: clamp(170px, 24vw, 300px); --inset: clamp(20px, 2.6vw, 34px); display: grid; gap: 14px 0 }
+.release-improved { grid-template-columns: var(--label) minmax(0, 1fr) }
+.release-before { grid-template-columns: calc(var(--label) - var(--inset)) minmax(0, 1fr) }
+.release-improved { margin-top: clamp(40px, 4.6vw, 64px) }
+.release-improved h2, .release-before h2 { font-size: 17px; font-weight: 670; letter-spacing: -.026em; line-height: 1.5 }
+.release-improved ul { columns: 2; column-gap: clamp(24px, 4vw, 56px) }
+.release-improved li { break-inside: avoid; padding-bottom: 14px; font-size: 15px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty }
+.release-before { margin-top: 26px; padding: 18px var(--inset); border-radius: 16px; background: #eef0ff }
+.release-before p { font-size: 15px; line-height: 1.6; color: var(--ink) }
+
+.release-history { margin-top: clamp(70px, 9vw, 128px) }
+.release-history > h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 700 }
+.release-history ol { --when: 178px; --rail: 40px; position: relative; margin-top: clamp(32px, 4vw, 56px) }
+.release-history ol::before, .release-history ol::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 0;
+  left: calc(var(--when) + var(--rail) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+}
+.release-history ol::before { background: var(--line) }
+.release-history ol::after { background: linear-gradient(#394dcc, #6852d6 60%, #6852d600); transform-origin: top }
+.release-history ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--when) minmax(0, 1fr);
+  column-gap: calc(var(--rail) + 20px);
+  scroll-margin-top: 100px;
+}
+.release-history ol > li + li { margin-top: clamp(48px, 6vw, 84px) }
+.release-history ol > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  left: calc(var(--when) + var(--rail) / 2 - 7px);
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.release-when { text-align: right; line-height: 1.35 }
+.release-when strong { display: block; font-size: 21px; font-weight: 690; letter-spacing: -.035em; color: var(--ink) }
+.release-when time { display: block; margin-top: 3px; font-size: 14px; color: var(--muted) }
+.release-history article { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 4.4vw, 64px); align-content: start }
+.release-history article > * { grid-column: 1 }
+.release-history article > :is(h3, .release-shot) { grid-column: 1 / -1 }
+.release-history article > .release-more { grid-column: 2; grid-row: 2 / span 2 }
+.release-history h3 { font-size: clamp(23px, 2.4vw, 31px); font-weight: 690; letter-spacing: -.045em; line-height: 1.14 }
+.release-history .release-shot { margin-top: 30px; padding: 18px 18px 0; overflow: hidden; border-radius: var(--radius); background: linear-gradient(130deg, #e0e4fa 0%, #dcebf7 70%, #e7eafa) }
+.release-history .release-shot img { border-radius: 10px 10px 0 0 }
+.release-named { margin-top: 20px !important }
+.release-named li { line-height: 1.6; color: var(--ink-2); text-wrap: pretty }
+.release-named li + li { margin-top: 11px }
+.release-named strong { font-weight: 660; color: var(--ink) }
+.release-more { margin-top: 20px }
+.release-history h4 { font-size: 14px; font-weight: 660; letter-spacing: -.015em; color: var(--ink) }
+.release-history h4 + ul { margin-top: 7px }
+.release-history h4 + ul li { font-size: 14.5px; line-height: 1.55; color: var(--muted) }
+.release-history h4 + ul li + li { margin-top: 4px }
+.release-note { align-self: start; margin-top: 22px; padding: 14px 18px; border-radius: 14px; background: #eef0ff }
+.release-note p { margin-top: 3px; font-size: 14.5px; line-height: 1.55; color: var(--ink) }
+
+/* The line fills as the page is read; elsewhere it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .release-history ol::after { animation: read-line linear both; animation-timeline: --history; animation-range: cover 20% exit 10% }
+    .release-history ol { view-timeline-name: --history }
+  }
+}
+@keyframes read-line { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+
+@media (max-width: 960px) {
+  .release-history article { grid-template-columns: minmax(0, 1fr) }
+  .release-history article > .release-more { grid-column: 1; grid-row: auto }
+}
+@media (max-width: 820px) {
+  .release-cover { grid-template-columns: minmax(0, 1fr); gap: 34px }
+  .release-cover .release-shot { max-width: 560px }
+  .release-highlights[data-count="3"] { grid-template-columns: minmax(0, 1fr) }
+  .release-improved, .release-before { grid-template-columns: minmax(0, 1fr) }
+  .release-history ol { --when: 118px; --rail: 32px }
+  .release-history ol > li { column-gap: calc(var(--rail) + 8px) }
+  .release-when time { font-size: 13px }
+}
+@media (max-width: 680px) {
+  .release-cover h1 { font-size: clamp(34px, 9.6vw, 50px) }
+  .release-meta { margin: 18px 0 24px; font-size: 15.5px }
+  .release-highlights { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .release-improved ul { columns: 1 }
+  .release-improved li { padding-bottom: 10px }
+  .release-history ol { --when: 0px; --rail: 14px }
+  .release-history ol > li { grid-template-columns: minmax(0, 1fr); padding-left: 32px }
+  .release-when { display: flex; align-items: baseline; gap: 10px; text-align: left }
+  .release-when strong { font-size: 19px }
+  .release-history h3 { margin-top: 8px }
+  .release-history .release-shot { padding: 10px 10px 0 }
+}

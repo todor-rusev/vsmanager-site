@@ -628,3 +628,14 @@ body:has(.film-player:modal) { overflow: hidden }
   .ensemble[data-chat] { padding-bottom: 10%; gap: 12px }
   .scene:has([data-chat]) { padding-top: 26px; gap: 25px }
 }
+
+/* Five links and the download action on one line, down to the width where the menu button takes over. */
+.mast nav a { white-space: nowrap }
+@media (min-width: 821px) and (max-width: 900px) {
+  .bar-inner { gap: 16px }
+  .wordmark { font-size: 16px; gap: 7px }
+  .wordmark img { width: 31px; height: 31px }
+  .mast nav { gap: 13px }
+  .action.compact { padding: 0 14px }
+  .action.compact svg { display: none }
+}
