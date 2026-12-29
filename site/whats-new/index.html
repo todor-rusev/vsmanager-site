@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="What is new in VS Manager 1.0.22, and in every version before it.">
+  <meta name="description" content="What is new in VS Manager 1.0.23, and in every version before it.">
   <title>What&#8217;s new · Vibe Staff Manager</title>
   <link rel="canonical" href="https://vibestaffmanager.com/whats-new/">
   <link rel="icon" href="../assets/icon.png">
@@ -25,32 +25,43 @@
   <button class="toggle" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav"><span></span><span></span></button>
 </div></header>
 <main class="whats-new-page frame" id="content">
-  <section class="release-cover" id="v1.0.22" aria-labelledby="latest-title">
+  <section class="release-cover has-lead" id="v1.0.23" aria-labelledby="latest-title">
     <div class="release-words">
       <p class="eyebrow">What&#8217;s new</p>
-      <h1 id="latest-title">Search by meaning, <em>from the first launch</em></h1>
-      <p class="release-meta"><strong>VS Manager 1.0.22</strong> <time datetime="2026-12-26">26 December 2026</time></p>
+      <h1 id="latest-title">One place for questions and <em>approvals</em></h1>
+      <p class="release-meta"><strong>VS Manager 1.0.23</strong> <time datetime="2026-12-29">29 December 2026</time></p>
+      <div class="release-lead"><h2>Needs you</h2><p>Open the bell to see project questions, approval requests and tasks awaiting your review. Answer in place or jump to the conversation.</p></div>
       <a class="action" href="../#download" data-event="download_section">Download</a>
     </div>
-    <div class="release-shot"><img src="../assets/whats-new/search-welcome.webp" width="1240" height="1200" alt="The first screen of VS Manager offers search in your own words, with one download that turns it on" fetchpriority="high"></div>
+    <div class="release-shot"><a href="../assets/whats-new/needs-you.webp" aria-label="View the Needs you screen at full size"><img src="../assets/whats-new/needs-you.webp" width="1334" height="1200" alt="Needs you shows three project questions and two choices for a book cover" fetchpriority="high"></a></div>
   </section>
   <section class="release-highlights" data-count="4" aria-label="Highlights">
-    <article><h2>Easier search setup</h2><p>Turn on search by meaning when you first open VS Manager. One download covers Chat and Boards, then works offline. New downloads use EmbeddingGemma 2; a model you already use stays.</p></article>
-    <article><h2>Message links</h2><p>A message mentioned by its number in a chat or a record is now a link. Point at it to read the beginning, click to go there.</p></article>
-    <article><h2>Working HTML previews</h2><p>Open a local HTML file as a working page inside VS Manager, kept apart from your rooms, files and keys.</p></article>
-    <article><h2>Pictures from connected services</h2><p>When you approve a call, its pictures reach the agent and the room.</p></article>
+    <article><span class="release-icon" data-tone="sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7 3L13 21l8-18ZM10 13.5 21 3"/></svg></span><h2>Review requests from Telegram</h2><p>Send /needsyou from a paired account. Choose which approvals to allow on your phone in Settings, Channels.</p></article>
+    <article><span class="release-icon" data-tone="peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v4a3 3 0 0 1-3 3H8l-5 3V7a3 3 0 0 1 3-3h6M10 14l1-4 8-8 3 3-8 8-4 1Zm7-10 3 3"/></svg></span><h2>Edit sent messages</h2><p>If no agent has read it, your edit takes effect immediately. Otherwise, see who read it and choose whether to notify them.</p></article>
+    <article><span class="release-icon" data-tone="mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5m5 6a8 8 0 0 1-14 4l-2-2m0 5v-5h5"/></svg></span><h2>Keep shared Boards in sync</h2><p>If a file is damaged or contains a Git conflict, the affected record waits for your decision while the others keep syncing.</p></article>
+    <article><span class="release-icon" data-tone="lavender" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm6-2 5 5M10 6v4l3 2"/></svg></span><h2>See what long-term memory missed</h2><p>Find messages that couldn’t be saved and the reason in Settings, Long-term memory. Retry after fixing the problem.</p></article>
   </section>
   <section class="release-improved" aria-labelledby="latest-improved">
     <h2 id="latest-improved">Also improved</h2>
-    <ul><li>Erase my vibe and removing a room say what will be deleted and what will be kept.</li><li>Removing a room with a long conversation no longer holds up the other rooms.</li><li>Comments in Boards are saved to the project's files faster.</li><li>When a record was changed on two computers, only that record waits for your choice.</li><li>Cancelling an agent's install or update says at once what is being put back.</li><li>On Linux, agents leave room for your other programs while they work. You can turn this off in Settings, System.</li><li>The chat keeps its place when you click among the messages.</li><li>Fixes in agent updates, calls to connected services, backups, and opening links on macOS and Linux.</li></ul>
+    <ul><li>Send messages while an agent starts and get one reply when it’s ready.</li><li>See how long an agent has been compacting its conversation.</li><li>Refer to messages by their new MSG numbers in chats and Boards.</li><li>On macOS, the vsmanager command can open the installed app.</li><li>A room you create is kept even when another program locks the room list.</li><li>Find app warnings under App notices in Settings.</li><li>Fixes in chat scrolling, backups and agent updates.</li><li>General bug fixes and improvements.</li></ul>
   </section>
   <aside class="release-before" aria-labelledby="latest-before">
     <h2 id="latest-before">Before you update</h2>
-    <div><p>Sharing Boards between computers? Update VS Manager on all of them, and do not go back to an earlier version.</p></div>
+    <div><p>If you share Boards across computers, update all of them and avoid switching back to an older version.</p><p>Anyone with access to a paired Telegram account can use the approvals you enable. Reviewing external calls on your phone can expose private details in Telegram.</p><p>Erase my vibe now deletes local chat and Boards backups stored by VS Manager, along with its logs. Save any copies you want to keep outside the app’s data folder first. If you launched VS Manager from the command line, close its window after erasing to clear saved drafts. On a Mac, quit the app.</p><p>Automatic copies made before a chat history upgrade are removed once both the copy and the upgraded history are over 30 days old.</p></div>
   </aside>
   <section class="release-history" aria-labelledby="earlier-title">
     <h2 id="earlier-title">Earlier versions</h2>
     <ol>
+      <li id="v1.0.22">
+        <div class="release-when"><strong>1.0.22</strong><time datetime="2026-12-26">26 December 2026</time></div>
+        <article>
+          <h3>Search by meaning, from the first launch</h3>
+          <ul class="release-named"><li><strong>Easier search setup.</strong> Turn on search by meaning when you first open VS Manager. One download covers Chat and Boards, then works offline. New downloads use EmbeddingGemma 2; a model you already use stays.</li><li><strong>Message links.</strong> A message mentioned by its number in a chat or a record is now a link. Point at it to read the beginning, click to go there.</li><li><strong>Working HTML previews.</strong> Open a local HTML file as a working page inside VS Manager, kept apart from your rooms, files and keys.</li><li><strong>Pictures from connected services.</strong> When you approve a call, its pictures reach the agent and the room.</li></ul>
+          <div class="release-more"><h4>Also improved</h4><ul><li>Erase my vibe and removing a room say what will be deleted and what will be kept.</li><li>Removing a room with a long conversation no longer holds up the other rooms.</li><li>Comments in Boards are saved to the project's files faster.</li><li>When a record was changed on two computers, only that record waits for your choice.</li><li>Cancelling an agent's install or update says at once what is being put back.</li><li>On Linux, agents leave room for your other programs while they work. You can turn this off in Settings, System.</li><li>The chat keeps its place when you click among the messages.</li><li>Fixes in agent updates, calls to connected services, backups, and opening links on macOS and Linux.</li></ul></div>
+          <div class="release-note"><h4>Before you update</h4><p>Sharing Boards between computers? Update VS Manager on all of them, and do not go back to an earlier version.</p></div>
+          <div class="release-shot"><img src="../assets/whats-new/search-welcome.webp" width="1240" height="1200" alt="The first screen of VS Manager offers search in your own words, with one download that turns it on" loading="lazy"></div>
+        </article>
+      </li>
       <li id="v1.0.21">
         <div class="release-when"><strong>1.0.21</strong><time datetime="2026-12-25">25 December 2026</time></div>
         <article>
